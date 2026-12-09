@@ -1,22 +1,22 @@
 (() => {
-  const toggle = document.getElementById("menuToggle");
-  const nav = document.getElementById("siteNav");
+  const menuButton = document.getElementById("menuButton");
+  const navPanel = document.getElementById("navPanel");
 
-  if (toggle && nav) {
+  if (menuButton && navPanel) {
     const closeMenu = () => {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open menu");
-      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+      navPanel.classList.remove("open");
     };
 
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
-      nav.classList.toggle("open", !open);
+    menuButton.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      menuButton.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+      navPanel.classList.toggle("open", !open);
     });
 
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    navPanel.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeMenu();
     });
@@ -25,19 +25,32 @@
     });
   }
 
+  const gallery = document.getElementById("gallery");
+  const previous = document.getElementById("galleryPrev");
+  const next = document.getElementById("galleryNext");
+
+  if (gallery && previous && next) {
+    const moveGallery = direction => {
+      const item = gallery.querySelector(".gallery-item");
+      const gap = 12;
+      const amount = item ? item.getBoundingClientRect().width + gap : gallery.clientWidth * 0.8;
+      gallery.scrollBy({ left: direction * amount, behavior: "smooth" });
+    };
+    previous.addEventListener("click", () => moveGallery(-1));
+    next.addEventListener("click", () => moveGallery(1));
+  }
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealTargets = document.querySelectorAll(
-    ".section-marker, .intro-main, .practice-card, .grain-copy, .grain-image, .research-art, .research-copy, .principle-list article, .contact-inner"
-  );
+  const revealTargets = document.querySelectorAll(".section-topline, .about-heading, .about-copy, .gallery-item, .grain-copy, .grain-photo, .research-title, .research-copy, .method-words div, .contact-main");
 
   if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries, activeObserver) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add("visible");
           activeObserver.unobserve(entry.target);
         }
       });
@@ -49,6 +62,6 @@
       observer.observe(element);
     });
   } else {
-    revealTargets.forEach(element => element.classList.add("is-visible"));
+    revealTargets.forEach(element => element.classList.add("visible"));
   }
 })();
