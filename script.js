@@ -20,6 +20,9 @@
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeMenu();
     });
+    document.addEventListener("click", event => {
+      if (!navPanel.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
     window.addEventListener("resize", () => {
       if (window.innerWidth > 680) closeMenu();
     });
@@ -30,21 +33,60 @@
   const next = document.getElementById("galleryNext");
 
   if (gallery && previous && next) {
-    const moveGallery = direction => {
-      const item = gallery.querySelector(".gallery-item");
-      const gap = 12;
-      const amount = item ? item.getBoundingClientRect().width + gap : gallery.clientWidth * 0.8;
-      gallery.scrollBy({ left: direction * amount, behavior: "smooth" });
+    const item = gallery.querySelector(".gallery-item");
+    const step = () => item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).columnGap || 12) : gallery.clientWidth * .8;
+    const updateButtons = () => {
+      previous.disabled = gallery.scrollLeft <= 2;
+      next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 3;
     };
-    previous.addEventListener("click", () => moveGallery(-1));
-    next.addEventListener("click", () => moveGallery(1));
+    previous.addEventListener("click", () => gallery.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => gallery.scrollBy({ left: step(), behavior: "smooth" }));
+    gallery.addEventListener("scroll", updateButtons, { passive: true });
+    window.addEventListener("resize", updateButtons);
+    updateButtons();
   }
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  const progress = () => {
+    const root = document.documentElement;
+    const max = root.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    root.style.setProperty("--scroll-progress", value.toFixed(4));
+  };
+  let scrollQueued = false;
+  window.addEventListener("scroll", () => {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      requestAnimationFrame(() => {
+        progress();
+        scrollQueued = false;
+      });
+    }
+  }, { passive: true });
+  progress();
+
+  const hero = document.querySelector(".hero-image");
+  if (hero && window.matchMedia("(pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const image = hero.querySelector("img");
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      image.style.setProperty("--parallax-x", (x * -10).toFixed(1) + "px");
+      image.style.setProperty("--parallax-y", (y * -8).toFixed(1) + "px");
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      image.style.setProperty("--parallax-x", "0px");
+      image.style.setProperty("--parallax-y", "0px");
+    });
+  }
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealTargets = document.querySelectorAll(".section-topline, .about-heading, .about-copy, .gallery-item, .grain-copy, .grain-photo, .research-title, .research-copy, .method-words div, .contact-main");
+  const revealTargets = document.querySelectorAll(
+    ".section-topline, .about-heading, .about-copy, .gallery-item, .grain-copy, .grain-photo, .research-title, .research-copy, .method-words div, .contact-main"
+  );
 
   if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries, activeObserver) => {
@@ -54,11 +96,12 @@
           activeObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
 
     revealTargets.forEach((element, index) => {
       element.classList.add("reveal");
-      if (index % 3 === 1) element.style.transitionDelay = "80ms";
+      if (index % 3 === 1) element.style.transitionDelay = "90ms";
+      if (index % 3 === 2) element.style.transitionDelay = "170ms";
       observer.observe(element);
     });
   } else {
