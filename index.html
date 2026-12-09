@@ -3,172 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e8">
-  <meta name="description" content="Akito — Aditya Rajguru. Chef and culinary researcher exploring ingredient-led development, heritage grains and contemporary gastronomy.">
+  <meta name="theme-color" content="#f4f0e6">
+  <meta name="description" content="Akito — Aditya Rajguru. A chef exploring the relationship between ingredients, technique, heritage and contemporary gastronomy.">
   <title>Akito — Aditya Rajguru | Chef & Culinary Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Akito home">AKITO<span>®</span></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
-      <span></span><span></span><span class="sr-only">Open navigation</span>
-    </button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#work">Selected work</a>
-      <a href="#research">Research</a>
-      <a href="#approach">Approach</a>
-      <a class="nav-contact" href="#contact">Get in touch <span>↗</span></a>
+      <a href="#explorations">Explorations</a>
+      <a href="#grain">Grain notes</a>
+      <a href="#alchemy">Food alchemy</a>
     </nav>
+    <a class="header-contact" href="#contact">Say hello <span>↗</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-meta">
-        <span>CHEF · CULINARY RESEARCHER</span>
-        <span>MUMBAI, INDIA <i>—</i> 19°04'N</span>
+      <div class="hero-topline">
+        <span>CHEF / CULINARY RESEARCHER</span>
+        <span>MUMBAI, INDIA <i>·</i> 19°04'N</span>
       </div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> THE PRACTICE OF AKITO</p>
-          <h1>Food begins<br>with a <em>question.</em></h1>
-          <p class="hero-intro">I’m Aditya Rajguru — a chef exploring the space between kitchen craft, ingredient research and contemporary gastronomy.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> THE PRACTICE OF AKITO</p>
+          <h1>Cooking<br>with <em>curiosity.</em></h1>
+          <p class="hero-intro">A chef’s practice shaped by ingredients, technique and the ideas that make food worth remembering.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#work">Explore selected work <span>↘</span></a>
-            <a class="text-link" href="#about">A little about me <span>↗</span></a>
+            <a class="button button-dark" href="#explorations">Explore the work <span>↘</span></a>
+            <a class="quiet-link" href="https://www.instagram.com/chef_akito/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
           </div>
+          <div class="hero-signature"><span>ADITYA RAJGURU</span><span>ALSO KNOWN AS AKITO</span></div>
         </div>
-        <div class="hero-art" aria-label="Akito culinary practice, field notes">
-          <div class="hero-art-top"><span>FIELD NOTES</span><span>NO. 001 / ONGOING</span></div>
-          <div class="hero-art-center">
-            <div class="art-ring ring-outer"></div>
-            <div class="art-ring ring-inner"></div>
-            <div class="art-core"></div>
-            <span class="art-mark">A.</span>
-            <span class="art-side-label">INGREDIENT<br>— METHOD<br>— MEANING</span>
-          </div>
-          <div class="hero-art-bottom"><span>OBSERVE WITH INTENT</span><span>AKITO®</span></div>
-        </div>
+        <figure class="hero-photo">
+          <img
+            src="https://images.unsplash.com/photo-1775403834271-619d9a264f0e?auto=format&fit=crop&w=1800&q=85"
+            alt="Chef working with ingredients in a professional kitchen"
+            fetchpriority="high">
+          <figcaption><span>THE KITCHEN, AS A PLACE OF INQUIRY</span><span>EDITORIAL IMAGE · PETER MUNIZ / UNSPLASH</span></figcaption>
+          <div class="photo-stamp"><span>FOOD</span><b>×</b><span>THOUGHT</span></div>
+        </figure>
       </div>
-      <div class="hero-bottom">
-        <span>AN INDEPENDENT CULINARY PORTFOLIO</span>
-        <a href="#about" aria-label="Scroll to about section">SCROLL TO EXPLORE <b>↓</b></a>
-        <span>01 / 05</span>
+      <div class="hero-bottom"><span>AN INDEPENDENT CULINARY PORTFOLIO</span><a href="#about">SCROLL TO EXPLORE <b>↓</b></a><span>01 — 05</span></div>
+    </section>
+
+    <div class="ticker" aria-label="Observe, question, test, taste, refine">
+      <div class="ticker-track">
+        <span>OBSERVE</span><i>✳</i><span>QUESTION</span><i>✳</i><span>TEST</span><i>✳</i><span>TASTE</span><i>✳</i><span>REFINE</span><i>✳</i>
+        <span>OBSERVE</span><i>✳</i><span>QUESTION</span><i>✳</i><span>TEST</span><i>✳</i><span>TASTE</span><i>✳</i><span>REFINE</span><i>✳</i>
+      </div>
+    </div>
+
+    <section class="about-section section-pad" id="about">
+      <div class="section-kicker"><span>01 / ABOUT</span><span>THE PERSON BEHIND THE PRACTICE</span></div>
+      <div class="about-layout">
+        <p class="margin-note">A LITTLE<br>CONTEXT <b>↘</b></p>
+        <div class="about-content">
+          <h2>Good food starts<br>with <em>good questions.</em></h2>
+          <div class="about-bottom">
+            <p class="about-lead">I’m Aditya Rajguru, known as Akito — a Mumbai-based chef interested in the meeting point of kitchen craft, ingredient research and contemporary gastronomy.</p>
+            <p>My work moves between the pace of service and the patience of a test kitchen. I like to understand an ingredient before deciding what it should become: where it comes from, how it behaves, what technique reveals, and how the final dish makes someone feel.</p>
+          </div>
+          <div class="about-rule"><span>CRAFT WITH CURIOSITY</span><span>HOSPITALITY WITH INTENTION</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="intro-section section-pad" id="about">
-      <div class="section-label"><span>01 / ABOUT</span><span>THE PERSON BEHIND THE PRACTICE</span></div>
-      <div class="intro-grid">
-        <p class="section-side-note">A POINT<br>OF VIEW</p>
-        <div class="intro-main">
-          <h2>A curious kitchen.<br>A <em>considered plate.</em></h2>
-          <div class="intro-text">
-            <p class="intro-lead">I’m Aditya Rajguru, known as Akito. My work starts with curiosity: understand an ingredient, question the obvious, then shape what I learn into food that feels clear and considered.</p>
-            <p>My practice moves between the pace and precision of a professional kitchen and the slower process of research and development. I’m interested in why ingredients behave the way they do, how technique changes perception, and how a dish can communicate more than flavour alone.</p>
-          </div>
-          <div class="intro-signoff"><span>CRAFT WITH CURIOSITY</span><span>ADITYA RAJGURU — AKITO</span></div>
-        </div>
+    <section class="explorations-section section-pad" id="explorations">
+      <div class="section-kicker"><span>02 / EXPLORATIONS</span><span>THREE CONNECTED FIELDS OF INTEREST</span></div>
+      <div class="section-intro">
+        <h2>Many ways in.<br><em>One point of view.</em></h2>
+        <p>From the finished plate to the grain it began with, these are the questions that keep the work moving.</p>
       </div>
-    </section>
-
-    <section class="work-section section-pad" id="work">
-      <div class="section-label"><span>02 / SELECTED WORK</span><span>THREE CONNECTED FIELDS OF PRACTICE</span></div>
-      <div class="section-heading">
-        <h2>Different questions.<br><em>One point of view.</em></h2>
-        <p>A selection of the themes that shape my work — from the finished plate to the ingredient behind it.</p>
-      </div>
-      <div class="work-list">
-        <article class="work-card">
-          <div class="work-number">01</div>
-          <div class="work-card-main">
-            <p class="eyebrow">CULINARY PRACTICE</p>
+      <div class="exploration-grid">
+        <article class="exploration-card">
+          <a class="card-image card-image-dish" href="#contact" aria-label="Discuss culinary practice">
+            <img src="https://images.unsplash.com/photo-1706468238712-694d217ce7b9?auto=format&fit=crop&w=1200&q=82" alt="Close view of a composed rice dish with greens">
+            <span class="image-index">01 / 03</span><span class="image-arrow">↗</span>
+          </a>
+          <div class="card-copy">
+            <p class="eyebrow">01 — CULINARY PRACTICE</p>
             <h3>The plate<br><em>as a composition.</em></h3>
-            <p>Dish development shaped by flavour, texture, temperature and restraint. Bringing individual elements together with a clear purpose.</p>
-            <div class="work-tags"><span>DISH DEVELOPMENT</span><span>FLAVOUR</span><span>TECHNIQUE</span></div>
-          </div>
-          <div class="work-card-aside">
-            <div class="plate-study" aria-hidden="true"><span></span><i></i><b></b></div>
-            <span class="aside-caption">01 — FORM & BALANCE</span>
+            <p>Flavour, texture, temperature and restraint — bringing individual elements together with a clear purpose.</p>
+            <span class="image-credit">EDITORIAL IMAGE · JASON LEUNG / UNSPLASH</span>
           </div>
         </article>
-        <article class="work-card">
-          <div class="work-number">02</div>
-          <div class="work-card-main">
-            <p class="eyebrow">INGREDIENT RESEARCH</p>
-            <h3>Understanding<br><em>the origin.</em></h3>
-            <p>Exploring the character of ingredients through provenance, aroma, texture and cooking behaviour — with heritage rice as a continuing area of inquiry.</p>
-            <div class="work-tags"><span>HERITAGE GRAINS</span><span>SENSORY STUDY</span><span>APPLICATION</span></div>
-          </div>
-          <div class="work-card-aside">
-            <div class="grain-study" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <span class="aside-caption">02 — ORIGIN & CHARACTER</span>
+        <article class="exploration-card">
+          <a class="card-image card-image-grain" href="#grain" aria-label="Explore heritage grain research">
+            <img src="https://images.unsplash.com/photo-1763431158054-ccc996a3deac?auto=format&fit=crop&w=1200&q=82" alt="Close-up of different rice grains and textures">
+            <span class="image-index">02 / 03</span><span class="image-arrow">↗</span>
+          </a>
+          <div class="card-copy">
+            <p class="eyebrow">02 — INGREDIENT RESEARCH</p>
+            <h3>Understand<br><em>the origin.</em></h3>
+            <p>Heritage varieties explored through provenance, aroma, grain structure and their possibilities in the kitchen.</p>
+            <span class="image-credit">EDITORIAL IMAGE · SHRAGA KOPSTEIN / UNSPLASH</span>
           </div>
         </article>
-        <article class="work-card">
-          <div class="work-number">03</div>
-          <div class="work-card-main">
-            <p class="eyebrow">RESEARCH & REFLECTION</p>
+        <article class="exploration-card exploration-card-idea">
+          <a class="idea-art" href="#alchemy" aria-label="Explore food alchemy research">
+            <span class="idea-top">MATTER / METHOD / MEANING</span>
+            <span class="idea-symbol">A<span>↗</span></span>
+            <span class="idea-bottom">A QUESTION<br>IN PROGRESS</span>
+            <span class="image-arrow">↗</span>
+          </a>
+          <div class="card-copy">
+            <p class="eyebrow">03 — RESEARCH & REFLECTION</p>
             <h3>Food as<br><em>transformation.</em></h3>
-            <p>An ongoing inquiry into food alchemy and the way creativity, technique and experience shape how people understand food in restaurants.</p>
-            <div class="work-tags"><span>FOOD ALCHEMY</span><span>PERCEPTION</span><span>HOSPITALITY</span></div>
-          </div>
-          <div class="work-card-aside">
-            <div class="alchemy-study" aria-hidden="true"><span></span><i></i><b></b></div>
-            <span class="aside-caption">03 — MATTER & MEANING</span>
+            <p>An inquiry into creativity, technique and the way dining experiences shape our perception of food.</p>
+            <span class="image-credit">AN ONGOING RESEARCH THREAD</span>
           </div>
         </article>
       </div>
+      <p class="visual-note">PHOTOGRAPHS ON THIS PAGE ARE EDITORIAL REFERENCES, NOT DOCUMENTATION OF AKITO’S OWN DISHES.</p>
     </section>
 
-    <section class="research-section section-pad" id="research">
-      <div class="section-label light-label"><span>03 / THE GRAIN NOTEBOOK</span><span>INGREDIENT-LED INQUIRY</span></div>
-      <div class="research-grid">
-        <div class="research-heading">
+    <section class="grain-section section-pad" id="grain">
+      <div class="section-kicker light-kicker"><span>03 / THE GRAIN NOTEBOOK</span><span>HERITAGE × POSSIBILITY</span></div>
+      <div class="grain-layout">
+        <div class="grain-copy">
           <p class="eyebrow">A CONTINUING AREA OF STUDY</p>
-          <h2>Heritage is<br>not a limit.<br>It is a <em>starting point.</em></h2>
+          <h2>Every grain<br>has a <em>story.</em></h2>
+          <p class="grain-lead">India’s rice diversity offers a remarkable landscape for culinary inquiry.</p>
+          <p>Beyond the name of a variety lies its origin, aroma, texture and cooking behaviour. The notebook is a place to observe those differences, test their potential and consider how heritage ingredients can find a meaningful place in contemporary food.</p>
+          <a class="light-link" href="#contact">LET’S TALK INGREDIENTS <b>↗</b></a>
         </div>
-        <div class="research-copy">
-          <p class="research-lead">India’s rice diversity holds an extraordinary range of character, history and culinary possibility.</p>
-          <p>I’m interested in looking beyond a variety’s name: its origin, aroma, grain structure, texture and response to different cooking methods. The aim is to understand the ingredient first, then consider thoughtful ways it can find a place in contemporary cooking.</p>
-          <div class="grain-index">
-            <span>KARUPPU KAVUNI</span><span>KALANAMAK</span><span>GOBINDOBHOG</span>
-            <span>RAKTASHALI</span><span>THOOYAMALLI</span><span>MAPILLAI SAMBA</span>
-          </div>
-          <p class="research-footnote">A NOTEBOOK OF QUESTIONS, OBSERVATIONS AND APPLICATIONS — NOT A FIXED RECIPE COLLECTION.</p>
+        <figure class="grain-photo">
+          <img src="https://images.unsplash.com/photo-1768326119244-6b7055143e5f?auto=format&fit=crop&w=1400&q=85" alt="Rice dish served in a simple bowl with chopsticks">
+          <figcaption><span>GRAIN / TEXTURE / APPLICATION</span><span>EDITORIAL IMAGE · SERGIO MENA FERREIRA / UNSPLASH</span></figcaption>
+        </figure>
+      </div>
+      <div class="grain-varieties">
+        <span>KARUPPU KAVUNI</span><i>✳</i><span>KALANAMAK</span><i>✳</i><span>GOBINDOBHOG</span><i>✳</i><span>RAKTASHALI</span><i>✳</i><span>THOOYAMALLI</span><i>✳</i><span>MAPILLAI SAMBA</span>
+      </div>
+    </section>
+
+    <section class="alchemy-section section-pad" id="alchemy">
+      <div class="section-kicker"><span>04 / FOOD ALCHEMY</span><span>RESEARCH & REFLECTION</span></div>
+      <div class="alchemy-layout">
+        <div class="alchemy-art">
+          <span class="alchemy-label">A QUESTION THAT KEEPS EVOLVING</span>
+          <div class="alchemy-orbit orbit-one"></div><div class="alchemy-orbit orbit-two"></div>
+          <span class="alchemy-letter">A<span>↗</span></span>
+          <span class="alchemy-art-foot">TECHNIQUE AS A FORM OF THOUGHT</span>
+        </div>
+        <div class="alchemy-copy">
+          <p class="eyebrow">MATTER / METHOD / MEANING</p>
+          <h2>When does<br>food become<br><em>alchemy?</em></h2>
+          <p>An academic inquiry into how the idea of food alchemy shapes perspectives within the restaurant industry — considering transformation, creativity, perception and the experience of dining.</p>
+          <p class="alchemy-small">A space for questions, observations and the evolving relationship between technique and imagination.</p>
+          <a class="text-arrow" href="#contact">CONTINUE THE CONVERSATION <b>↗</b></a>
         </div>
       </div>
     </section>
 
     <section class="approach-section section-pad" id="approach">
-      <div class="section-label"><span>04 / APPROACH</span><span>HOW AN IDEA BECOMES A DISH</span></div>
-      <div class="section-heading approach-heading">
-        <h2>Curiosity needs<br><em>a method.</em></h2>
-        <p>Creative work is strongest when experimentation has direction. This is the simple framework I return to.</p>
+      <div class="section-kicker"><span>05 / THE APPROACH</span><span>A SIMPLE WAY TO KEEP LEARNING</span></div>
+      <div class="approach-heading">
+        <h2>Curiosity, put<br>into <em>practice.</em></h2>
+        <p>A useful idea needs more than inspiration. It needs observation, testing and a willingness to refine.</p>
       </div>
       <div class="approach-steps">
-        <article><span class="step-no">01</span><div><h3>Observe</h3><p>Start with the ingredient, the context and the question worth asking.</p></div><span class="step-mark">↘</span></article>
-        <article><span class="step-no">02</span><div><h3>Understand</h3><p>Study flavour, structure and behaviour before choosing a technique.</p></div><span class="step-mark">↘</span></article>
-        <article><span class="step-no">03</span><div><h3>Experiment</h3><p>Test with intention, document what changes and refine what works.</p></div><span class="step-mark">↘</span></article>
-        <article><span class="step-no">04</span><div><h3>Express</h3><p>Bring the learning together in food that is coherent, generous and memorable.</p></div><span class="step-mark">↗</span></article>
+        <article><span class="step-number">01</span><h3>Observe</h3><p>Start with the ingredient, the context and the question worth asking.</p></article>
+        <article><span class="step-number">02</span><h3>Understand</h3><p>Study flavour, structure and behaviour before choosing a technique.</p></article>
+        <article><span class="step-number">03</span><h3>Experiment</h3><p>Test with intention. Document what changes. Learn from each iteration.</p></article>
+        <article><span class="step-number">04</span><h3>Express</h3><p>Bring the learning together in food that feels coherent and generous.</p></article>
       </div>
     </section>
 
     <section class="contact-section section-pad" id="contact">
       <div class="contact-inner">
-        <p class="eyebrow">05 / THE NEXT CONVERSATION</p>
-        <h2>Good work<br>starts with <em>a conversation.</em></h2>
+        <p class="eyebrow">COLLABORATIONS / OPPORTUNITIES / IDEAS</p>
+        <h2>Have a good<br><em>question?</em></h2>
         <p>For professional opportunities, collaborations and culinary conversations.</p>
-        <a class="button button-light" href="https://www.instagram.com/chef_akito/" target="_blank" rel="noopener noreferrer">Connect with Akito <span>↗</span></a>
+        <a class="button button-dark" href="https://www.instagram.com/chef_akito/" target="_blank" rel="noopener noreferrer">Connect with Akito <span>↗</span></a>
       </div>
       <footer class="site-footer">
         <a class="brand footer-brand" href="#home">AKITO<span>®</span></a>
         <span>ADITYA RAJGURU · MUMBAI, INDIA</span>
-        <span>© <b id="year"></b> — CULINARY PORTFOLIO</span>
+        <span><a href="https://www.instagram.com/chef_akito/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a> &nbsp; © <b id="year"></b></span>
       </footer>
     </section>
   </main>
