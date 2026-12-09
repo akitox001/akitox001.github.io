@@ -13,3 +13,156 @@ main{position:relative;z-index:1}.hero{height:100svh;min-height:720px;position:r
 .reveal{opacity:0;transform:translateY(38px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.15,1)}.reveal.shown{opacity:1;transform:translateY(0)}.reveal-delay{transition-delay:.15s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}#atmosphere{display:none}}
 @media(max-width:760px){.topbar{height:66px;padding:0 6vw}.top-center{display:none}.top-actions{gap:18px}.hero{min-height:690px}.hero-coordinate{top:87px;left:6vw;font-size:7px}.hero-topline{top:125px;font-size:7px}.hero-foot{left:6vw;right:6vw;font-size:7px}.hero-energy{width:112vw}.hero-title{font-size:clamp(75px,19vw,145px);margin:40px 0}.hero-kicker{font-size:7px;letter-spacing:.12em}.hero-bottomline{grid-template-columns:1fr auto;row-gap:28px;max-width:480px}.hero-bottomline>p:first-child{font-size:11px}.hero-name{grid-column:1/-1;text-align:left!important}.begin-link{grid-column:2;grid-row:1/3}.section{padding:86px 7vw}.section-meta{font-size:7px;gap:18px}.manifesto{min-height:0}.manifesto-layout{grid-template-columns:25px 1fr;gap:18px;margin:75px 0 60px}.manifesto-content h2{font-size:clamp(58px,13vw,90px);margin-bottom:35px}.manifesto-copy{grid-template-columns:1fr;gap:13px;margin-left:5%}.manifesto-copy p{font-size:11px}.manifesto-copy .manifesto-lead{font-size:13px}.manifesto-watermark{font-size:180px;right:2%;top:14%}.section-foot{margin-top:60px;font-size:7px}.archive-heading{display:block;margin:70px 0 40px}.archive-heading h2{font-size:76px}.archive-heading p{margin:25px 0 0}.art-composition{height:360px}.composition-type{font-size:65px}.archive-caption{grid-template-columns:1fr;gap:0}.archive-caption p{margin:0;max-width:100%}.archive-pair{grid-template-columns:1fr;gap:42px}.art-heat,.art-botanical{height:335px}.heat-type{font-size:50px}.botanical-type{font-size:43px}.grain-layout,.alchemy-layout{grid-template-columns:1fr;gap:45px;margin:70px 0 45px}.grain-stage{height:430px}.grain-copy h2,.alchemy-copy h2{font-size:66px}.grain-copy p:not(.eyebrow){font-size:11px}.grain-marquee>div{font-size:8px;gap:22px}.alchemy-art{height:390px}.alchemy-monogram{font-size:205px}.practice-heading{display:block;margin:70px 0 45px}.practice-heading h2{font-size:70px}.practice-heading p{margin:23px 0 0}.principles article{grid-template-columns:30px 1fr 20px;gap:12px;padding:25px 0}.principles h3{font-size:37px}.principles p{grid-column:2;grid-row:2;margin-top:4px}.principles article>b{grid-column:3;grid-row:1}.contact-center{padding:110px 0 120px}.contact-center h2{font-size:clamp(58px,13vw,90px)}footer{flex-direction:column;align-items:flex-start;gap:15px}.index-panel{padding:34px 7vw}.index-panel nav a{font-size:29px}}
+
+
+/* AKITO / cohesion pass — one restrained visual system across every chapter */
+:root {
+  --ak-bg: #0b0d0a;
+  --ak-surface: #11140f;
+  --ak-surface-2: #171b14;
+  --ak-ink: #eeece2;
+  --ak-muted: #aaa99d;
+  --ak-line: rgba(238,236,226,.16);
+  --ak-accent: #c9d98b;
+  --ak-warm: #b77b55;
+}
+body { background: var(--ak-bg); color: var(--ak-ink); }
+::selection { background: var(--ak-accent); color: #10120c; }
+.topbar { background: rgba(11,13,10,.88); border-color: var(--ak-line); }
+.wordmark span, .top-center i, .sound-bars i, .index-control b { color: var(--ak-accent); }
+.sound-control[aria-pressed=true] { color: var(--ak-accent); }
+.sound-bars i { background: var(--ak-accent); }
+.index-panel { background: #20271a; color: var(--ak-ink); }
+.index-panel-head button { color: var(--ak-ink); }
+.index-panel nav a { border-color: var(--ak-line); }
+.index-panel nav a small, .index-panel> .index-foot { color: var(--ak-muted); }
+.index-panel nav b { color: var(--ak-accent); }
+.panel-scrim { background: rgba(0,0,0,.68); }
+
+.hero { background: radial-gradient(ellipse at 50% 48%, #20251a 0, #11140f 38%, var(--ak-bg) 78%); }
+.hero-coordinate, .hero-topline, .hero-foot { color: #85887b; }
+.hero-coordinate span, .hero-kicker, .hero-title sup, .begin-symbol { color: var(--ak-accent); }
+.live-dot { background: var(--ak-accent); box-shadow: 0 0 13px var(--ak-accent); }
+.hero-title { text-shadow: 0 12px 70px rgba(201,217,139,.10); }
+.energy-ring { border-color: rgba(201,217,139,.35); }
+.ring-two { border-color: rgba(201,217,139,.2); }
+.ring-three { border-color: rgba(201,217,139,.14); }
+.energy-axis { background: linear-gradient(transparent,rgba(201,217,139,.4),transparent); }
+.scroll-line { background: linear-gradient(90deg,var(--ak-accent),transparent); }
+.begin-symbol { border-color: var(--ak-accent); }
+.begin-link:hover .begin-symbol { background: var(--ak-accent); }
+
+.section { padding: clamp(82px,8vw,118px) clamp(24px,8.5vw,132px); }
+.section-meta, .section-foot { border-color: var(--ak-line); color: var(--ak-muted); }
+.section-meta span:first-child { color: var(--ak-accent); }
+.section-foot { margin-top: clamp(55px,6vw,82px); }
+.eyebrow, .entry-label, .principle-no { color: var(--ak-accent); }
+
+.manifesto, .archive, .grain, .alchemy, .practice, .contact {
+  background: var(--ak-bg);
+  color: var(--ak-ink);
+}
+.manifesto { min-height: 0; }
+.manifesto .section-meta, .grain .section-meta, .practice .section-meta,
+.contact .section-meta {
+  border-color: var(--ak-line);
+  color: var(--ak-muted);
+}
+.manifesto .section-meta span:first-child, .grain .section-meta span:first-child,
+.practice .section-meta span:first-child, .contact .section-meta span:first-child {
+  color: var(--ak-accent);
+}
+.manifesto-layout { margin-top: clamp(72px,8vw,108px); margin-bottom: clamp(55px,6vw,80px); }
+.manifesto-content h2, .archive-heading h2, .grain-copy h2,
+.alchemy-copy h2, .practice-heading h2, .contact-center h2 {
+  color: var(--ak-ink);
+}
+.manifesto-content h2 em, .archive-heading h2 em, .grain-copy h2 em,
+.alchemy-copy h2 em, .practice-heading h2 em, .principles h3 em,
+.contact-center h2 em { color: var(--ak-accent); }
+.manifesto-copy .manifesto-lead { color: #e0ded3; }
+.manifesto-copy .muted-copy, .muted-copy { color: var(--ak-muted) !important; }
+.manifesto-watermark { color: rgba(201,217,139,.055); }
+.vertical-type { color: var(--ak-muted); }
+.aside-index { color: var(--ak-accent); }
+
+.archive-heading { margin: clamp(68px,7vw,92px) 0 52px; }
+.archive-heading p, .practice-heading p { color: var(--ak-muted); }
+.art-composition { background: radial-gradient(ellipse at 51% 48%, #79553e 0, #392d24 43%, #191d16 82%); }
+.composition-object.object-b { border-color: rgba(235,216,178,.55); }
+.composition-object.object-c { background: radial-gradient(circle at 30% 30%,#c9d98b,#66733b 55%,#26301f); }
+.composition-type em { color: var(--ak-accent); }
+.art-heat { background: linear-gradient(145deg,#353d2a,#1c2218); color: var(--ak-ink); }
+.art-heat .art-top, .art-heat .art-bottom { color: var(--ak-muted); }
+.heat-disc { opacity: .86; }
+.heat-arc { border-color: rgba(201,217,139,.38); }
+.art-botanical { background: linear-gradient(145deg,#323b2d,#1b2119); color: var(--ak-ink); }
+.art-botanical .art-top, .art-botanical .art-bottom { color: var(--ak-muted); }
+.botanical-type { color: #e8e6da; }
+.botanical-type em { color: var(--ak-accent); }
+.archive-caption p, .small-caption p { color: var(--ak-muted); }
+.archive-note { border-color: var(--ak-line); color: var(--ak-muted); }
+
+.grain-layout { margin: clamp(68px,7vw,92px) 0 55px; }
+.grain-stage { background: radial-gradient(ellipse at 50% 48%,#8d7557 0,#4f4433 43%,#171b14 100%); }
+.grain-stage-title em { color: var(--ak-accent); }
+.grain-copy .eyebrow { color: var(--ak-accent); }
+.grain-copy p:not(.eyebrow) { color: var(--ak-muted); }
+.grain-copy .grain-lead { color: #e0ded3 !important; }
+.grain-tags span { border-color: rgba(201,217,139,.4); color: #d9d7cc; }
+.grain-marquee { border-color: var(--ak-line); color: #d9d7cc; }
+.grain-marquee i { color: var(--ak-accent); }
+
+.alchemy { background: var(--ak-surface); }
+.alchemy-art { background: linear-gradient(145deg,#343d2a,#171d14); color: var(--ak-ink); }
+.alchemy-art-grid {
+  background-image: linear-gradient(rgba(201,217,139,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,217,139,.08) 1px,transparent 1px);
+}
+.alchemy-orb { box-shadow: 0 0 0 1px rgba(201,217,139,.18),0 0 0 20px rgba(201,217,139,.04); }
+.alchemy-orbit { border-color: rgba(201,217,139,.55); }
+.orbit-y { border-color: rgba(201,217,139,.28); }
+.alchemy-monogram { color: #e8e6da; }
+.alchemy-monogram span { color: var(--ak-accent); }
+.alchemy-art-foot { color: #d2d0c4; }
+.alchemy-copy .eyebrow { color: var(--ak-accent); }
+.alchemy-copy h2 em, .line-link { color: var(--ak-accent); }
+.alchemy-copy p:not(.eyebrow) { color: var(--ak-muted); }
+.line-link { border-color: var(--ak-accent); }
+
+.practice { background: var(--ak-surface); }
+.practice .section-meta { border-color: var(--ak-line); color: var(--ak-muted); }
+.practice-heading { margin: clamp(68px,7vw,92px) 0 52px; }
+.practice-heading h2 em { color: var(--ak-accent); }
+.principles article, .principles article:last-child { border-color: var(--ak-line); }
+.principles h3 em { color: var(--ak-accent); }
+.principles p { color: var(--ak-muted); }
+.principles article>b { color: var(--ak-accent); }
+
+.contact { background: var(--ak-bg); padding-bottom: 30px; }
+.contact .section-meta { border-color: var(--ak-line); color: var(--ak-muted); }
+.contact-center { padding: clamp(95px,10vw,145px) 0 clamp(105px,11vw,155px); }
+.contact-center .eyebrow { color: var(--ak-accent); }
+.contact-center h2 em { color: var(--ak-accent); }
+.contact-link { border-color: var(--ak-accent); color: var(--ak-ink); }
+.contact-link span { color: var(--ak-accent); }
+.contact-placeholder { color: var(--ak-muted); }
+footer { border-color: var(--ak-line); color: var(--ak-muted); }
+footer .wordmark { color: var(--ak-ink); }
+
+.pointer-aura { background: radial-gradient(circle,rgba(201,217,139,.10),transparent 68%); }
+#atmosphere { opacity: .42; }
+.reveal { transition-duration: .85s; }
+
+/* More consistent rhythm on narrow screens */
+@media(max-width:760px) {
+  .section { padding: 76px 7vw; }
+  .manifesto-layout { margin: 68px 0 48px; }
+  .manifesto-content h2 { font-size: clamp(55px,12vw,82px); }
+  .manifesto-watermark { color: rgba(201,217,139,.04); }
+  .archive-heading, .grain-layout, .alchemy-layout, .practice-heading { margin-top: 62px; }
+  .archive-heading h2, .practice-heading h2 { font-size: clamp(60px,13vw,78px); }
+  .grain-stage { height: 390px; }
+  .alchemy-art { height: 360px; }
+  .contact-center { padding: 95px 0 105px; }
+}
