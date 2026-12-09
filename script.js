@@ -1,18 +1,18 @@
 (() => {
-  const toggle = document.getElementById("navToggle");
+  const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("siteNav");
 
   if (toggle && nav) {
     const closeMenu = () => {
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation");
+      toggle.setAttribute("aria-label", "Open menu");
       nav.classList.remove("open");
     };
 
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!open));
-      toggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
       nav.classList.toggle("open", !open);
     });
 
@@ -28,12 +28,12 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const targets = document.querySelectorAll(
-    ".section-kicker, .about-content, .exploration-card, .grain-copy, .grain-photo, .alchemy-art, .alchemy-copy, .approach-steps article, .contact-inner"
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealTargets = document.querySelectorAll(
+    ".section-marker, .intro-main, .practice-card, .grain-copy, .grain-image, .research-art, .research-copy, .principle-list article, .contact-inner"
   );
 
-  if (!reducedMotion && "IntersectionObserver" in window) {
+  if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries, activeObserver) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -43,12 +43,12 @@
       });
     }, { threshold: 0.12 });
 
-    targets.forEach((element, index) => {
+    revealTargets.forEach((element, index) => {
       element.classList.add("reveal");
-      if (index % 3 === 1) element.style.transitionDelay = "90ms";
+      if (index % 3 === 1) element.style.transitionDelay = "80ms";
       observer.observe(element);
     });
   } else {
-    targets.forEach(element => element.classList.add("is-visible"));
+    revealTargets.forEach(element => element.classList.add("is-visible"));
   }
 })();
