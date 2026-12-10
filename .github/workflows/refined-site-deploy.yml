@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'styles.css'
+      - '*.js'
+      - 'assets/**'
+      - 'Akito_ Cooking With Curiosity.png'
       - 'akito-refined-photos-replacement.zip'
       - '.github/workflows/refined-site-deploy.yml'
   workflow_dispatch:
@@ -52,10 +57,15 @@ jobs:
       - name: Prepare static Pages site
         run: |
           mkdir -p _site/assets
-          cp index.html styles.css script.js _site/
-          cp assets/*.webp _site/assets/
+          cp ./*.html ./*.css ./*.js _site/
+          cp -R assets/. _site/assets/
+          cp "Akito_ Cooking With Curiosity.png" _site/
+          test -s _site/index.html
+          test -s _site/alchemy.js
+          test -s _site/rice-explorer.js
           test -s _site/assets/akito-at-work.webp
           test -s _site/assets/plate-study-06.webp
+          test -s _site/assets/gobindobhog-rice-pack.jpg
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
