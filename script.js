@@ -41,6 +41,15 @@
     updateButtons();
   }
 
+
+  document.querySelectorAll("img[data-fallback]").forEach(image => {
+    image.addEventListener("error", () => {
+      if (image.dataset.fallback && image.src !== image.dataset.fallback) {
+        image.src = image.dataset.fallback;
+      }
+    }, { once: true });
+  });
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
