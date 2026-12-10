@@ -1247,3 +1247,39 @@ body { background: #080808; color: var(--ref-ivory); }
 @media (prefers-reduced-motion: reduce) {
   .visual-hero .hero-scene img { transform: none !important; }
 }
+
+
+/* Use the chef-photo panel from the supplied full-page reference image */
+.visual-hero .hero-scene {
+  left: auto;
+  right: 0;
+  width: 48%;
+  height: 100%;
+  background-image: url("/Akito_%20Cooking%20With%20Curiosity.png?v=akito-full-reference-hero-20261210-v6");
+  background-size: 161.5% auto;
+  background-position: 100% 5%;
+  background-repeat: no-repeat;
+  background-color: #080808;
+}
+.visual-hero .hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,rgba(8,8,8,.45),transparent 18%),
+    linear-gradient(90deg,rgba(8,8,8,.16),transparent 28%);
+  pointer-events: none;
+}
+.visual-hero .hero-scene img { display: none; }
+@media (max-width: 680px) {
+  .visual-hero .hero-scene {
+    width: 100%;
+    background-image: url("assets/akito-at-work.webp?v=akito-full-reference-hero-20261210-v6");
+    background-size: cover;
+    background-position: 52% 42%;
+  }
+}
+.reference-work::before,
+.grain::before, .grain::after,
+.alchemy-feature::before, .alchemy-feature::after,
+.research::before, .work::before { display: none !important; }
