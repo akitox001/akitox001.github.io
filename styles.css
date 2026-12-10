@@ -1982,3 +1982,14 @@ body.motion-ready .alchemy-visual {
 @media(max-width:640px){.rice-explorer{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-left:0;border-right:0}.rice-explorer-frame{height:100dvh;max-height:100dvh}.rice-explorer-workspace{grid-template-columns:1fr;grid-template-rows:minmax(210px,37%) minmax(0,1fr)}.rice-library{grid-template-rows:auto auto minmax(0,1fr) auto;border-right:0;border-bottom:1px solid rgba(239,232,220,.15)}.rice-library-top{padding:11px 13px 8px}.rice-library-top input{height:37px}.rice-filters{flex-wrap:nowrap;overflow-x:auto;padding:0 13px 9px}.rice-filter{flex:none}.rice-card-list{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:9px 13px}.rice-library-card{flex:0 0 180px;grid-template-columns:38px minmax(0,1fr) 10px;margin:0;padding:7px;gap:8px}.rice-card-swatch{width:38px;height:38px}.rice-card-swatch::before{width:22px;height:22px}.rice-card-copy strong{font-size:12px}.rice-card-copy small{font-size:7px}.rice-result-count{padding:6px 13px;font-size:7px}.rice-detail{padding:18px 15px}.rice-detail-head h3{font-size:32px}.rice-detail-lead{font-size:16px}.rice-meta-grid{gap:6px}.rice-meta-cell{padding:10px}.rice-meta-cell strong{font-size:13px}.rice-explorer-footer{display:none}}
 @media(max-width:420px){.rice-explorer-heading h2{font-size:32px}.rice-explorer-heading>p{font-size:11px}.rice-detail-head{grid-template-columns:1fr}.rice-status{max-width:max-content}}
 @media(prefers-reduced-motion:reduce){.rice-explorer[open]{animation:none!important}.rice-explorer-trigger,.rice-library-card,.rice-filter,.rice-explorer-close{transition:none!important}}
+
+
+/* SOCIAL LINKS / INSTAGRAM + LINKEDIN */
+.about-social-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; margin-top:11px; }
+.about-social-links .underlined-link { margin-top:0; }
+.contact-social-links { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.contact-social-links a { margin:0; }
+@media (max-width:680px) {
+  .about-social-links { gap:10px 18px; }
+  .contact-social-links { gap:9px; }
+}
