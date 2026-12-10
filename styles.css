@@ -1382,3 +1382,205 @@ body { background: #080808; color: var(--ref-ivory); }
   .grain-lab-card figcaption strong { font-size: 16px; }
   .grain-lab-card figcaption small { font-size: 7px; }
 }
+
+
+/* AKITO MOTION SYSTEM — 10 DEC 2026 / scroll, reveal and interaction pass */
+:root {
+  --motion-ease: cubic-bezier(.2,.72,.18,1);
+  --motion-duration: 850ms;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body.motion-ready .visual-hero .hero-scene {
+  animation: akitoSceneIn 1.55s var(--motion-ease) both;
+  will-change: transform, opacity;
+}
+body.motion-ready .hero-copy .hero-kicker,
+body.motion-ready .hero-copy h1,
+body.motion-ready .hero-copy .hero-description,
+body.motion-ready .hero-copy .hero-cta {
+  opacity: 0;
+  animation: akitoRiseIn .9s var(--motion-ease) both;
+}
+body.motion-ready .hero-copy .hero-kicker { animation-delay: 140ms; }
+body.motion-ready .hero-copy h1 { animation-delay: 260ms; }
+body.motion-ready .hero-copy .hero-description { animation-delay: 430ms; }
+body.motion-ready .hero-copy .hero-cta { animation-delay: 560ms; }
+body.motion-ready .hero-index div {
+  opacity: 0;
+  animation: akitoSlideIn .75s var(--motion-ease) both;
+}
+body.motion-ready .hero-index div:nth-child(1) { animation-delay: 350ms; }
+body.motion-ready .hero-index div:nth-child(2) { animation-delay: 450ms; }
+body.motion-ready .hero-index div:nth-child(3) { animation-delay: 550ms; }
+body.motion-ready .hero-index div:nth-child(4) { animation-delay: 650ms; }
+
+.motion-reveal {
+  opacity: 0;
+  transform: translate3d(0,36px,0) scale(.985);
+  filter: blur(5px);
+  transition:
+    opacity var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease),
+    filter var(--motion-duration) var(--motion-ease);
+  transition-delay: var(--motion-delay,0ms);
+  will-change: opacity, transform, filter;
+}
+.motion-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0,0,0) scale(1);
+  filter: blur(0);
+  will-change: auto;
+}
+
+.nav-panel a {
+  position: relative;
+  transition: color .25s ease, opacity .25s ease;
+}
+.nav-panel a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 1px;
+  background: var(--ref-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .3s var(--motion-ease);
+}
+.nav-panel a[aria-current="location"] { color: var(--ref-orange); }
+.nav-panel a[aria-current="location"]::after,
+.nav-panel a:hover::after { transform: scaleX(1); }
+
+.reference-work .gallery {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.reference-work .gallery.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.reference-work .gallery-item img {
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.035);
+  transition: transform 850ms var(--motion-ease), filter .55s ease;
+  will-change: transform;
+}
+.reference-work .gallery-item:hover img {
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.085);
+}
+.grain-lab-card {
+  transition: border-color .35s ease, box-shadow .45s var(--motion-ease);
+}
+.grain-lab-card img {
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.025);
+  transition: transform 850ms var(--motion-ease), filter .55s ease;
+  will-change: transform;
+}
+.grain-lab-card:hover {
+  border-color: rgba(228,90,43,.48);
+  box-shadow: 0 18px 42px rgba(0,0,0,.24);
+}
+.grain-lab-card:hover img {
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.065);
+}
+.gallery-controls button,
+.hero-cta,
+.feature-link,
+.underlined-link,
+.contact-action a,
+.menu-button {
+  translate: var(--mag-x,0px) var(--mag-y,0px);
+  transition: translate .24s var(--motion-ease), color .25s ease, background .25s ease, border-color .25s ease;
+}
+.visual-hero .hero-scene,
+.reference-work .gallery-item img,
+.grain-lab-card img,
+.grain-visual,
+.alchemy-visual {
+  --parallax-y: 0px;
+}
+.visual-hero .hero-scene {
+  background-position: 100% calc(5% + var(--parallax-y,0px));
+}
+.grain-visual { background-position: 0% calc(85% + var(--parallax-y,0px)); }
+.alchemy-visual { background-position: 0% calc(100% + var(--parallax-y,0px)); }
+
+.motion-cursor-glow {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle,rgba(228,90,43,.105),rgba(200,212,155,.035) 34%,transparent 70%);
+  mix-blend-mode: screen;
+  transform: translate3d(-50%,-50%,0);
+  transition: opacity .35s ease;
+}
+@media (pointer:fine) {
+  body.motion-pointer .motion-cursor-glow { opacity: 1; }
+  .reference-work .gallery-item { perspective: 1000px; }
+}
+@media (max-width:680px) {
+  .motion-reveal { transform: translate3d(0,22px,0) scale(.99); filter: blur(2px); }
+  .visual-hero .hero-scene { background-position: 52% calc(42% + var(--parallax-y,0px)); }
+  .grain-visual { background-position: 0% calc(85% + var(--parallax-y,0px)); }
+  .alchemy-visual { background-position: 0% calc(100% + var(--parallax-y,0px)); }
+  .reference-work .gallery { cursor: auto; }
+  .motion-cursor-glow { display: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto !important; }
+  body.motion-ready .visual-hero .hero-scene,
+  body.motion-ready .hero-copy .hero-kicker,
+  body.motion-ready .hero-copy h1,
+  body.motion-ready .hero-copy .hero-description,
+  body.motion-ready .hero-copy .hero-cta,
+  body.motion-ready .hero-index div {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .motion-reveal, .motion-reveal.is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .motion-cursor-glow { display: none !important; }
+}
+@keyframes akitoRiseIn {
+  from { opacity: 0; transform: translate3d(0,32px,0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+}
+@keyframes akitoSlideIn {
+  from { opacity: 0; transform: translate3d(22px,0,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes akitoSceneIn {
+  from { opacity: .3; transform: scale(1.075); filter: saturate(.7) brightness(.72); }
+  to { opacity: 1; transform: scale(1); filter: saturate(1) brightness(1); }
+}
