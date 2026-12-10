@@ -744,3 +744,23 @@ body::before { opacity: .08; }
   .grain-note-panel { height: 360px; padding: 22px; }
   .grain-note-row { grid-template-columns: 92px 1fr; gap: 10px; }
 }
+
+
+/* Hero photo extracted cleanly from the approved AKITO homepage reference. */
+.hero-reference-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: url("/Akito_%20Cooking%20With%20Curiosity.png?v=akito-reference-crop-20261210-v4");
+  background-size: 190% auto;
+  background-position: 76% 7%;
+  background-repeat: no-repeat;
+  filter: saturate(.92) brightness(.91) contrast(1.04);
+  transform: scale(1.015);
+}
+@media (max-width: 680px) {
+  .hero-reference-photo {
+    background-size: 190% auto;
+    background-position: 76% 7%;
+  }
+}
