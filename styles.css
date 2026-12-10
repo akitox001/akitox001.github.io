@@ -1283,3 +1283,102 @@ body { background: #080808; color: var(--ref-ivory); }
 .grain::before, .grain::after,
 .alchemy-feature::before, .alchemy-feature::after,
 .research::before, .work::before { display: none !important; }
+
+
+/* HERITAGE RICE — FIELD NOTES / RESEARCH DOCUMENTATION */
+
+.grain-lab {
+  position: relative;
+  padding: clamp(42px,6vw,78px) 5.5vw clamp(35px,4vw,54px);
+  background: radial-gradient(ellipse at 85% 12%,rgba(199,131,85,.075),transparent 35%), linear-gradient(180deg,#0c0d0b,#080909);
+  color: var(--ref-ivory);
+  border-top: 1px solid rgba(238,233,223,.13);
+}
+.grain-lab-heading {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(250px,390px);
+  align-items: end;
+  gap: 36px;
+  margin: 0 0 30px;
+}
+.grain-lab-heading .feature-kicker { margin-bottom: 16px; }
+.grain-lab-heading h2 {
+  margin: 0;
+  color: var(--ref-ivory);
+  font: 500 clamp(38px,4.5vw,62px)/.98 var(--serif);
+  letter-spacing: -.04em;
+}
+.grain-lab-heading h2 em { color: var(--ref-orange); }
+.grain-lab-heading > p {
+  max-width: 380px;
+  margin: 0 0 3px;
+  color: #bcb4a9;
+  font: 13px/1.7 var(--sans);
+}
+.grain-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+.grain-lab-card {
+  min-width: 0;
+  margin: 0;
+  background: #111210;
+  border: 1px solid rgba(238,233,223,.1);
+  overflow: hidden;
+}
+.grain-lab-card img {
+  display: block;
+  width: 100%;
+  height: clamp(190px,21vw,280px);
+  object-fit: cover;
+  filter: saturate(.84) brightness(.9) contrast(1.04);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease;
+}
+.grain-lab-card:hover img {
+  transform: scale(1.035);
+  filter: saturate(.98) brightness(.98) contrast(1.03);
+}
+.grain-lab-card.grain-lab-notes img { object-position: center 48%; }
+.grain-lab-card.grain-lab-pack img { object-position: center 45%; }
+.grain-lab-card figcaption {
+  display: grid;
+  gap: 7px;
+  padding: 14px 15px 17px;
+}
+.grain-lab-card figcaption span {
+  color: var(--ref-orange);
+  font: 7px var(--mono);
+  letter-spacing: .19em;
+}
+.grain-lab-card figcaption strong {
+  color: #eee9df;
+  font: 500 19px/1.18 var(--serif);
+}
+.grain-lab-card figcaption small {
+  color: #908a81;
+  font: 8px var(--mono);
+  letter-spacing: .06em;
+}
+.grain-lab-footnote {
+  margin: 22px 0 0;
+  color: #77736b;
+  font: 7px var(--mono);
+  letter-spacing: .24em;
+}
+@media (max-width: 900px) {
+  .grain-lab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .grain-lab-card img { height: clamp(190px,30vw,260px); }
+}
+@media (max-width: 600px) {
+  .grain-lab { padding: 36px 5vw 32px; }
+  .grain-lab-heading { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+  .grain-lab-heading h2 { font-size: 43px; }
+  .grain-lab-heading > p { font-size: 12px; }
+  .grain-lab-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grain-lab-card img { height: 168px; }
+  .grain-lab-card figcaption { padding: 11px 10px 13px; gap: 6px; }
+  .grain-lab-card figcaption span { font-size: 6px; letter-spacing: .12em; }
+  .grain-lab-card figcaption strong { font-size: 16px; }
+  .grain-lab-card figcaption small { font-size: 7px; }
+}
