@@ -1649,3 +1649,248 @@ body.motion-ready .hero-index div:nth-child(4) { animation-delay: 650ms; }
  .footer { font-size: 8px; }
  .feature-status { font-size: 9px; letter-spacing: .09em; }
 }
+
+
+/* AKITO MOTION PASS 02 — visibly scroll-reactive and interactive */
+:root {
+  --motion-ease: cubic-bezier(.2,.76,.18,1);
+  --motion-reveal-time: 1050ms;
+}
+body.motion-ready .header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  background: linear-gradient(180deg,rgba(5,5,5,.82),rgba(5,5,5,.10));
+  transition: background .45s ease, border-color .45s ease, box-shadow .45s ease, padding .45s ease;
+}
+body.motion-ready .header.is-scrolled {
+  background: rgba(8,8,8,.94);
+  border-bottom: 1px solid rgba(238,233,223,.15);
+  box-shadow: 0 10px 35px rgba(0,0,0,.32);
+  backdrop-filter: blur(18px);
+}
+body.motion-ready .scroll-progress {
+  height: 4px;
+  background: linear-gradient(90deg,var(--ref-orange),#f0b36e);
+  box-shadow: 0 0 18px rgba(228,90,43,.5);
+  z-index: 110;
+}
+body.motion-ready .hero-copy {
+  transform: translate3d(0,var(--hero-copy-shift,0px),0);
+  will-change: transform, opacity;
+}
+body.motion-ready .visual-hero .hero-scene {
+  background-position: 100% calc(5% + var(--hero-parallax,0px));
+}
+body.motion-ready .grain-visual {
+  background-position: 0% calc(85% + var(--parallax-y,0px));
+}
+body.motion-ready .alchemy-visual {
+  background-position: 0% calc(100% + var(--parallax-y,0px));
+}
+
+/* Larger reveal distance, blur and scale make the entrance legible. */
+.motion-enhanced .motion-reveal {
+  opacity: 0;
+  transform: translate3d(0,68px,0) scale(.955);
+  filter: blur(9px);
+  transition:
+    opacity var(--motion-reveal-time) var(--motion-ease),
+    transform var(--motion-reveal-time) var(--motion-ease),
+    filter var(--motion-reveal-time) var(--motion-ease);
+  transition-delay: var(--motion-delay,0ms);
+  will-change: opacity, transform, filter;
+}
+.motion-enhanced .motion-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0,0,0) scale(1);
+  filter: blur(0);
+  will-change: auto;
+}
+.motion-enhanced .motion-image {
+  clip-path: inset(17% 7% 17% 7% round 2px);
+  transform:
+    perspective(1200px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.14);
+  opacity: .65;
+  transition:
+    clip-path 1.15s var(--motion-ease),
+    transform 1s var(--motion-ease),
+    opacity .9s ease,
+    filter .6s ease;
+  transition-delay: var(--image-delay,0ms);
+  will-change: clip-path, transform, opacity;
+}
+.motion-enhanced .motion-image.is-in {
+  clip-path: inset(0 0 0 0 round 0);
+  transform:
+    perspective(1200px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.035);
+  opacity: 1;
+}
+.motion-enhanced .gallery-item:hover .motion-image,
+.motion-enhanced .grain-lab-card:hover .motion-image {
+  transform:
+    perspective(1200px)
+    rotateX(var(--tilt-y,0deg))
+    rotateY(var(--tilt-x,0deg))
+    translate3d(0,var(--parallax-y,0px),0)
+    scale(1.11);
+  filter: saturate(1.08) brightness(1.04);
+}
+.motion-enhanced .gallery-item,
+.motion-enhanced .grain-lab-card {
+  transform: translateZ(0);
+  transition: box-shadow .5s ease, border-color .5s ease;
+}
+.motion-enhanced .gallery-item:hover,
+.motion-enhanced .grain-lab-card:hover {
+  box-shadow: 0 22px 48px rgba(0,0,0,.28);
+}
+
+.nav-panel a[aria-current="location"] { color: var(--ref-orange); }
+.nav-panel a[aria-current="location"]::after { transform: scaleX(1); }
+
+.gallery-item img[role="button"],
+.grain-lab-card img[role="button"] {
+  cursor: zoom-in;
+}
+.reference-work .gallery { scroll-behavior: smooth; }
+.reference-work .gallery.is-dragging { scroll-behavior: auto; }
+.gallery-controls button:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.06);
+}
+.gallery-controls button:not(:disabled):active {
+  transform: scale(.94);
+}
+.hero-cta, .feature-link, .underlined-link, .contact-action a,
+.gallery-controls button, .menu-button {
+  translate: var(--mag-x,0px) var(--mag-y,0px);
+  transition:
+    translate .22s var(--motion-ease),
+    color .25s ease,
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+/* Full-screen food and research photography viewer. */
+.akito-lightbox {
+  width: min(94vw,1320px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  border: 1px solid rgba(238,233,223,.2);
+  background: #080808;
+  color: var(--ref-ivory);
+  box-shadow: 0 28px 110px rgba(0,0,0,.72);
+  overflow: hidden;
+}
+.akito-lightbox::backdrop {
+  background: rgba(0,0,0,.88);
+  backdrop-filter: blur(9px);
+}
+.akito-lightbox[open] { animation: akitoLightboxIn .35s var(--motion-ease) both; }
+.akito-lightbox-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  max-height: 94vh;
+  padding: clamp(14px,2.2vw,28px);
+}
+.akito-lightbox-toolbar,
+.akito-lightbox-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.akito-lightbox-toolbar {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(238,233,223,.18);
+  color: #bdb5a9;
+  font: 10px var(--mono);
+  letter-spacing: .16em;
+}
+.akito-lightbox button {
+  padding: 9px 12px;
+  border: 1px solid rgba(238,233,223,.35);
+  background: transparent;
+  color: var(--ref-ivory);
+  cursor: pointer;
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.akito-lightbox button:hover {
+  background: var(--ref-orange);
+  border-color: var(--ref-orange);
+  color: #080808;
+}
+.akito-lightbox-figure {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 0;
+  margin: 16px 0;
+}
+.akito-lightbox-figure img {
+  width: 100%;
+  height: min(72vh,820px);
+  max-height: 72vh;
+  object-fit: contain;
+  background: #080808;
+}
+.akito-lightbox-figure figcaption {
+  color: #e5ddd2;
+  font: 16px/1.45 var(--serif);
+  text-align: center;
+}
+.akito-lightbox-controls {
+  padding-top: 14px;
+  border-top: 1px solid rgba(238,233,223,.18);
+}
+.akito-lightbox-counter {
+  color: #b5aa9c;
+  font: 10px var(--mono);
+  letter-spacing: .15em;
+}
+@keyframes akitoLightboxIn {
+  from { opacity: 0; transform: translateY(20px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width:680px) {
+  .akito-lightbox {
+    width: 96vw;
+    max-height: 91vh;
+  }
+  .akito-lightbox-shell { max-height: 91vh; padding: 12px; }
+  .akito-lightbox-figure img { height: 68vh; max-height: 68vh; }
+  .akito-lightbox-figure figcaption { font-size: 14px; }
+  .akito-lightbox button { font-size: 9px; padding: 8px; }
+  .akito-lightbox-toolbar { font-size: 9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.motion-ready .header,
+  body.motion-ready .header.is-scrolled { transition: none !important; }
+  .motion-enhanced .motion-reveal,
+  .motion-enhanced .motion-reveal.is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .motion-enhanced .motion-image,
+  .motion-enhanced .motion-image.is-in {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .akito-lightbox[open] { animation: none !important; }
+}
