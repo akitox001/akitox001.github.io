@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=akito-motion-20261210-v4">
+  <link rel="stylesheet" href="styles.css?v=akito-interactions-20261210-v5">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -115,8 +115,113 @@
         <h2>FOOD <em>ALCHEMY.</em></h2>
         <p>A study of how food alchemy shapes human perspectives on food and the restaurant industry.</p>
         <span class="feature-status">RESEARCH PROJECT / IN DEVELOPMENT</span>
+        <button class="alchemy-folder-trigger" id="openAlchemyDossier" type="button" aria-haspopup="dialog" aria-controls="alchemyDossier">
+          <span class="alchemy-folder-icon" aria-hidden="true">▱</span><span>OPEN RESEARCH FOLDER</span><span class="alchemy-folder-arrow" aria-hidden="true">↗</span>
+        </button>
       </div>
     </section>
+    <dialog class="alchemy-dossier" id="alchemyDossier" aria-labelledby="alchemyDossierTitle" aria-describedby="alchemyDossierIntro">
+      <div class="alchemy-dossier-frame">
+        <header class="dossier-toolbar">
+          <div class="dossier-breadcrumb"><span>AKITO / PROJECT ARCHIVE</span><span>RESEARCH / 01</span></div>
+          <button class="dossier-close" id="closeAlchemyDossier" type="button" aria-label="Close Food Alchemy folder">CLOSE <span aria-hidden="true">×</span></button>
+        </header>
+        <div class="dossier-heading">
+          <p class="dossier-eyebrow">INTERACTIVE RESEARCH DOSSIER <span>•</span> FOLDER 01</p>
+          <h2 id="alchemyDossierTitle">FOOD <em>ALCHEMY.</em></h2>
+          <p id="alchemyDossierIntro">A study of how food alchemy shapes people's perspectives on food and the restaurant industry — through ingredients, technique, sensory experience and meaning.</p>
+        </div>
+        <div class="dossier-workspace">
+          <nav class="dossier-folders" role="tablist" aria-label="Food Alchemy subfolders" aria-orientation="vertical">
+            <button class="dossier-folder is-active" id="alchemy-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="alchemy-panel-overview" data-alchemy-folder="overview"><span>01</span><strong>Project overview</strong><i>↗</i></button>
+            <button class="dossier-folder" id="alchemy-tab-sensory" type="button" role="tab" aria-selected="false" aria-controls="alchemy-panel-sensory" data-alchemy-folder="sensory" tabindex="-1"><span>02</span><strong>Sensory science</strong><i>↗</i></button>
+            <button class="dossier-folder" id="alchemy-tab-chemistry" type="button" role="tab" aria-selected="false" aria-controls="alchemy-panel-chemistry" data-alchemy-folder="chemistry" tabindex="-1"><span>03</span><strong>Kitchen chemistry</strong><i>↗</i></button>
+            <button class="dossier-folder" id="alchemy-tab-restaurant" type="button" role="tab" aria-selected="false" aria-controls="alchemy-panel-restaurant" data-alchemy-folder="restaurant" tabindex="-1"><span>04</span><strong>Restaurant experience</strong><i>↗</i></button>
+            <button class="dossier-folder" id="alchemy-tab-culture" type="button" role="tab" aria-selected="false" aria-controls="alchemy-panel-culture" data-alchemy-folder="culture" tabindex="-1"><span>05</span><strong>Food &amp; identity</strong><i>↗</i></button>
+            <button class="dossier-folder" id="alchemy-tab-method" type="button" role="tab" aria-selected="false" aria-controls="alchemy-panel-method" data-alchemy-folder="method" tabindex="-1"><span>06</span><strong>Research design</strong><i>↗</i></button>
+            <button class="dossier-folder" id="alchemy-tab-sources" type="button" role="tab" aria-selected="false" aria-controls="alchemy-panel-sources" data-alchemy-folder="sources" tabindex="-1"><span>07</span><strong>Reading list</strong><i>↗</i></button>
+          </nav>
+          <div class="dossier-pages">
+            <section class="dossier-page" id="alchemy-panel-overview" role="tabpanel" aria-labelledby="alchemy-tab-overview" tabindex="0">
+              <p class="dossier-page-index">FOLDER 01 / PROJECT OVERVIEW</p>
+              <h3>What happens when food becomes <em>more than food?</em></h3>
+              <p class="dossier-lead">A dish can carry flavour, memory, craft, theatre and meaning at the same time. This project asks how those layers shape the way people perceive food and the restaurant serving it.</p>
+              <div class="dossier-note"><span>WORKING DEFINITION</span><p>In this study, <strong>Food Alchemy</strong> is a working research lens for transforming ingredients into a composed experience through culinary technique, sensory cues, cultural context and storytelling. It is not presented as a formal scientific discipline.</p></div>
+              <div class="dossier-question"><span>CORE RESEARCH QUESTION</span><p>How does food alchemy influence the way people perceive, value and remember food within the restaurant industry?</p></div>
+              <div class="dossier-three">
+                <article><span>01 / INGREDIENT</span><strong>What changes?</strong><p>Origin, structure, seasonality and the potential held in a raw material.</p></article>
+                <article><span>02 / TRANSFORMATION</span><strong>How does it change?</strong><p>Technique, heat, time, texture, aroma and composition.</p></article>
+                <article><span>03 / PERCEPTION</span><strong>What does it mean?</strong><p>Expectation, emotion, cultural memory, value and dining context.</p></article>
+              </div>
+              <p class="dossier-smallprint">PROJECT POSITION / A CHEF-LED INTERPRETATION INFORMED BY FOOD SCIENCE, SENSORY RESEARCH AND CULTURAL STUDIES.</p>
+            </section>
+            <section class="dossier-page" id="alchemy-panel-sensory" role="tabpanel" aria-labelledby="alchemy-tab-sensory" tabindex="0" hidden>
+              <p class="dossier-page-index">FOLDER 02 / SENSORY SCIENCE</p>
+              <h3>Flavour is not experienced by the tongue <em>alone.</em></h3>
+              <p class="dossier-lead">What a diner calls flavour is assembled from several signals. Taste and smell are central, while sight, sound, touch and context can shape expectation and enjoyment.</p>
+              <div class="dossier-fact-grid">
+                <article><span>VISION</span><strong>First expectation</strong><p>Colour, shape, plating and tableware can influence what a diner expects from a dish.</p></article>
+                <article><span>AROMA</span><strong>Flavour identity</strong><p>Odour interacts with taste to build the flavour experience. Aroma is not merely decoration.</p></article>
+                <article><span>SOUND &amp; TEXTURE</span><strong>Physical feedback</strong><p>Crunch, crispness and crackle are partly communicated through the sounds made while eating.</p></article>
+              </div>
+              <div class="dossier-note"><span>WHAT THE EVIDENCE SAYS</span><p>A 2023 systematic review evaluated 52 studies on visual cues and flavour perception. It found significant effects in some settings, but also mixed, limited and null results. Presentation can influence perception; it does not dictate every diner's response.</p></div>
+              <p class="dossier-citation-line">READ: <a href="https://pubmed.ncbi.nlm.nih.gov/25815982/" target="_blank" rel="noopener noreferrer">Spence (2015), Multisensory Flavor Perception</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0950329323001908" target="_blank" rel="noopener noreferrer">Motoki, Spence &amp; Velasco (2023), visual-cue review</a> · <a href="https://link.springer.com/article/10.1186/2044-7241-4-3" target="_blank" rel="noopener noreferrer">Spence (2015), Eating with our ears</a>.</p>
+            </section>
+            <section class="dossier-page" id="alchemy-panel-chemistry" role="tabpanel" aria-labelledby="alchemy-tab-chemistry" tabindex="0" hidden>
+              <p class="dossier-page-index">FOLDER 03 / KITCHEN CHEMISTRY</p>
+              <h3>Technique changes <em>the material itself.</em></h3>
+              <p class="dossier-lead">Cooking is not only assembly. Heat and processing can change colour, aroma, flavour, texture and stability through physical, chemical and biological processes.</p>
+              <div class="dossier-chemistry-feature"><span>CASE STUDY / MAILLARD REACTION</span><h4>Brown colour. New aroma. A different experience.</h4><p>The Maillard reaction is a complex group of reactions involving reducing sugars and amino compounds. It contributes to browning and the formation of characteristic aromas and flavours in cooked foods.</p><p>The outcome depends on the reactants and conditions such as temperature, pH, time and water activity. This is a useful example of a transformation explained through food chemistry rather than culinary magic.</p><a href="https://edu.rsc.org/feature/whats-cooking/4011054.article" target="_blank" rel="noopener noreferrer">ROYAL SOCIETY OF CHEMISTRY / WHAT'S COOKING? ↗</a></div>
+              <div class="dossier-note"><span>CHEF'S LENS</span><p>The useful question is not simply “Did it brown?” It is “What changed, why did it change, and did that change improve the intended flavour, aroma, texture and overall dish?”</p></div>
+              <p class="dossier-smallprint">DISTINCTION MATTERS / MAILLARD BROWNING, CARAMELISATION, ENZYMATIC BROWNING AND FERMENTATION ARE DIFFERENT PROCESSES.</p>
+            </section>
+            <section class="dossier-page" id="alchemy-panel-restaurant" role="tabpanel" aria-labelledby="alchemy-tab-restaurant" tabindex="0" hidden>
+              <p class="dossier-page-index">FOLDER 04 / RESTAURANT EXPERIENCE</p>
+              <h3>The plate is only one part of the <em>experience.</em></h3>
+              <p class="dossier-lead">A restaurant meal is encountered through food, service and setting. Lighting, sound, aroma, pacing and storytelling can influence how guests interpret the meal, not just what is on the plate.</p>
+              <div class="dossier-study"><span>FIELD EXPERIMENT / PUBLISHED 2025</span><strong>Multisensory cues and revisit intention</strong><p>A study at a participating restaurant used a 2 × 2 × 2 experimental design involving visual, auditory and olfactory cues, with 240 participants. The authors reported better perceived food quality and service experience, alongside stronger revisit intention, under the tested conditions.</p><p class="dossier-caveat">This is evidence from one study design and setting, not proof that every sensory intervention works for every restaurant or guest.</p><a href="https://doi.org/10.1080/15378020.2025.2491863" target="_blank" rel="noopener noreferrer">VIEW THE 2025 STUDY ↗</a></div>
+              <div class="dossier-study"><span>EXPLORATORY CASE STUDY / 2024</span><strong>Ultraviolet and The Alchemist</strong><p>This paper examines how two multisensory fine-dining restaurants combine cuisine with art, technologies and designed environments. It offers a framework for analysing how different media and sensory cues work together in a dining experience.</p><a href="https://doi.org/10.1016/j.ijgfs.2024.100882" target="_blank" rel="noopener noreferrer">VIEW THE 2024 PAPER ↗</a></div>
+            </section>
+            <section class="dossier-page" id="alchemy-panel-culture" role="tabpanel" aria-labelledby="alchemy-tab-culture" tabindex="0" hidden>
+              <p class="dossier-page-index">FOLDER 05 / FOOD &amp; IDENTITY</p>
+              <h3>Food carries a place, a memory and a <em>point of view.</em></h3>
+              <p class="dossier-lead">A dish is not interpreted in a cultural vacuum. Ingredients, techniques, meal rituals and ideas of what counts as familiar or appropriate can all connect to identity and shared memory.</p>
+              <div class="dossier-note"><span>CULTURAL CONTEXT</span><p>OpenStax's anthropology text describes cuisine as closely tied to cultural identity, while also explaining how foods travel, adapt and form new combinations. This gives the project a way to examine the tension between innovation, familiarity and cultural meaning.</p></div>
+              <div class="dossier-question"><span>QUESTIONS WORTH ASKING</span><ul><li>When does reinterpretation feel respectful, and when can it feel disconnected from its source?</li><li>Does a story about an ingredient change how a diner values the dish?</li><li>How do familiarity and novelty affect a guest's willingness to try something?</li></ul></div>
+              <p class="dossier-citation-line">READ: <a href="https://openstax.org/books/introduction-anthropology/pages/14-3-food-and-cultural-identity" target="_blank" rel="noopener noreferrer">OpenStax / Food and Cultural Identity</a>.</p>
+            </section>
+            <section class="dossier-page" id="alchemy-panel-method" role="tabpanel" aria-labelledby="alchemy-tab-method" tabindex="0" hidden>
+              <p class="dossier-page-index">FOLDER 06 / RESEARCH DESIGN</p>
+              <h3>Turn the idea into questions that can be <em>tested.</em></h3>
+              <p class="dossier-lead">This is a proposed framework for organising observations and participant responses. It is not a claim that these activities have already been completed.</p>
+              <div class="dossier-method-list">
+                <article><span>01</span><div><strong>Compare expectations</strong><p>Show a dish before tasting, then record what diners expect from its appearance, name and description.</p></div></article>
+                <article><span>02</span><div><strong>Isolate sensory variables</strong><p>Where practical, change one cue at a time — such as plating, aroma or sound — while keeping the food consistent.</p></div></article>
+                <article><span>03</span><div><strong>Record perception</strong><p>Use a rating scale for flavour, texture, creativity, authenticity, perceived value and memorability.</p></div></article>
+                <article><span>04</span><div><strong>Listen to the explanation</strong><p>Interview diners and chefs about why a dish felt familiar, surprising, meaningful or theatrical.</p></div></article>
+              </div>
+              <div class="dossier-question"><span>POSSIBLE OUTCOME MEASURES</span><p>Perceived food quality · emotional response · authenticity · perceived value · recall · intention to revisit.</p></div>
+              <p class="dossier-smallprint">RESEARCH INTEGRITY / SEPARATE OBSERVATION, PARTICIPANT OPINION AND THE RESEARCHER'S INTERPRETATION.</p>
+            </section>
+            <section class="dossier-page" id="alchemy-panel-sources" role="tabpanel" aria-labelledby="alchemy-tab-sources" tabindex="0" hidden>
+              <p class="dossier-page-index">FOLDER 07 / SELECTED READING</p>
+              <h3>Sources behind the <em>starting framework.</em></h3>
+              <p class="dossier-lead">A first reading list spanning multisensory perception, cooking chemistry, restaurant design and cultural identity. Open each source for the original publication.</p>
+              <ol class="dossier-source-list">
+                <li><span>2015 / CELL</span><a href="https://pubmed.ncbi.nlm.nih.gov/25815982/" target="_blank" rel="noopener noreferrer">Charles Spence — Multisensory flavor perception</a></li>
+                <li><span>2023 / FOOD QUALITY &amp; PREFERENCE</span><a href="https://www.sciencedirect.com/science/article/pii/S0950329323001908" target="_blank" rel="noopener noreferrer">Motoki, Spence &amp; Velasco — When visual cues influence taste/flavour perception: A systematic review</a></li>
+                <li><span>2015 / FLAVOUR</span><a href="https://link.springer.com/article/10.1186/2044-7241-4-3" target="_blank" rel="noopener noreferrer">Charles Spence — Eating with our ears</a></li>
+                <li><span>2020 / ROYAL SOCIETY OF CHEMISTRY</span><a href="https://edu.rsc.org/feature/whats-cooking/4011054.article" target="_blank" rel="noopener noreferrer">Martina Hestericova &amp; Neil Goalby — What's cooking?</a></li>
+                <li><span>2025 / JOURNAL OF FOODSERVICE BUSINESS RESEARCH</span><a href="https://doi.org/10.1080/15378020.2025.2491863" target="_blank" rel="noopener noreferrer">Kusumasondjaja et al. — Multisensory cues and revisit intention to restaurants</a></li>
+                <li><span>2024 / INTERNATIONAL JOURNAL OF GASTRONOMY AND FOOD SCIENCE</span><a href="https://doi.org/10.1016/j.ijgfs.2024.100882" target="_blank" rel="noopener noreferrer">Fine dining multisensory restaurants and intermediality</a></li>
+                <li><span>OPEN EDUCATIONAL TEXT / ANTHROPOLOGY</span><a href="https://openstax.org/books/introduction-anthropology/pages/14-3-food-and-cultural-identity" target="_blank" rel="noopener noreferrer">OpenStax — Food and Cultural Identity</a></li>
+              </ol>
+              <p class="dossier-smallprint">EDITORIAL NOTE / SUMMARIES ARE PARAPHRASED. FOLLOW THE LINKS FOR FULL METHODS, LIMITATIONS AND PUBLICATION DETAILS.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <section class="about section" id="about">
       <div class="section-topline"><span>01 — A LITTLE ABOUT ME</span><span>THE PERSON BEHIND THE PRACTICE</span></div>
       <div class="about-grid">
@@ -148,5 +253,6 @@
     </section>
   </main>
   <script src="script.js?v=akito-motion-20261210-v3"></script>
+  <script src="alchemy.js?v=akito-research-20261210-v1"></script>
 </body>
 </html>
