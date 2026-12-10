@@ -1,0 +1,70 @@
+name: Install refined photos and deploy AKITO site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'akito-refined-photos-replacement.zip'
+      - '.github/workflows/refined-site-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: akito-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract and validate refined photo set
+        run: |
+          mkdir -p _refined
+          unzip -o akito-refined-photos-replacement.zip -d _refined
+          for f in akito-at-work.webp plate-study-01.webp plate-study-02.webp plate-study-03.webp plate-study-04.webp plate-study-05.webp plate-study-06.webp; do
+            test -s "_refined/assets/$f"
+          done
+          mkdir -p assets
+          cp _refined/assets/*.webp assets/
+
+      - name: Commit the seven replacement assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Replace portfolio photos with refined originals"
+            git push origin HEAD:main
+          else
+            echo "Refined photos already match the repository."
+          fi
+
+      - name: Prepare static Pages site
+        run: |
+          mkdir -p _site/assets
+          cp index.html styles.css script.js _site/
+          cp assets/*.webp _site/assets/
+          test -s _site/assets/akito-at-work.webp
+          test -s _site/assets/plate-study-06.webp
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
