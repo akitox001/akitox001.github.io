@@ -61,6 +61,7 @@ jobs:
           cp -R assets/. _site/assets/
           cp "Akito_ Cooking With Curiosity.png" _site/
           test -s _site/index.html
+          test -s _site/cover-gate.js
           test -s _site/alchemy.js
           test -s _site/rice-explorer.js
           test -s _site/crystal-field.js

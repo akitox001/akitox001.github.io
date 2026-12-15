@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="cover-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,35 @@
   <link rel="stylesheet" href="styles.css?v=akito-orbit-images-20261215-v1">
 </head>
 <body>
+  <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
+    <div class="cover-meta cover-meta--top" aria-hidden="true">
+      <span>ADITYA RAJGURU</span>
+      <span>CHEF / CULINARY PRACTICE</span>
+    </div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-ring cover-ring--outer" aria-hidden="true"></div>
+    <div class="cover-ring cover-ring--inner" aria-hidden="true"></div>
+    <div class="cover-core">
+      <p class="cover-overline" id="coverTitle">A CULINARY PRACTICE / 2026—27</p>
+      <button class="cover-emblem-button" id="enterSite" type="button" aria-label="Enter the Aditya Rajguru portfolio">
+        <span class="cover-emblem electric-emblem" data-electric-emblem>
+          <img class="electric-emblem__source" src="assets/akito-bowl-mark.svg?v=akito-emblem-20261215-v1" alt="" draggable="false">
+          <canvas class="electric-emblem__canvas" aria-hidden="true"></canvas>
+        </span>
+        <span class="cover-emblem-aura" aria-hidden="true"></span>
+      </button>
+      <p class="cover-enter-label"><span>CLICK THE EMBLEM TO ENTER</span><i aria-hidden="true">↗</i></p>
+      <span class="cover-rule" aria-hidden="true"></span>
+      <p class="cover-subline">INGREDIENTS / IDEAS / INTENTION</p>
+    </div>
+    <div class="cover-meta cover-meta--bottom" aria-hidden="true">
+      <span>PORTFOLIO / ADITYA RAJGURU</span>
+      <span>MUMBAI, INDIA <b>·</b> EST. IN THE MAKING</span>
+    </div>
+    <span class="cover-coordinate cover-coordinate--left" aria-hidden="true">19°04' N / 72°52' E</span>
+    <span class="cover-coordinate cover-coordinate--right" aria-hidden="true">SCROLL TO EXPLORE AFTER ENTRY</span>
+  </div>
+  <div class="site-shell" id="siteShell" inert aria-hidden="true">
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="header">
     <a class="brand brand-emblem" href="#home" aria-label="Akito home"><span class="electric-emblem" data-electric-emblem>
@@ -441,6 +470,8 @@
       </footer>
     </section>
   </main>
+  </div>
+  <script src="cover-gate.js?v=akito-cover-gate-20261215-v1"></script>
   <script src="script.js?v=akito-motion-20261215-v4"></script>
   <script src="alchemy.js?v=akito-research-20261210-v1"></script>
   <script src="rice-explorer.js?v=akito-rice-library-20261210-v1"></script>
