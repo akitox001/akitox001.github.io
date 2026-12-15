@@ -2376,3 +2376,40 @@ body.motion-ready .alchemy-visual {
     height: 104px;
   }
 }
+
+
+/* FIELD THEMES — distinct atmospheres, not just colour swaps */
+.crystal-field { transition:background .65s ease,box-shadow .65s ease; }
+.crystal-field[data-preset="ember"] { background-image:radial-gradient(ellipse at 50% 82%,rgba(255,114,30,.3),transparent 46%),linear-gradient(180deg,#130a06,#050606 78%); }
+.crystal-field[data-preset="aurora"] { background-image:radial-gradient(ellipse at 50% 25%,rgba(57,255,197,.18),transparent 53%),linear-gradient(180deg,#071b1a,#05090e 82%); }
+.crystal-field[data-preset="plasma"] { background-image:radial-gradient(ellipse at 50% 48%,rgba(241,57,194,.2),transparent 42%),radial-gradient(ellipse at 90% 15%,rgba(57,220,255,.12),transparent 40%),linear-gradient(135deg,#130718,#05050d 80%); }
+.crystal-field[data-preset="nebula"] { background-image:radial-gradient(ellipse at 48% 46%,rgba(127,88,255,.24),transparent 51%),radial-gradient(ellipse at 78% 18%,rgba(255,98,184,.1),transparent 42%),linear-gradient(145deg,#100a22,#05050b 80%); }
+.crystal-field[data-preset="frost"] { background-image:radial-gradient(ellipse at 50% 50%,rgba(137,209,255,.16),transparent 47%),linear-gradient(155deg,#0a1a27,#05090e 80%); }
+.crystal-field[data-preset="solar"] { background-image:radial-gradient(ellipse at 50% 48%,rgba(255,183,66,.22),transparent 52%),linear-gradient(180deg,#211307,#080705 82%); }
+.crystal-field[data-preset="eclipse"] { background-image:radial-gradient(ellipse at 50% 46%,rgba(208,222,255,.1),transparent 45%),linear-gradient(145deg,#11151e,#030407 82%); }
+.crystal-field[data-preset="abyss"] { background-image:radial-gradient(ellipse at 50% 52%,rgba(36,120,255,.22),transparent 51%),linear-gradient(180deg,#051426,#03090f 85%); }
+.crystal-field-topline span:last-child { max-width:62%;text-align:right;color:var(--field-accent,var(--ref-orange));transition:color .3s ease; }
+.crystal-preset.is-active { border-color:var(--preset-color);background:rgba(255,255,255,.07); }
+.crystal-showcase .crystal-field[data-preset="aurora"] .crystal-field-bottom,
+.crystal-showcase .crystal-field[data-preset="nebula"] .crystal-field-bottom,
+.crystal-showcase .crystal-field[data-preset="frost"] .crystal-field-bottom,
+.crystal-showcase .crystal-field[data-preset="eclipse"] .crystal-field-bottom { background:linear-gradient(180deg,transparent,rgba(3,6,10,.3)); }
+@media(max-width:680px) {
+  .crystal-field-topline span:last-child { max-width:56%;font-size:6px;letter-spacing:.06em; }
+}
+
+/* RIGHT-SIZED SIGNATURE EMBLEM — restore room for the hero portrait */
+.header { height:92px; }
+.header .brand-emblem { width:82px;height:86px; }
+.header .brand-emblem .electric-emblem { width:78px;height:82px; }
+.header .nav-panel { top:92px; }
+.footer .brand-emblem { width:108px;height:112px; }
+.footer .brand-emblem .electric-emblem { width:104px;height:108px; }
+@media(max-width:680px) {
+  .header { height:78px; }
+  .header .brand-emblem { width:70px;height:74px; }
+  .header .brand-emblem .electric-emblem { width:66px;height:70px; }
+  .header .nav-panel { top:78px; }
+  .footer .brand-emblem { width:92px;height:96px; }
+  .footer .brand-emblem .electric-emblem { width:88px;height:92px; }
+}

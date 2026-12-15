@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=akito-emblem-large-20261215-v2">
+  <link rel="stylesheet" href="styles.css?v=akito-theme-engine-20261215-v3">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -59,12 +59,12 @@
         <p>A living particle field. Guide it with your pointer, stir its edge and send a pulse through the centre.</p>
         <span class="crystal-showcase-hint">MOVE TO STIR <i>·</i> TAP TO CHARGE</span>
       </div>
-            <div class="crystal-field" id="crystalField">
+            <div class="crystal-field" id="crystalField" data-preset="ember">
               <canvas class="crystal-field-canvas" id="crystalFieldCanvas" aria-hidden="true"></canvas>
-              <div class="crystal-field-topline"><span>INTERACTIVE FIELD / STUDY 01</span><span>MOVE · STIR · CHARGE</span></div>
+              <div class="crystal-field-topline"><span>INTERACTIVE FIELD / STUDY 01</span><span id="crystalFieldMode" aria-live="polite">EMBER / RISING HEAT / FLICKERING UPDRAFT</span></div>
               <div class="crystal-field-bottom">
-                <p>MOVE YOUR POINTER THROUGH THE FIELD OR TAP TO CREATE A PULSE.</p>
-                <div class="crystal-field-presets" role="group" aria-label="Choose particle field colour">
+                <p>CHOOSE A PHENOMENON · MOVE TO DISTURB IT · TAP TO TRIGGER</p>
+                <div class="crystal-field-presets" role="group" aria-label="Choose a different visual and motion theme">
                   <button type="button" class="crystal-preset is-active" data-crystal-preset="ember" aria-pressed="true" aria-label="Ember preset" title="Ember"><span></span><small>EMBER</small></button>
                   <button type="button" class="crystal-preset" data-crystal-preset="aurora" aria-pressed="false" aria-label="Aurora preset" title="Aurora"><span></span><small>AURORA</small></button>
                   <button type="button" class="crystal-preset" data-crystal-preset="plasma" aria-pressed="false" aria-label="Plasma preset" title="Plasma"><span></span><small>PLASMA</small></button>
@@ -357,7 +357,7 @@
   <script src="script.js?v=akito-motion-20261215-v4"></script>
   <script src="alchemy.js?v=akito-research-20261210-v1"></script>
   <script src="rice-explorer.js?v=akito-rice-library-20261210-v1"></script>
-  <script src="crystal-field.js?v=akito-crystal-field-20261215-v2"></script>
+  <script src="crystal-field.js?v=akito-theme-engine-20261215-v3"></script>
   <script src="scroll-expand.js?v=akito-scroll-expand-20261215-v1"></script>
   <script src="electric-emblem.js?v=akito-electric-emblem-20261215-v1"></script>
 </body>
