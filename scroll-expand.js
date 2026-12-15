@@ -159,5 +159,8 @@
 
   window.addEventListener("pagehide", () => {
     if (raf) cancelAnimationFrame(raf);
-  }, { once: true });
+    raf = 0;
+    running = false;
+  });
+  window.addEventListener("pageshow", onResize);
 })();
