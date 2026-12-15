@@ -47,9 +47,9 @@
     const render=(now,forceStatic=false)=>{
       const count=items.length;
       const front=.25;
-      const introElapsed=(now-state.introStart)/1000;
-      const intro=state.introDone?1: easeOutQuint(clamp(introElapsed/1.3,0,1));
-      if(intro>=1)state.introDone=true;
+      const introElapsed=state.introStart<0?0:(now-state.introStart)/1000;
+      const intro=state.introDone?1:(state.introStart<0?0:easeOutQuint(clamp(introElapsed/1.3,0,1)));
+      if(state.introStart>=0&&intro>=1)state.introDone=true;
       items.forEach((item,index)=>{
         let u=state.phase+index/count+state.manual;
         if(!state.introDone)u=front+wrapSigned(u-front)*intro;
