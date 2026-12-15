@@ -66,6 +66,7 @@ jobs:
           test -s _site/crystal-field.js
           test -s _site/scroll-expand.js
           test -s _site/electric-emblem.js
+          test -s _site/orbit-images.js
           test -s _site/assets/akito-bowl-mark.svg
           test -s _site/assets/akito-at-work.webp
           test -s _site/assets/plate-study-06.webp
