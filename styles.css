@@ -2054,3 +2054,17 @@ body.motion-ready .alchemy-visual {
   .crystal-field-bottom p { font-size:6px; }
 }
 @media(prefers-reduced-motion:reduce) { .crystal-preset { transition:none!important; } }
+
+
+/* HERO SHORTCUT / INTERACTIVE FIELD DISCOVERY */
+.hero-quick-link {
+  display:inline-flex; align-items:center; gap:12px; margin:13px 0 0 16px;
+  padding:0 0 5px; border-bottom:1px solid rgba(238,233,223,.38);
+  color:rgba(244,239,229,.86); font:8px var(--mono); letter-spacing:.13em;
+  transition:color .25s ease,border-color .25s ease,gap .25s ease;
+}
+.hero-quick-link span { color:var(--ref-orange); font-size:13px; }
+.hero-quick-link:hover,.hero-quick-link:focus-visible { color:#fff; border-color:var(--ref-orange); gap:16px; outline:none; }
+@media(max-width:680px) {
+  .hero-quick-link { margin:12px 0 0 10px; font-size:7px; }
+}

@@ -181,9 +181,9 @@
 
     if(sparks.length){
       for(let i=sparks.length-1;i>=0;i--){
-        const s=sparks[i];s.life+=.016*preset.speed;
+        const s=sparks[i];
         const fade=Math.max(0,1-s.life/s.duration);
-        if(fade<=0){sparks.splice(i,1);continue;}
+        if(fade<=0)continue;
         ctx.beginPath();
         const steps=12;
         for(let j=0;j<=steps;j++){
@@ -262,15 +262,15 @@
   canvas.addEventListener("pointermove",event=>{
     const r=canvas.getBoundingClientRect();
     pointer.targetX=event.clientX-r.left;pointer.targetY=event.clientY-r.top;pointer.inside=true;
-    if(!reducedMotion)start();else draw();
+    if(!reducedMotion)start();else{pointer.x=pointer.targetX;pointer.y=pointer.targetY;draw();}
   });
-  canvas.addEventListener("pointerleave",()=>{pointer.inside=false;pointer.targetX=width*.5;pointer.targetY=height*.435;if(reducedMotion)draw();});
+  canvas.addEventListener("pointerleave",()=>{pointer.inside=false;pointer.targetX=width*.5;pointer.targetY=height*.435;if(reducedMotion){pointer.x=pointer.targetX;pointer.y=pointer.targetY;draw();}});
   canvas.addEventListener("pointerdown",event=>{
     if(reducedMotion)return;
     const r=canvas.getBoundingClientRect();
     pointer.targetX=event.clientX-r.left;pointer.targetY=event.clientY-r.top;pointer.inside=true;
     pulse=1;
-    for(let i=0;i<4;i++)sparks.push({angle:Math.atan2(pointer.y-height*.435,pointer.x-width*.5)+(random()-.5)*.55,span:(.07+random()*.1)*(random()>.5?1:-1),curl:.04+random()*.06,life:0,duration:.28+random()*.18});
+    for(let i=0;i<4;i++)sparks.push({angle:Math.atan2(pointer.targetY-height*.435,pointer.targetX-width*.5)+(random()-.5)*.55,span:(.07+random()*.1)*(random()>.5?1:-1),curl:.04+random()*.06,life:0,duration:.32+random()*.2,noise:Array.from({length:13},()=>random()-.5)});
     start();
   });
 
