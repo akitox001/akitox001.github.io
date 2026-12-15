@@ -21,7 +21,7 @@
   const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const wrap=(v,n)=>((v%n)+n)%n;
   let name="ember",theme=themes[name],w=1,h=1,dpr=1,time=0,last=0,raf=0,visible=true;
-  let particles=[],pulses=[],sparks=[],seed=18273;
+  let particles=[],pulses=[],sparks=[],impacts=[],seed=18273;
   const pointer={x:0,y:0,tx:0,ty:0,vx:0,vy:0,inside:false};
   const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   const rgb=hex=>{const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];};
@@ -34,7 +34,7 @@
       speed:.04+rand()*.2,phase:rand()*TAU,drift:.25+rand()*.85,
       x:rand(),y:rand(),size:.55+rand()*1.5,spin:rand()>.5?1:-1
     }));
-    pulses=[];sparks=[];
+    pulses=[];sparks=[];impacts=[];
   }
   function setTheme(next){
     if(!themes[next])return;
@@ -220,6 +220,296 @@
       ctx.stroke();ctx.restore();
     }
   }
+
+  function drawClickAnimations(now){
+    impacts=impacts.filter(item=>now-item.born<item.duration);
+    for(const item of impacts){
+      const age=clamp((now-item.born)/item.duration,0,1);
+      const fade=Math.pow(1-age,.8);
+      const expand=1-Math.pow(1-age,3);
+      const unit=Math.min(w,h);
+      const x=item.x,y=item.y;
+      ctx.save();
+      ctx.globalCompositeOperation="screen";
+      ctx.lineCap="round";
+      ctx.lineJoin="round";
+
+      if(item.theme==="ember"){
+        // A plume of individual flame tongues rises from the impact.
+        for(let i=0;i<9;i++){
+          const offset=(i-4)*unit*.018;
+          const height=unit*(.16+(i%4)*.035)*expand;
+          const sway=Math.sin(age*8+i*1.7+item.seed)*unit*.025;
+          const width=unit*(.009+(i%3)*.004)*(1-age*.45);
+          const grad=ctx.createLinearGradient(x+offset,y,x+offset+sway,y-height);
+          grad.addColorStop(0,rgba(item.b,fade*.05));
+          grad.addColorStop(.42,rgba(item.a,fade*.8));
+          grad.addColorStop(1,rgba("#FFF0C5",0));
+          ctx.beginPath();
+          ctx.moveTo(x+offset,y);
+          ctx.bezierCurveTo(x+offset-sway*.2,y-height*.28,
+            x+offset+sway*1.4,y-height*.68,x+offset+sway,y-height);
+          ctx.strokeStyle=grad;
+          ctx.lineWidth=width;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=18*(1-age);
+          ctx.stroke();
+        }
+        for(let i=0;i<7;i++){
+          const rise=expand*unit*(.06+(i%4)*.025);
+          const px=x+Math.sin(i*12+item.seed)*unit*.09;
+          const py=y-rise;
+          ctx.beginPath();
+          ctx.ellipse(px,py,1.2+fade,2.8+fade*2,-.2,0,TAU);
+          ctx.fillStyle=rgba(i%2?item.b:"#FFF0C5",fade*.8);
+          ctx.fill();
+        }
+
+      }else if(item.theme==="aurora"){
+        // Several translucent curtains unfurl sideways and ripple upwards.
+        const span=unit*(.08+expand*.62);
+        for(let band=0;band<5;band++){
+          const baseY=y-expand*unit*(.025+band*.022);
+          ctx.beginPath();
+          for(let step=0;step<=80;step++){
+            const t=step/80*2-1;
+            const px=x+t*span;
+            const wave=Math.sin(t*5.8+age*5+band*.9)*unit*.035+
+              Math.sin(t*12-age*3+band)*unit*.012;
+            const py=baseY+wave*(.4+Math.abs(t));
+            if(step===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+          }
+          const grad=ctx.createLinearGradient(x-span,baseY,x+span,baseY);
+          grad.addColorStop(0,rgba(item.a,0));
+          grad.addColorStop(.5,rgba(band%2?item.b:item.a,fade*.5));
+          grad.addColorStop(1,rgba(item.a,0));
+          ctx.strokeStyle=grad;
+          ctx.lineWidth=unit*(.014+band*.002)*(1-age*.45);
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=24*(1-age);
+          ctx.stroke();
+        }
+
+      }else if(item.theme==="plasma"){
+        // A branching electric discharge flashes out from the click point.
+        const flicker=.35+.65*Math.abs(Math.sin(now*.055+item.seed));
+        for(let bolt=0;bolt<9;bolt++){
+          const angle=bolt/9*TAU+item.seed*.0001;
+          const length=unit*(.14+(bolt%4)*.045)*expand;
+          ctx.beginPath();
+          ctx.moveTo(x,y);
+          for(let step=1;step<=8;step++){
+            const f=step/8;
+            const jitter=step===8?0:Math.sin(item.seed+bolt*19+step*13)*unit*.014*expand;
+            ctx.lineTo(x+Math.cos(angle)*length*f+Math.cos(angle+Math.PI/2)*jitter,
+              y+Math.sin(angle)*length*f+Math.sin(angle+Math.PI/2)*jitter);
+          }
+          ctx.strokeStyle=rgba("#FFFFFF",fade*flicker);
+          ctx.lineWidth=bolt%3===0?1.8:1;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=24*(1-age);
+          ctx.stroke();
+          if(bolt%2===0){
+            const branchX=x+Math.cos(angle)*length*.58;
+            const branchY=y+Math.sin(angle)*length*.58;
+            const branchAngle=angle+(bolt%4===0?1:-1)*.72;
+            ctx.beginPath();
+            ctx.moveTo(branchX,branchY);
+            for(let step=1;step<=4;step++){
+              const f=step/4;
+              const jitter=Math.sin(item.seed+step*29+bolt)*unit*.012*expand;
+              ctx.lineTo(branchX+Math.cos(branchAngle)*length*.38*f+
+                Math.cos(branchAngle+Math.PI/2)*jitter,
+                branchY+Math.sin(branchAngle)*length*.38*f+
+                Math.sin(branchAngle+Math.PI/2)*jitter);
+            }
+            ctx.lineWidth=.85;
+            ctx.strokeStyle=rgba(item.b,fade*.85*flicker);
+            ctx.stroke();
+          }
+        }
+        ctx.beginPath();
+        ctx.arc(x,y,2+expand*unit*.009,0,TAU);
+        ctx.fillStyle=rgba("#FFFFFF",fade*flicker);
+        ctx.shadowBlur=22;
+        ctx.fill();
+
+      }else if(item.theme==="nebula"){
+        // Four curled arms bloom and rotate into a miniature galaxy.
+        const reach=unit*(.035+expand*.4);
+        for(let arm=0;arm<4;arm++){
+          ctx.beginPath();
+          for(let step=0;step<=110;step++){
+            const t=step/110;
+            const angle=t*TAU*1.55+arm*TAU/4+age*2.8;
+            const radius=reach*t;
+            const px=x+Math.cos(angle)*radius;
+            const py=y+Math.sin(angle)*radius*.8;
+            if(step===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+          }
+          ctx.strokeStyle=rgba(arm%2?item.b:item.a,fade*(.72-arm*.1));
+          ctx.lineWidth=arm===0?1.8:1.05;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=22*(1-age);
+          ctx.stroke();
+        }
+        const core=ctx.createRadialGradient(x,y,0,x,y,reach*.42);
+        core.addColorStop(0,rgba(item.b,fade*.48));
+        core.addColorStop(1,rgba(item.a,0));
+        ctx.fillStyle=core;
+        ctx.fillRect(x-reach,y-reach,reach*2,reach*2);
+
+      }else if(item.theme==="frost"){
+        // Angular fractures split from the impact like cracking ice.
+        for(let ray=0;ray<8;ray++){
+          const angle=ray/8*TAU+item.seed*.0001;
+          const length=unit*(.12+(ray%3)*.04)*expand;
+          ctx.beginPath();
+          ctx.moveTo(x,y);
+          let px=x,py=y;
+          for(let step=1;step<=6;step++){
+            const f=step/6;
+            const side=step===6?0:Math.sin(item.seed+ray*17+step*9)*unit*.012;
+            px=x+Math.cos(angle)*length*f+Math.cos(angle+Math.PI/2)*side;
+            py=y+Math.sin(angle)*length*f+Math.sin(angle+Math.PI/2)*side;
+            ctx.lineTo(px,py);
+          }
+          ctx.strokeStyle=rgba("#FFFFFF",fade*.95);
+          ctx.lineWidth=1;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=15*(1-age);
+          ctx.stroke();
+          if(ray%2===0){
+            ctx.beginPath();
+            ctx.moveTo(x+Math.cos(angle)*length*.55,y+Math.sin(angle)*length*.55);
+            ctx.lineTo(x+Math.cos(angle+.65)*length*.82,y+Math.sin(angle+.65)*length*.82);
+            ctx.strokeStyle=rgba(item.b,fade*.9);
+            ctx.lineWidth=.8;
+            ctx.stroke();
+          }
+        }
+        for(let shard=0;shard<8;shard++){
+          const a=shard/8*TAU+item.seed*.0002;
+          const radius=unit*(.04+expand*.17);
+          ctx.save();
+          ctx.translate(x+Math.cos(a)*radius,y+Math.sin(a)*radius);
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(0,-4*fade);ctx.lineTo(2*fade,0);
+          ctx.lineTo(0,4*fade);ctx.lineTo(-2*fade,0);
+          ctx.closePath();
+          ctx.fillStyle=rgba(item.b,fade*.78);
+          ctx.fill();
+          ctx.restore();
+        }
+
+      }else if(item.theme==="solar"){
+        // A bright corona throws radial rays and three distinct shock rings.
+        const reach=unit*(.07+expand*.42);
+        const core=ctx.createRadialGradient(x,y,0,x,y,reach*.26);
+        core.addColorStop(0,rgba("#FFFFFF",fade*.9));
+        core.addColorStop(.4,rgba(item.b,fade*.75));
+        core.addColorStop(1,rgba(item.a,0));
+        ctx.fillStyle=core;
+        ctx.fillRect(x-reach*.3,y-reach*.3,reach*.6,reach*.6);
+        for(let ray=0;ray<40;ray++){
+          const angle=ray/40*TAU+item.seed*.0001;
+          const strength=.55+.45*Math.sin(ray*13.1+item.seed);
+          ctx.beginPath();
+          ctx.moveTo(x+Math.cos(angle)*reach*.3,y+Math.sin(angle)*reach*.3);
+          ctx.lineTo(x+Math.cos(angle)*reach*(.66+strength*.34),
+            y+Math.sin(angle)*reach*(.66+strength*.34));
+          ctx.strokeStyle=rgba(ray%4===0?item.b:item.a,fade*.82);
+          ctx.lineWidth=(ray%5===0?1.8:.8)*fade;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=18*(1-age);
+          ctx.stroke();
+        }
+        for(let ring=0;ring<3;ring++){
+          ctx.beginPath();
+          ctx.arc(x,y,reach*(.35+ring*.25),0,TAU);
+          ctx.strokeStyle=rgba(ring===1?item.b:item.a,fade*(.65-ring*.14));
+          ctx.lineWidth=ring===0?1.6:.8;
+          ctx.shadowBlur=18*(1-age);
+          ctx.stroke();
+        }
+
+      }else if(item.theme==="eclipse"){
+        // The point collapses into a dark lens with warped accretion rings.
+        const disk=unit*(.035+expand*.19);
+        ctx.save();
+        ctx.globalCompositeOperation="source-over";
+        const dark=ctx.createRadialGradient(x-disk*.25,y-disk*.3,disk*.04,x,y,disk*1.1);
+        dark.addColorStop(0,"rgba(0,0,0,.99)");
+        dark.addColorStop(.78,"rgba(1,3,10,.98)");
+        dark.addColorStop(1,rgba(item.a,.1));
+        ctx.beginPath();
+        ctx.arc(x,y,disk,0,TAU);
+        ctx.fillStyle=dark;
+        ctx.fill();
+        ctx.restore();
+        for(let ring=0;ring<4;ring++){
+          ctx.beginPath();
+          ctx.ellipse(x,y,disk*(1.25+ring*.25),disk*(.28+ring*.07),
+            item.seed*.0001+age*.5*(ring%2?1:-1),.1,TAU*.92);
+          ctx.strokeStyle=rgba(ring%2?item.b:item.a,fade*(.72-ring*.13));
+          ctx.lineWidth=ring===0?1.6:.8;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=19*(1-age);
+          ctx.stroke();
+        }
+        for(let ray=0;ray<10;ray++){
+          const angle=ray/10*TAU+item.seed*.0001;
+          const start= disk*2.9;
+          ctx.beginPath();
+          ctx.moveTo(x+Math.cos(angle)*start,y+Math.sin(angle)*start*.62);
+          ctx.quadraticCurveTo(x+Math.cos(angle+.65)*disk*1.8,
+            y+Math.sin(angle+.65)*disk*1.2,
+            x+Math.cos(angle)*disk*1.08,y+Math.sin(angle)*disk*.62);
+          ctx.strokeStyle=rgba(item.b,fade*.48);
+          ctx.lineWidth=.8;
+          ctx.stroke();
+        }
+
+      }else if(item.theme==="abyss"){
+        // Low-frequency pressure rings travel through the water as bubbles rise.
+        for(let ring=0;ring<4;ring++){
+          const p=clamp(expand-ring*.13,0,1);
+          const radius=unit*(.035+p*.35);
+          ctx.beginPath();
+          for(let step=0;step<=100;step++){
+            const angle=step/100*TAU;
+            const wave=Math.sin(angle*5+age*8+ring)*unit*.012;
+            const px=x+Math.cos(angle)*(radius+wave);
+            const py=y+Math.sin(angle)*(radius+wave);
+            if(step===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+          }
+          ctx.strokeStyle=rgba(ring%2?item.b:item.a,fade*(.58-ring*.08));
+          ctx.lineWidth=ring===0?1.6:.8;
+          ctx.shadowColor=item.glow;
+          ctx.shadowBlur=15*(1-age);
+          ctx.stroke();
+        }
+        for(let bubble=0;bubble<12;bubble++){
+          const phase=item.seed*.0001+bubble*2.399;
+          const rise=expand*unit*(.12+(bubble%4)*.045);
+          const bx=x+Math.sin(phase+age*4)*unit*.08;
+          const by=y-rise+Math.cos(phase+age*3)*unit*.012;
+          const radius=1+(bubble%3)*.8;
+          ctx.beginPath();
+          ctx.arc(bx,by,radius,0,TAU);
+          ctx.strokeStyle=rgba(bubble%2?item.b:item.a,fade*.72);
+          ctx.lineWidth=.8;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(bx-radius*.28,by-radius*.3,.6,0,TAU);
+          ctx.fillStyle=rgba("#FFFFFF",fade*.68);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+  }
   function draw(now){
     ctx.clearRect(0,0,w,h);const cx=w*.5,cy=h*.435,r=Math.min(w*.31,h*.335,150);
     glow(cx,cy,r*2.1);geometry(cx,cy,r,time);
@@ -228,14 +518,11 @@
       core.addColorStop(0,"rgba(20,22,22,.82)");core.addColorStop(.72,"rgba(7,10,10,.78)");core.addColorStop(1,rgba(theme.a,.075));
       ctx.beginPath();ctx.arc(cx,cy,r*.9,0,TAU);ctx.fillStyle=core;ctx.fill();
     }
-    drawParticles(cx,cy,r,time);drawEffects(cx,cy,r,now||performance.now());
+    drawParticles(cx,cy,r,time);drawEffects(cx,cy,r,now||performance.now());drawClickAnimations(now||performance.now());
   }
   function burst(x,y,now){
-    const n=name==="plasma"?14:name==="solar"?12:8;
-    for(let i=0;i<n;i++)sparks.push({x:x,y:y,angle:i/n*TAU+(rand()-.5)*.24,length:8+rand()*Math.min(w,h)*.13,born:now,life:360+rand()*360,seed:rand()*TAU,color:i%2?theme.b:theme.a});
-    if(sparks.length>52)sparks=sparks.slice(-52);
-    pulses.push({x:x,y:y,born:now,duration:name==="frost"?1150:850});
-    if(pulses.length>5)pulses.shift();
+    impacts.push({theme:name,x:x,y:y,born:now,seed:rand()*100000,duration:name==="nebula"?1600:name==="frost"?1450:name==="eclipse"?1650:name==="abyss"?1750:name==="aurora"?1500:1150,a:theme.a,b:theme.b,glow:theme.glow});
+    if(impacts.length>4)impacts.shift();
   }
   function frame(now){
     raf=0;if(!visible||document.hidden)return;
