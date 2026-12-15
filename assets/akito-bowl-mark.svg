@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-labelledby="title desc">
+  <title id="title">Bowl and Japanese katakana A emblem</title>
+  <desc id="desc">A refined line-art bowl beneath the Japanese katakana character ア.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <text x="120" y="116" text-anchor="middle" fill="#eee7dc" stroke="none"
+      font-family="'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif"
+      font-size="112" font-weight="500">ア</text>
+    <path d="M43 145 C77 127 163 127 197 145 C163 165 77 165 43 145Z"
+      stroke="#eee7dc" stroke-width="5.5"/>
+    <path d="M50 150 C56 181 81 198 120 200 C159 198 184 181 190 150"
+      stroke="#eee7dc" stroke-width="5.5"/>
+    <path d="M101 202 Q120 208 139 202" stroke="#c58a5c" stroke-width="4"/>
+    <path d="M57 144 C83 133 157 133 183 144" stroke="#c58a5c" stroke-width="2.4" opacity=".9"/>
+  </g>
+</svg>

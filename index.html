@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080a09">
+  <link rel="icon" type="image/svg+xml" href="assets/akito-bowl-mark.svg?v=akito-emblem-20261215-v1">
   <meta name="description" content="Aditya Rajguru — Mumbai-based chef exploring culinary practice, ingredient research, heritage rice and food alchemy.">
   <title>AKITO — Aditya Rajguru / Culinary Practice</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +15,10 @@
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="header">
-    <a class="brand" href="#home" aria-label="Akito home">AKITO<span>•</span></a>
+    <a class="brand brand-emblem" href="#home" aria-label="Akito home"><span class="electric-emblem" data-electric-emblem>
+        <img class="electric-emblem__source" src="assets/akito-bowl-mark.svg?v=akito-emblem-20261215-v1" alt="" draggable="false">
+        <canvas class="electric-emblem__canvas" aria-hidden="true"></canvas>
+      </span></a>
     <span class="header-caption">CHEF / RESEARCHER / CULINARY CREATOR</span>
     <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navPanel" aria-label="Open navigation" type="button">
       <span></span><span></span><small>MENU</small>
@@ -341,7 +345,10 @@
         </div>
       </div>
       <footer class="footer">
-        <a class="brand" href="#home">AKITO<span>®</span></a>
+        <a class="brand brand-emblem brand-emblem--footer" href="#home" aria-label="Return to home"><span class="electric-emblem" data-electric-emblem>
+        <img class="electric-emblem__source" src="assets/akito-bowl-mark.svg?v=akito-emblem-20261215-v1" alt="" draggable="false">
+        <canvas class="electric-emblem__canvas" aria-hidden="true"></canvas>
+      </span></a>
         <span>ADITYA RAJGURU / CHEF</span>
         <span>© <b id="year"></b> ALL GOOD THINGS IN PROGRESS</span>
       </footer>
@@ -352,5 +359,6 @@
   <script src="rice-explorer.js?v=akito-rice-library-20261210-v1"></script>
   <script src="crystal-field.js?v=akito-crystal-field-20261215-v2"></script>
   <script src="scroll-expand.js?v=akito-scroll-expand-20261215-v1"></script>
+  <script src="electric-emblem.js?v=akito-electric-emblem-20261215-v1"></script>
 </body>
 </html>
