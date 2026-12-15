@@ -208,7 +208,7 @@
       if (rect.top <= marker && rect.bottom > marker) current = section;
     });
 
-    const currentNavId = current.id === "grain-lab" ? "grain" : current.id;
+    const currentNavId = current.id === "grain-lab" ? "grain" : current.id === "interactive-study" ? "home" : current.id;
     navLinks.forEach(link => {
       if (link.hash === "#" + currentNavId) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");

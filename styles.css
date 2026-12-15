@@ -1996,9 +1996,22 @@ body.motion-ready .alchemy-visual {
 
 
 /* CRYSTALLIZED FIELD / interactive visual study adapted for the static portfolio */
-.alchemy-feature .crystal-field {
-  position:relative; isolation:isolate; overflow:hidden; display:block; min-height:340px;
-  background:#070908;
+.crystal-showcase {
+  position:relative; display:grid; grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);
+  gap:clamp(24px,5vw,74px); align-items:center; padding:clamp(20px,3vw,34px) 5.5vw;
+  background:linear-gradient(110deg,#090b0a,#050606 68%); border-top:1px solid rgba(238,233,223,.12);
+}
+.crystal-showcase-copy { max-width:360px; }
+.crystal-showcase-copy .feature-kicker { margin:0 0 14px; color:#b6aea2; font:9px/1.5 var(--mono); letter-spacing:.14em; }
+.crystal-showcase-copy .feature-kicker span { display:inline-block; width:18px; height:1px; margin:0 0 3px 8px; background:var(--ref-orange); }
+.crystal-showcase-copy h2 { margin:0 0 13px; color:var(--ref-ivory); font:800 clamp(34px,4vw,52px)/.92 var(--sans); letter-spacing:-.075em; }
+.crystal-showcase-copy h2 em { color:var(--ref-orange); font-style:normal; }
+.crystal-showcase-copy > p:not(.feature-kicker) { max-width:330px; margin:0; color:#c1b9ae; font:14px/1.75 var(--sans); }
+.crystal-showcase-hint { display:inline-block; margin-top:16px; color:var(--ref-orange); font:8px var(--mono); letter-spacing:.14em; }
+.crystal-showcase-hint i { margin:0 5px; color:#8f877e; font-style:normal; }
+.crystal-showcase .crystal-field {
+  position:relative; isolation:isolate; overflow:hidden; display:block; width:100%;
+  height:clamp(320px,29vw,410px); min-height:320px; background:#070908;
   background-image:radial-gradient(ellipse at 48% 43%,rgba(80,47,26,.24),transparent 49%),linear-gradient(135deg,#0b0d0c,#050606 72%);
   box-shadow:0 18px 60px rgba(0,0,0,.45);
 }
@@ -2022,8 +2035,18 @@ body.motion-ready .alchemy-visual {
 .crystal-preset[data-crystal-preset="solar"] { --preset-color:#ffd36e; }
 .crystal-preset[data-crystal-preset="eclipse"] { --preset-color:#ffffff; }
 .crystal-preset[data-crystal-preset="abyss"] { --preset-color:#3f7bff; }
+@media(max-width:900px) {
+  .crystal-showcase { grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr); gap:22px; padding:22px 5vw; }
+  .crystal-showcase-copy h2 { font-size:clamp(31px,4vw,42px); }
+}
 @media(max-width:680px) {
-  .alchemy-feature .crystal-field { min-height:320px; }
+  .crystal-showcase { grid-template-columns:1fr; gap:12px; padding:25px 5vw 28px; }
+  .crystal-showcase-copy { max-width:520px; }
+  .crystal-showcase-copy .feature-kicker { margin-bottom:8px; }
+  .crystal-showcase-copy h2 { font-size:40px; margin-bottom:8px; }
+  .crystal-showcase-copy > p:not(.feature-kicker) { font-size:12px; line-height:1.65; }
+  .crystal-showcase-hint { margin-top:9px; }
+  .crystal-showcase .crystal-field { height:320px; min-height:320px; }
   .crystal-field-topline { font-size:7px; }
   .crystal-field-presets { gap:2px; padding:5px 3px; }
   .crystal-preset { padding:6px 0; }

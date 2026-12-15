@@ -28,7 +28,7 @@
   let raf = 0, alive = true, visible = true, last = 0, elapsed = 0;
   let particles = [], sparks = [];
   let pulse = 0, sparkClock = .16;
-  const pointer = {x:0,y:0,inside:false};
+  const pointer = {x:0,y:0,targetX:0,targetY:0,vx:0,vy:0,inside:false};
   let seed = 18473;
 
   const random = () => {
@@ -51,7 +51,7 @@
       angle:random()*TAU,
       radius:Math.sqrt(random())*1.22,
       depth:random()*2-1,
-      speed:(.025+random()*.12)*(random()>.5?1:-1),
+      speed:(.045+random()*.17)*(random()>.5?1:-1),
       sway:random()*TAU,
       size:.45+random()*1.25,
       phase:random()*TAU,
@@ -77,7 +77,11 @@
     const radius = Math.min(width*.31,height*.335,150);
     const color = preset.color;
     const t = elapsed;
-    const charge = pulse + (pointer.inside ? .35 : 0);
+    const charge = pulse + (pointer.inside ? .5 : 0);
+    const pointerSpeed = Math.hypot(pointer.vx,pointer.vy);
+    const pointerAngle = pointer.inside ? Math.atan2(pointer.y-cy,pointer.x-cx) : -.8;
+    const touchRange = pointer.inside ? Math.exp(-Math.pow((Math.hypot(pointer.x-cx,pointer.y-cy)/Math.max(radius,1)-.82)/.62,2)) : 0;
+    const breath = Math.sin(t*.46)*radius*.012 + Math.sin(t*.19+1.4)*radius*.006;
     const glow = ctx.createRadialGradient(cx,cy,0,cx,cy,radius*1.85);
     glow.addColorStop(0,rgba(color,.16*preset.glow));
     glow.addColorStop(.48,rgba(color,.055*preset.glow));
@@ -96,11 +100,23 @@
 
     ctx.save();
     ctx.globalCompositeOperation="lighter";
-    for(let i=0;i<3;i++){
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    for(let ring=0;ring<3;ring++){
       ctx.beginPath();
-      ctx.ellipse(cx,cy,radius*(1.025+i*.065),radius*(.97+i*.055),-.13,0,TAU);
-      ctx.strokeStyle=rgba(color,.11-i*.025);
-      ctx.lineWidth=i===0?1.2:.65;
+      for(let step=0;step<=180;step++){
+        const a=step/180*TAU;
+        const lowWave=Math.sin(a*3.1+t*.32+ring*.85)*.006;
+        const highWave=Math.sin(a*6.7-t*.21-ring*.7)*.0035;
+        const organic=radius*(lowWave+highWave);
+        const r=radius*(1.025+ring*.065)+breath+organic;
+        const x=cx+Math.cos(a)*r;
+        const y=cy+Math.sin(a)*r*.965;
+        if(step===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle=rgba(color,.11-ring*.025);
+      ctx.lineWidth=ring===0?1.2:.65;
       ctx.shadowColor=color;ctx.shadowBlur=12*preset.glow;
       ctx.stroke();
     }
@@ -113,12 +129,14 @@
         const h1=Math.sin(a*(4+strand%3)+t*(.55+strand*.07)+phase);
         const h2=Math.sin(a*(9+strand%4)-t*(.82+strand*.035)+phase*1.7);
         const h3=Math.sin(a*(19+strand%5)+t*(1.05+strand*.04)-phase);
-        const ripple=(h1*.46+h2*.34+h3*.2)*radius*(.012+.019*preset.crackle);
-        const hotAngle=pointer.inside?Math.atan2(pointer.y-cy,pointer.x-cx):-.8;
-        let delta=Math.atan2(Math.sin(a-hotAngle),Math.cos(a-hotAngle));
-        const hot=Math.exp(-(delta*delta)/.22)*charge;
-        const flare=Math.pow(Math.max(0,Math.sin(a*(6+strand%2)+t*1.4+phase)),8)*radius*.055*preset.flares;
-        const r=radius+ripple+flare+hot*radius*.018;
+        const ripple=(h1*.43+h2*.32+h3*.25)*radius*(.016+.025*preset.crackle);
+        const delta=Math.atan2(Math.sin(a-pointerAngle),Math.cos(a-pointerAngle));
+        const hot=Math.exp(-(delta*delta)/.34)*touchRange;
+        const drag=(pointer.vx*Math.cos(a)+pointer.vy*Math.sin(a))/Math.max(width,height,1);
+        const fluid=hot*radius*(.016+.018*Math.sin(a*2.1+t*.72+phase))+drag*radius*.045;
+        const breathing=breath*(.72+.18*Math.sin(a*2.3+phase));
+        const flare=Math.pow(Math.max(0,Math.sin(a*(5.6+strand%2)+t*1.15+phase)),7)*radius*.048*preset.flares;
+        const r=radius+ripple+flare+fluid+breathing+hot*radius*.012;
         const x=cx+Math.cos(a)*r;
         const y=cy+Math.sin(a)*r;
         if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
@@ -133,22 +151,23 @@
     ctx.shadowBlur=0;
 
     for(const p of particles){
-      let a=p.angle+t*p.speed*(preset.motion==="orbit"?1.65:1);
+      let a=p.angle+t*p.speed*(preset.motion==="orbit"?1.75:1)+Math.sin(t*.29+p.sway)*.055;
       let travel=0;
       if(preset.motion==="rise")travel=-((t*p.drift*13+p.phase*18)%(radius*2.25));
       else if(preset.motion==="fall")travel=(t*p.drift*11+p.phase*18)%(radius*2.25);
       else if(preset.motion==="drift")travel=Math.sin(t*.42+p.phase)*radius*.09;
       else travel=Math.sin(t*.7+p.phase)*radius*.035;
-      let rr=p.radius*radius;
-      let x=cx+Math.cos(a)*rr;
-      let y=cy+Math.sin(a)*rr*.92+travel;
+      const radial=p.radius*radius+Math.sin(t*.38+p.phase)*radius*.012+Math.sin(t*.17+p.sway)*radius*.018;
+      let x=cx+Math.cos(a)*radial;
+      let y=cy+Math.sin(a)*radial*.92+travel;
       if(pointer.inside){
         const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);
-        const influence=Math.exp(-(dist*dist)/(radius*radius*.11));
+        const influence=Math.exp(-(dist*dist)/(radius*radius*.19));
         if(dist>0.1){
-          const force=influence*(8+12*charge);
-          x+=(dx/dist)*force;
-          y+=(dy/dist)*force;
+          const force=influence*(3+pointerSpeed*.016);
+          const swirl=influence*(3+pointerSpeed*.025);
+          x+=(dx/dist)*force*.3-(dy/dist)*swirl*.34+(pointer.vx/Math.max(width,1))*influence*2.6;
+          y+=(dy/dist)*force*.3+(dx/dist)*swirl*.34+(pointer.vy/Math.max(height,1))*influence*2.6;
         }
       }
       const front=.42+.58*(1+p.depth)/2;
@@ -171,7 +190,7 @@
           const f=j/steps;
           const a=s.angle+s.span*f;
           const bend=Math.sin(f*Math.PI)*s.curl*radius;
-          const jitter=(j===0||j===steps)?0:(random()-.5)*radius*.035;
+          const jitter=(j===0||j===steps)?0:(s.noise[j]||0)*radius*.012;
           const r=radius*(1.015+f*.035)+bend+jitter;
           const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
           if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
@@ -201,13 +220,23 @@
     if(!alive||!visible||document.hidden)return;
     const dt=last?Math.min(.05,(now-last)/1000):.016;
     last=now;elapsed+=dt*preset.speed;
-    pulse=Math.max(0,pulse-dt*1.35);
+    pulse=Math.max(0,pulse-dt*1.05);
+    const follow=1-Math.exp(-dt/.105);
+    const oldX=pointer.x,oldY=pointer.y;
+    pointer.x+=(pointer.targetX-pointer.x)*follow;
+    pointer.y+=(pointer.targetY-pointer.y)*follow;
+    const velocityFollow=1-Math.exp(-dt/.17);
+    pointer.vx+=((pointer.x-oldX)/Math.max(dt,.001)-pointer.vx)*velocityFollow;
+    pointer.vy+=((pointer.y-oldY)/Math.max(dt,.001)-pointer.vy)*velocityFollow;
+    pointer.vx*=Math.exp(-dt/.42);pointer.vy*=Math.exp(-dt/.42);
+    sparks.forEach(s=>{s.life+=dt*preset.speed;});
+    sparks=sparks.filter(s=>s.life<s.duration);
     sparkClock-=dt;
     if(sparkClock<=0&&preset.sparks>.01){
       const count=random()<preset.sparks*.25?2:1;
       for(let i=0;i<count&&sparks.length<5;i++)sparks.push({
         angle:random()*TAU,span:(.045+random()*.11)*(random()>.5?1:-1),
-        curl:.018+random()*.06,life:0,duration:.2+random()*.24
+        curl:.018+random()*.06,life:0,duration:.3+random()*.26,noise:Array.from({length:13},()=>random()-.5)
       });
       sparkClock=.2+random()*(.7/preset.sparks);
     }
@@ -232,14 +261,14 @@
   buttons.forEach(button=>button.addEventListener("click",()=>setPreset(button.dataset.crystalPreset)));
   canvas.addEventListener("pointermove",event=>{
     const r=canvas.getBoundingClientRect();
-    pointer.x=event.clientX-r.left;pointer.y=event.clientY-r.top;pointer.inside=true;
+    pointer.targetX=event.clientX-r.left;pointer.targetY=event.clientY-r.top;pointer.inside=true;
     if(!reducedMotion)start();else draw();
   });
-  canvas.addEventListener("pointerleave",()=>{pointer.inside=false;if(reducedMotion)draw();});
+  canvas.addEventListener("pointerleave",()=>{pointer.inside=false;pointer.targetX=width*.5;pointer.targetY=height*.435;if(reducedMotion)draw();});
   canvas.addEventListener("pointerdown",event=>{
     if(reducedMotion)return;
     const r=canvas.getBoundingClientRect();
-    pointer.x=event.clientX-r.left;pointer.y=event.clientY-r.top;pointer.inside=true;
+    pointer.targetX=event.clientX-r.left;pointer.targetY=event.clientY-r.top;pointer.inside=true;
     pulse=1;
     for(let i=0;i<4;i++)sparks.push({angle:Math.atan2(pointer.y-height*.435,pointer.x-width*.5)+(random()-.5)*.55,span:(.07+random()*.1)*(random()>.5?1:-1),curl:.04+random()*.06,life:0,duration:.28+random()*.18});
     start();
