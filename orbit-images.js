@@ -22,8 +22,8 @@
     const state={
       width:1,height:1,cardW:94,cardH:118,rx:100,ry:60,
       phase:0,manual:0,glide:0,hovered:false,hoverSpeed:.28,
-      drag:null,seek:null,suppressUntil:0,introStart:performance.now(),
-      introDone:false,raf:0,last:0,visible:true,destroyed:false,
+      drag:null,seek:null,suppressUntil:0,introStart:typeof IntersectionObserver==="undefined"?performance.now():-1,
+      introDone:false,raf:0,last:0,visible:typeof IntersectionObserver==="undefined",destroyed:false,
       reduced:reduceMotion.matches
     };
     const duration=Math.max(12,Number(root.dataset.orbitDuration)||52);
@@ -86,6 +86,7 @@
     const frame=now=>{
       state.raf=0;
       if(state.destroyed||!state.visible||document.hidden)return;
+      if(state.introStart<0)state.introStart=now;
       const dt=state.last?clamp((now-state.last)/1000,0,.1):0;
       state.last=now;
       let busy=false;
@@ -198,8 +199,10 @@
     ro.observe(root);
     const io=new IntersectionObserver(entries=>{
       state.visible=entries[entries.length-1].isIntersecting;
-      if(state.visible)wake();
-      else if(state.raf){cancelAnimationFrame(state.raf);state.raf=0;}
+      if(state.visible){
+        if(state.introStart<0)state.introStart=performance.now();
+        wake();
+      }else if(state.raf){cancelAnimationFrame(state.raf);state.raf=0;}
     },{threshold:.04});
     io.observe(root);
     const onVisibility=()=>{if(!document.hidden)wake();else if(state.raf){cancelAnimationFrame(state.raf);state.raf=0;}};
