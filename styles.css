@@ -2326,3 +2326,53 @@ body.motion-ready .alchemy-visual {
 @media (prefers-reduced-motion:reduce) {
   .brand-emblem .electric-emblem__source { transition:none; }
 }
+
+
+/* LARGE SIGNATURE EMBLEM / give the mark real presence */
+.header {
+  height: 132px;
+}
+.header .brand-emblem {
+  width: 116px;
+  height: 122px;
+  align-self: center;
+}
+.header .brand-emblem .electric-emblem {
+  width: 112px;
+  height: 116px;
+}
+.header .nav-panel {
+  top: 132px;
+}
+.footer .brand-emblem {
+  width: 126px;
+  height: 130px;
+}
+.footer .brand-emblem .electric-emblem {
+  width: 122px;
+  height: 126px;
+}
+@media (max-width: 680px) {
+  .header {
+    height: 104px;
+  }
+  .header .brand-emblem {
+    width: 90px;
+    height: 96px;
+  }
+  .header .brand-emblem .electric-emblem {
+    width: 86px;
+    height: 90px;
+  }
+  .header .nav-panel {
+    top: 104px;
+  }
+  .footer .brand-emblem {
+    width: 104px;
+    height: 108px;
+  }
+  .footer .brand-emblem .electric-emblem {
+    width: 100px;
+    height: 104px;
+  }
+}
