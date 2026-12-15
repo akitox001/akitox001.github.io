@@ -2068,3 +2068,196 @@ body.motion-ready .alchemy-visual {
 @media(max-width:680px) {
   .hero-quick-link { margin:12px 0 0 10px; font-size:7px; }
 }
+
+
+/* SCROLL EXPAND / cinematic bridge from kitchen practice to research */
+.scroll-expand {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: clip;
+  background: #070908;
+  color: var(--ref-ivory, #f1ece2);
+}
+.scroll-expand__track {
+  position: relative;
+  width: 100%;
+  min-height: 78svh;
+}
+.scroll-expand__stage {
+  position: sticky;
+  top: var(--se-sticky-top, 72px);
+  width: 100%;
+  height: calc(100svh - 72px);
+  min-height: 380px;
+  overflow: hidden;
+  background: #070908;
+  --se-title-size: clamp(24px, 5.4vw, 76px);
+}
+.scroll-expand__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(21% 27% 21% 27% round 20px);
+  will-change: clip-path;
+}
+.scroll-expand__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.26);
+  transform-origin: center;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.scroll-expand__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.86),rgba(0,0,0,.12) 58%,rgba(0,0,0,.22)),
+    linear-gradient(90deg,rgba(0,0,0,.24),transparent 68%);
+}
+.scroll-expand__title {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .08em;
+  margin: 0;
+  padding: 0 7%;
+  color: #fff;
+  text-align: center;
+  font: 800 var(--se-title-size) / .92 var(--sans);
+  letter-spacing: -.075em;
+  text-shadow: 0 3px 26px rgba(0,0,0,.48);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.scroll-expand__title em {
+  color: #e4a16e;
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+.scroll-expand__hint {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: clamp(16px,3vh,28px);
+  margin: 0;
+  color: rgba(255,255,255,.72);
+  text-align: center;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .16em;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.scroll-expand__hint span { color: #e4a16e; padding-left: 7px; }
+.scroll-expand__overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px,7vw,92px);
+  text-align: center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.scroll-expand__eyebrow {
+  margin: 0 0 18px;
+  color: #e4a16e;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .2em;
+}
+.scroll-expand__overlay h3 {
+  max-width: 850px;
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(34px,6.5vw,82px)/.92 var(--sans);
+  letter-spacing: -.075em;
+}
+.scroll-expand__overlay h3 em {
+  color: #e4a16e;
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -.05em;
+}
+.scroll-expand__overlay > p:not(.scroll-expand__eyebrow) {
+  max-width: 480px;
+  margin: 18px 0 0;
+  color: rgba(255,255,255,.8);
+  font: 14px/1.75 var(--sans);
+}
+.scroll-expand__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid rgba(255,255,255,.58);
+  color: #fff;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .12em;
+  transition: color .25s ease,border-color .25s ease;
+}
+.scroll-expand__link span { color: #e4a16e; font-size: 14px; }
+.scroll-expand__link:hover { color: #e4a16e; border-color: #e4a16e; }
+.scroll-expand__link:focus-visible { outline: 2px solid #e4a16e; outline-offset: 7px; }
+
+.scroll-expand.is-static .scroll-expand__track { min-height: 0; }
+.scroll-expand.is-static .scroll-expand__stage { position: relative; top: auto; }
+.scroll-expand.is-static .scroll-expand__frame {
+  clip-path: inset(0 0 0 0 round 0px) !important;
+}
+.scroll-expand.is-static .scroll-expand__media { transform: scale(1) !important; }
+.scroll-expand.is-static .scroll-expand__title,
+.scroll-expand.is-static .scroll-expand__hint { display: none; }
+.scroll-expand.is-static .scroll-expand__scrim { opacity: .52 !important; }
+.scroll-expand.is-static .scroll-expand__overlay {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 680px) {
+  .scroll-expand__stage { min-height: 440px; }
+  .scroll-expand__frame { clip-path: inset(21% 20% 21% 20% round 16px); }
+  .scroll-expand__media { object-position: 54% center; }
+  .scroll-expand__title { font-size: clamp(25px,8vw,44px); }
+  .scroll-expand__hint { font-size: 7px; letter-spacing: .13em; }
+  .scroll-expand__overlay { padding: 24px 8vw; }
+  .scroll-expand__eyebrow { margin-bottom: 14px; font-size: 8px; }
+  .scroll-expand__overlay h3 { font-size: clamp(36px,10vw,54px); }
+  .scroll-expand__overlay > p:not(.scroll-expand__eyebrow) {
+    max-width: 330px;
+    margin-top: 14px;
+    font-size: 12px;
+  }
+  .scroll-expand__link {
+    gap: 9px;
+    margin-top: 20px;
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-expand__frame,
+  .scroll-expand__media,
+  .scroll-expand__title,
+  .scroll-expand__hint,
+  .scroll-expand__overlay { will-change: auto; }
+  .scroll-expand__link { transition: none; }
+}
