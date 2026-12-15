@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=akito-cover-gate-20261215-v1">
+  <link rel="stylesheet" href="styles.css?v=akito-thunder-transition-20261215-v1">
 </head>
 <body>
   <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
@@ -29,8 +29,32 @@
           <canvas class="electric-emblem__canvas" aria-hidden="true"></canvas>
         </span>
         <span class="cover-emblem-aura" aria-hidden="true"></span>
+        <svg class="cover-lightning" viewBox="0 0 480 440" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="coverBoltGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="bolt-glow" filter="url(#coverBoltGlow)">
+            <path d="M91 17 121 65 102 82 149 119 132 138 185 171"/>
+            <path d="M390 63 351 105 374 125 324 162 344 180 285 214"/>
+            <path d="M44 252 98 269 82 298 145 314 128 340 197 357"/>
+            <path d="M429 244 381 266 398 291 336 315 350 339 289 366"/>
+            <path d="M220 19 204 59 231 72 212 111"/>
+            <path d="M264 417 279 379 254 365 274 331"/>
+          </g>
+          <g class="bolt-core">
+            <path d="M91 17 121 65 102 82 149 119 132 138 185 171"/>
+            <path d="M390 63 351 105 374 125 324 162 344 180 285 214"/>
+            <path d="M44 252 98 269 82 298 145 314 128 340 197 357"/>
+            <path d="M429 244 381 266 398 291 336 315 350 339 289 366"/>
+            <path d="M220 19 204 59 231 72 212 111"/>
+            <path d="M264 417 279 379 254 365 274 331"/>
+          </g>
+        </svg>
       </button>
-      <p class="cover-enter-label"><span>CLICK THE EMBLEM TO ENTER</span><i aria-hidden="true">↗</i></p>
+      <p class="cover-enter-label" id="coverEnterLabel" aria-live="polite"><span>CLICK THE EMBLEM TO ENTER</span><i aria-hidden="true">↗</i></p>
       <span class="cover-rule" aria-hidden="true"></span>
       <p class="cover-subline">INGREDIENTS / IDEAS / INTENTION</p>
     </div>
@@ -471,7 +495,7 @@
     </section>
   </main>
   </div>
-  <script src="cover-gate.js?v=akito-cover-gate-20261215-v1"></script>
+  <script src="cover-gate.js?v=akito-thunder-transition-20261215-v1"></script>
   <script src="script.js?v=akito-motion-20261215-v4"></script>
   <script src="alchemy.js?v=akito-research-20261210-v1"></script>
   <script src="rice-explorer.js?v=akito-rice-library-20261210-v1"></script>

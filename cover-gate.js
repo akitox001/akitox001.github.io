@@ -4,6 +4,7 @@
   const root = document.getElementById("coverGate");
   const trigger = document.getElementById("enterSite");
   const shell = document.getElementById("siteShell");
+  const label = document.getElementById("coverEnterLabel");
   if (!root || !trigger || !shell) {
     document.documentElement.classList.remove("cover-locked");
     if (shell) {
@@ -16,7 +17,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let opened = false;
   let finished = false;
-
   const finish = () => {
     if (finished) return;
     finished = true;
@@ -25,10 +25,7 @@
     root.setAttribute("aria-hidden", "true");
   };
 
-  const enter = () => {
-    if (opened) return;
-    opened = true;
-
+  const revealSite = () => {
     shell.inert = false;
     shell.removeAttribute("aria-hidden");
     document.documentElement.classList.remove("cover-locked");
@@ -39,7 +36,7 @@
       finish();
     } else {
       root.addEventListener("transitionend", event => {
-        if (event.target === root) finish();
+        if (event.target === root && event.propertyName === "opacity") finish();
       }, { once: true });
       window.setTimeout(finish, 1200);
     }
@@ -51,5 +48,28 @@
     }
   };
 
+  const enter = () => {
+    if (opened) return;
+    opened = true;
+    trigger.disabled = true;
+
+    if (reducedMotion.matches) {
+      revealSite();
+      return;
+    }
+
+    root.classList.add("is-charging");
+    if (label) {
+      const message = label.querySelector("span");
+      if (message) message.textContent = "IGNITION / RELEASE";
+    }
+
+    // Let the two electrical hits and the final white-hot pulse land before opening.
+    window.setTimeout(revealSite, 1320);
+  };
+
   trigger.addEventListener("click", enter);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !opened) trigger.focus();
+  });
 })();

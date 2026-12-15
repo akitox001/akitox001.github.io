@@ -2863,3 +2863,150 @@ html.cover-open .site-shell {
   .cover-emblem,.cover-emblem-aura,.cover-ring { animation:none!important; }
   .cover-emblem-button,.cover-enter-label i { transition:none!important; }
 }
+
+
+/* THUNDER IGNITION / three electrical beats before the portfolio opens */
+.cover-impact {
+  position:absolute;
+  z-index:8;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,249,231,.92) 0%,rgba(235,202,155,.34) 15%,transparent 42%),
+    linear-gradient(180deg,rgba(255,255,255,.12),transparent 34%,rgba(255,255,255,.08));
+}
+.cover-lightning {
+  position:absolute;
+  z-index:5;
+  inset:-11%;
+  width:122%;
+  height:122%;
+  overflow:visible;
+  pointer-events:none;
+  opacity:0;
+}
+.cover-lightning path {
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:620;
+  stroke-dashoffset:620;
+}
+.cover-lightning .bolt-glow path {
+  stroke:#dca979;
+  stroke-width:5.5;
+  opacity:.95;
+}
+.cover-lightning .bolt-core path {
+  stroke:#fffdf4;
+  stroke-width:1.55;
+  opacity:1;
+}
+.cover-gate.is-charging .cover-lightning { opacity:1; }
+.cover-gate.is-charging .cover-lightning .bolt-glow path {
+  animation:cover-bolt-draw 1.22s cubic-bezier(.18,.66,.25,1) both;
+}
+.cover-gate.is-charging .cover-lightning .bolt-core path {
+  animation:cover-bolt-core 1.22s cubic-bezier(.18,.66,.25,1) both;
+}
+.cover-gate.is-charging .cover-lightning path:nth-child(1) { animation-delay:0s; }
+.cover-gate.is-charging .cover-lightning path:nth-child(2) { animation-delay:.08s; }
+.cover-gate.is-charging .cover-lightning path:nth-child(3) { animation-delay:.16s; }
+.cover-gate.is-charging .cover-lightning path:nth-child(4) { animation-delay:.23s; }
+.cover-gate.is-charging .cover-lightning path:nth-child(5) { animation-delay:.3s; }
+.cover-gate.is-charging .cover-lightning path:nth-child(6) { animation-delay:.37s; }
+.cover-gate.is-charging .cover-emblem {
+  animation:cover-thunder-beat 1.34s cubic-bezier(.16,.8,.2,1) both;
+}
+.cover-gate.is-charging .cover-emblem-button {
+  cursor:default;
+  animation:cover-thunder-impact 1.34s cubic-bezier(.16,.8,.2,1) both;
+}
+.cover-gate.is-charging .cover-emblem-aura {
+  animation:cover-aura-detonate 1.34s ease-out both;
+}
+.cover-gate.is-charging .cover-ring--outer {
+  animation-duration:1.35s;
+  opacity:.8;
+}
+.cover-gate.is-charging .cover-ring--inner {
+  animation-duration:.9s;
+  opacity:1;
+}
+.cover-gate.is-charging .cover-impact {
+  animation:cover-thunder-flash 1.38s linear both;
+}
+.cover-gate.is-charging .cover-enter-label {
+  color:#dca979;
+  letter-spacing:.24em;
+}
+.cover-gate.is-charging .cover-enter-label span { font-size:0; }
+.cover-gate.is-charging .cover-enter-label span::after {
+  content:"IGNITION / RELEASE";
+  font-size:8px;
+}
+.cover-gate.is-charging .cover-enter-label i { opacity:0; }
+.cover-gate.is-leaving .cover-emblem-button { opacity:0;transform:scale(1.18); }
+@keyframes cover-bolt-draw {
+  0% { stroke-dashoffset:620;opacity:0; }
+  13% { opacity:1; }
+  39% { stroke-dashoffset:0;opacity:1; }
+  62% { opacity:.72; }
+  100% { stroke-dashoffset:-90;opacity:0; }
+}
+@keyframes cover-bolt-core {
+  0% { stroke-dashoffset:620;opacity:0; }
+  18% { opacity:1; }
+  42% { stroke-dashoffset:0;opacity:1; }
+  58% { opacity:.9; }
+  100% { stroke-dashoffset:-90;opacity:0; }
+}
+@keyframes cover-thunder-beat {
+  0%,100% { transform:translateY(0) scale(1);filter:drop-shadow(0 0 18px rgba(197,138,92,.13)); }
+  12% { transform:translateY(2px) scale(.965);filter:drop-shadow(0 0 36px rgba(255,245,220,.75)); }
+  19% { transform:translateY(-5px) scale(1.075);filter:drop-shadow(0 0 42px rgba(255,255,245,.95)); }
+  30% { transform:translateY(1px) scale(.99);filter:drop-shadow(0 0 15px rgba(220,169,121,.45)); }
+  39% { transform:translateY(-3px) scale(1.055);filter:drop-shadow(0 0 34px rgba(255,255,245,.9)); }
+  52% { transform:translateY(0) scale(1.015);filter:drop-shadow(0 0 26px rgba(220,169,121,.7)); }
+  64% { transform:translateY(-2px) scale(1.035);filter:drop-shadow(0 0 30px rgba(255,255,245,.85)); }
+  78% { transform:translateY(0) scale(1.09);filter:drop-shadow(0 0 54px rgba(255,255,245,.95)); }
+}
+@keyframes cover-thunder-impact {
+  0%,100% { transform:scale(1); }
+  12% { transform:scale(.955); }
+  20% { transform:scale(1.06); }
+  31% { transform:scale(.985); }
+  41% { transform:scale(1.045); }
+  55% { transform:scale(1.005); }
+  78% { transform:scale(1.12); }
+}
+@keyframes cover-aura-detonate {
+  0%,100% { opacity:.8;transform:scale(1); }
+  15% { opacity:1;transform:scale(1.25); }
+  40% { opacity:.48;transform:scale(.9); }
+  78% { opacity:1;transform:scale(1.65); }
+}
+@keyframes cover-thunder-flash {
+  0%,100% { opacity:0; }
+  10% { opacity:.24; }
+  14% { opacity:.025; }
+  24% { opacity:.4; }
+  29% { opacity:.035; }
+  40% { opacity:.62; }
+  46% { opacity:.055; }
+  60% { opacity:.17; }
+  77% { opacity:.78; }
+  84% { opacity:.12; }
+}
+@media(max-width:700px) {
+  .cover-lightning { inset:-6%;width:112%;height:112%; }
+  .cover-gate.is-charging .cover-enter-label span::after { font-size:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cover-lightning,.cover-impact { display:none!important; }
+  .cover-gate.is-charging .cover-emblem,
+  .cover-gate.is-charging .cover-emblem-button,
+  .cover-gate.is-charging .cover-emblem-aura { animation:none!important; }
+}
