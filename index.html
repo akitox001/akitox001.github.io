@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=akito-thunder-transition-20261215-v2">
+  <link rel="stylesheet" href="styles.css?v=akito-sound-design-20261216-v1">
 </head>
 <body>
   <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
@@ -66,6 +66,14 @@
     <span class="cover-coordinate cover-coordinate--left" aria-hidden="true">19°04' N / 72°52' E</span>
     <span class="cover-coordinate cover-coordinate--right" aria-hidden="true">SCROLL TO EXPLORE AFTER ENTRY</span>
   </div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn on sound effects" title="Sound effects off">
+    <svg class="sound-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path class="sound-toggle__speaker" d="M4 10v4h3l4 3V7l-4 3H4Z"/>
+      <path class="sound-toggle__wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="sound-toggle__slash" d="m15.5 10 4 4m0-4-4 4"/>
+    </svg>
+    <span class="sound-toggle__label">SOUND OFF</span>
+  </button>
   <div class="site-shell" id="siteShell" inert aria-hidden="true">
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="header">
@@ -504,5 +512,6 @@
   <script src="scroll-expand.js?v=akito-scroll-expand-20261215-v1"></script>
   <script src="electric-emblem.js?v=akito-electric-emblem-20261215-v1"></script>
   <script src="orbit-images.js?v=akito-orbit-images-20261215-v1"></script>
+  <script src="sound-design.js?v=akito-sound-design-20261216-v1"></script>
 </body>
 </html>

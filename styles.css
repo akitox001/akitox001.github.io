@@ -3010,3 +3010,64 @@ html.cover-open .site-shell {
   .cover-gate.is-charging .cover-emblem-button,
   .cover-gate.is-charging .cover-emblem-aura { animation:none!important; }
 }
+
+
+/* SOUND DESIGN / quiet, opt-in interface audio */
+.sound-toggle {
+  position:fixed;
+  z-index:1200;
+  right:clamp(14px,3.2vw,42px);
+  bottom:clamp(14px,2.8vh,26px);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:104px;
+  min-height:36px;
+  padding:8px 12px;
+  border:1px solid rgba(220,169,121,.34);
+  border-radius:2px;
+  background:rgba(9,12,10,.82);
+  color:rgba(238,231,220,.78);
+  box-shadow:0 6px 24px rgba(0,0,0,.2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  cursor:pointer;
+  font:7px/1 var(--mono);
+  letter-spacing:.14em;
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  border-color:rgba(220,169,121,.82);
+  color:#fff8ee;
+  background:rgba(30,25,20,.94);
+}
+.sound-toggle:focus-visible { outline:1px solid #dca979;outline-offset:4px; }
+.sound-toggle:active { transform:translateY(1px); }
+.sound-toggle__icon { width:15px;height:15px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round; }
+.sound-toggle__speaker { fill:rgba(220,169,121,.22);stroke:#dca979; }
+.sound-toggle__wave { opacity:.42; }
+.sound-toggle__slash { display:block;stroke:#dca979; }
+.sound-toggle[aria-pressed="true"] {
+  border-color:rgba(220,169,121,.66);
+  color:#f2dfc8;
+}
+.sound-toggle[aria-pressed="true"] .sound-toggle__wave { opacity:1; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__slash { display:none; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__speaker { fill:rgba(220,169,121,.38); }
+@media(max-width:700px) {
+  .sound-toggle {
+    right:13px;
+    bottom:calc(13px + env(safe-area-inset-bottom));
+    min-width:94px;
+    min-height:34px;
+    padding:7px 9px;
+    gap:7px;
+    font-size:6px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sound-toggle { transition:none; }
+}
