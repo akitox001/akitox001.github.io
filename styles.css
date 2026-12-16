@@ -3071,23 +3071,3 @@ html.cover-open .site-shell {
 @media(prefers-reduced-motion:reduce) {
   .sound-toggle { transition:none; }
 }
-
-
-/* GLOW CURSOR / fluid light trail adapted for a lightweight static site */
-.glow-cursor-canvas {
-  position:fixed;
-  z-index:1100;
-  inset:0;
-  display:block;
-  width:100vw;
-  height:100vh;
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-select:none;
-  mix-blend-mode:screen;
-  opacity:.94;
-}
-.glow-cursor-canvas.is-ink { mix-blend-mode:multiply;opacity:.66; }
-@media(prefers-reduced-motion:reduce),(hover:none) and (pointer:coarse) {
-  .glow-cursor-canvas { display:none!important; }
-}

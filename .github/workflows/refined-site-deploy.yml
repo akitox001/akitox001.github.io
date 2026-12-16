@@ -62,7 +62,6 @@ jobs:
           cp "Akito_ Cooking With Curiosity.png" _site/
           test -s _site/index.html
           test -s _site/sound-design.js
-          test -s _site/glow-cursor.js
           test -s _site/cover-gate.js
           test -s _site/alchemy.js
           test -s _site/rice-explorer.js
