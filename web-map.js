@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,dragFrame:0,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null,standalone:false};
+const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,orbitDrag:null,rotationX:-10,rotationY:16,dragFrame:0,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null,standalone:false};
 const TYPES={
  ingredient:{label:"INGREDIENT",className:"ingredient",hint:"A raw material, element or component."},
  technique:{label:"TECHNIQUE",className:"technique",hint:"A transformation or handling method."},
@@ -14,6 +14,40 @@ const TYPES={
 };
 const id=()=>window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():"node-"+Date.now()+"-"+Math.floor(Math.random()*99999);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ensureNodeDepths(graph){
+ const depthByType={core:0,ingredient:-34,technique:34,process:24,sensory:-24,hypothesis:44,trial:-44};
+ graph.nodes.forEach((node,index)=>{
+  const value=Number(node.z);
+  node.z=Number.isFinite(value)?Math.max(-70,Math.min(70,value)):(depthByType[node.type]??Math.round(Math.sin(index*2.399)*34));
+ });
+ return graph;
+}
+function applyOrbit(){
+ const canvas=$("webCanvas");
+ if(!canvas)return;
+ canvas.style.transform="rotateX("+state.rotationX+"deg) rotateY("+state.rotationY+"deg)";
+ const counterX=-state.rotationX,counterY=-state.rotationY;
+ const nodes=$("webNodes"),labels=$("webEdgeLabels");
+ if(nodes){nodes.style.setProperty("--counter-x",counterX+"deg");nodes.style.setProperty("--counter-y",counterY+"deg");}
+ if(labels){labels.style.setProperty("--counter-x",counterX+"deg");labels.style.setProperty("--counter-y",counterY+"deg");}
+ const readout=$("webOrbitReadout");
+ if(readout)readout.textContent="ORBIT / X "+String(Math.round(state.rotationX)).padStart(3,"0")+"°  Y "+String(Math.round(state.rotationY)).padStart(3,"0")+"°";
+}
+function resetOrbit(){
+ state.rotationX=-10;state.rotationY=16;
+ applyOrbit();
+ hint("3D VIEW RESET · DRAG THE EMPTY MAP TO ORBIT THROUGH 360°.");
+}
+function startOrbit(event){
+ const viewport=$("webViewport");
+ if(!viewport||!event.isPrimary||state.drag||state.connectMode)return;
+ if(event.button!==undefined&&event.button!==0)return;
+ if(event.target.closest(".web-node,.web-edge-label,button,input,select,textarea"))return;
+ state.orbitDrag={pointerId:event.pointerId,lastX:event.clientX,lastY:event.clientY};
+ viewport.classList.add("is-orbiting");
+ try{viewport.setPointerCapture(event.pointerId);}catch(error){}
+ event.preventDefault();
+}
 function starterGraph(name,brief){
  const nodes=[
   {id:"core",type:"core",title:name||"Development question",notes:brief||"The central dish, product or question being investigated.",x:500,y:330},
@@ -32,7 +66,7 @@ function starterGraph(name,brief){
   {id:id(),from:"core",to:"hypothesis",label:"asks"},
   {id:id(),from:"core",to:"trial",label:"examined by"}
  ];
- return{nodes,edges};
+ return ensureNodeDepths({nodes,edges});
 }
 function activeNode(){return state.graph&&state.graph.nodes.find(n=>n.id===state.selectedId)||null}
 function save(){
@@ -56,6 +90,8 @@ function edgeControl(a,b){
 }
 function render(){
  if(!state.graph)return;
+ ensureNodeDepths(state.graph);
+ applyOrbit();
  if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
  const canvas=$("webCanvas"),nodes=$("webNodes"),svg=$("webEdges"),labels=$("webEdgeLabels");
  canvas.classList.toggle("is-weaving",state.connectMode);
@@ -63,13 +99,15 @@ function render(){
   const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
   if(!a||!b)return"";
   const control=edgeControl(a,b);
-  return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" d="M '+a.x+' '+a.y+' Q '+control.x+' '+control.y+' '+b.x+' '+b.y+'"></path>';
+  const depth=((Number(a.z)||0)+(Number(b.z)||0))/2;
+  return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" style="transform:translateZ('+depth+'px)" d="M '+a.x+' '+a.y+' Q '+control.x+' '+control.y+' '+b.x+' '+b.y+'"></path>';
  }).join("");
  labels.innerHTML=state.graph.edges.map(e=>{
   const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
   if(!a||!b)return"";
   const control=edgeControl(a,b),x=(a.x+2*control.x+b.x)/4,y=(a.y+2*control.y+b.y)/4;
-  return '<button class="web-edge-label" type="button" data-remove-edge="'+esc(e.id)+'" style="left:'+(x/10)+'%;top:'+(y/6.6)+'%" title="Remove this connection">'+esc(e.label)+'</button>';
+  const depth=((Number(a.z)||0)+(Number(b.z)||0))/2;
+  return '<button class="web-edge-label" type="button" data-remove-edge="'+esc(e.id)+'" style="left:'+(x/10)+'%;top:'+(y/6.6)+'%;--edge-depth:'+depth+'px" title="Remove this connection">'+esc(e.label)+'</button>';
  }).join("");
  nodes.innerHTML=state.graph.nodes.map(n=>{
   const type=TYPES[n.type]||TYPES.reference;
@@ -79,7 +117,7 @@ function render(){
   const dim=!(typeVisible&&matched);
   const selected=n.id===state.selectedId;
   const source=n.id===state.connectFrom;
-  return '<button type="button" class="web-node web-node--'+type.className+(selected?' is-selected':'')+(source?' is-source':'')+(dim?' is-dimmed':'')+'" data-node-id="'+esc(n.id)+'" style="left:'+(n.x/10)+'%;top:'+(n.y/6.6)+'%" aria-pressed="'+(selected?'true':'false')+'">' +
+  return '<button type="button" class="web-node web-node--'+type.className+(selected?' is-selected':'')+(source?' is-source':'')+(dim?' is-dimmed':'')+'" data-node-id="'+esc(n.id)+'" style="left:'+(n.x/10)+'%;top:'+(n.y/6.6)+'%;--node-depth:'+n.z+'px" aria-pressed="'+(selected?'true':'false')+'">' +
    '<span class="web-node-pin"></span><span class="web-node-kicker">'+type.label+' <i>· '+String(degree(n.id)).padStart(2,"0")+'</i></span><strong>'+esc(n.title)+'</strong><small>'+esc((n.notes||type.hint).slice(0,86))+'</small></button>';
  }).join("");
  renderDisconnected();
@@ -152,6 +190,14 @@ function pointerDown(event){
  try{button.setPointerCapture&&button.setPointerCapture(event.pointerId);}catch(error){}
 }
 function pointerMove(event){
+ if(state.orbitDrag){
+  if(event.pointerId!==state.orbitDrag.pointerId)return;
+  const dx=event.clientX-state.orbitDrag.lastX,dy=event.clientY-state.orbitDrag.lastY;
+  state.orbitDrag.lastX=event.clientX;state.orbitDrag.lastY=event.clientY;
+  state.rotationY=((state.rotationY+dx*.52)%360+360)%360;
+  state.rotationX=((state.rotationX-dy*.52)%360+360)%360;
+  applyOrbit();return;
+ }
  if(!state.drag)return;
  const dx=event.clientX-state.drag.startX,dy=event.clientY-state.drag.startY;
  if(Math.abs(dx)+Math.abs(dy)>4)state.drag.moved=true;
@@ -170,7 +216,14 @@ function flushDrag(){
  if(button){button.style.left=(node.x/10)+"%";button.style.top=(node.y/6.6)+"%";}
  updateEdgeGeometry();
 }
-function pointerUp(){
+function pointerUp(event){
+ if(state.orbitDrag){
+  if(event&&event.pointerId!==undefined&&event.pointerId!==state.orbitDrag.pointerId)return;
+  state.orbitDrag=null;
+  const viewport=$("webViewport");
+  if(viewport)viewport.classList.remove("is-orbiting");
+  return;
+ }
  if(!state.drag)return;
  if(state.dragFrame){cancelAnimationFrame(state.dragFrame);state.dragFrame=0;}
  flushDrag();
@@ -203,7 +256,7 @@ function addNode(event){
  event.preventDefault();
  const type=$("webNewNodeType").value,title=$("webNewNodeTitle").value.trim();if(!title)return;
  const notes=$("webNewNodeNotes").value.trim(),angle=(state.graph.nodes.length*2.399)% (Math.PI*2),radius=230;
- const node={id:id(),type,title,notes,x:Math.max(100,Math.min(900,500+Math.cos(angle)*radius)),y:Math.max(65,Math.min(605,330+Math.sin(angle)*radius))};
+ const node={id:id(),type,title,notes,x:Math.max(100,Math.min(900,500+Math.cos(angle)*radius)),y:Math.max(65,Math.min(605,330+Math.sin(angle)*radius)),z:Math.round(Math.sin(angle*1.7)*42)};
  state.graph.nodes.push(node);
  const core=state.graph.nodes.find(n=>n.type==="core");
  if(core)state.graph.edges.push({id:id(),from:core.id,to:node.id,label:"relates to"});
@@ -275,6 +328,7 @@ function initStandaloneWall(){
   });
  }
  state.graph.nodes=state.graph.nodes.filter(node=>node&&node.id&&Number.isFinite(Number(node.x))&&Number.isFinite(Number(node.y))).map(node=>({...node,x:Math.max(90,Math.min(910,Number(node.x))),y:Math.max(55,Math.min(615,Number(node.y)))}));
+ ensureNodeDepths(state.graph);
  const nodeIds=new Set(state.graph.nodes.map(node=>node.id));
  state.graph.edges=state.graph.edges.filter(edge=>edge&&nodeIds.has(edge.from)&&nodeIds.has(edge.to));
  if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
@@ -297,6 +351,8 @@ function onProject(event){
 }
 $("webNodes").addEventListener("click",nodeClick);
 $("webNodes").addEventListener("pointerdown",pointerDown);
+$("webViewport").addEventListener("pointerdown",startOrbit);
+$("webResetOrbit").addEventListener("click",resetOrbit);
 document.addEventListener("pointermove",pointerMove);
 document.addEventListener("pointerup",pointerUp);document.addEventListener("pointercancel",pointerUp);window.addEventListener("blur",pointerUp);
 $("webAddNode").addEventListener("click",()=>{ $("webNodeForm").reset();if($("webNodeDialog").showModal)$("webNodeDialog").showModal();else $("webNodeDialog").setAttribute("open","");$("webNewNodeTitle").focus();});
