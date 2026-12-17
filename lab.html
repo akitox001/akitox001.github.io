@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a09">
+  <meta name="description" content="A working culinary R&D lab for formulation, process trials, sensory evaluation and recipe development by Aditya Rajguru.">
+  <title>Culinary R&amp;D Lab — AKITO</title><link rel="icon" type="image/svg+xml" href="assets/akito-bowl-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab.css?v=culinary-lab-20261217-v1">
+</head>
+<body class="lab-page">
+<header class="lab-header">
+  <a class="lab-brand" href="index.html" aria-label="AKITO portfolio home"><img src="assets/akito-bowl-mark.svg" alt=""><span><b>AKITO</b><small>ADITYA RAJGURU / CULINARY PRACTICE</small></span></a>
+  <div class="lab-header-meta"><span>INDEPENDENT WORKSPACE</span><span>R&amp;D / 001</span></div>
+  <a class="lab-back-link" href="index.html#work">RETURN TO PORTFOLIO <span>↗</span></a>
+</header>
+<main class="lab-main">
+  <section class="lab-hero">
+    <div class="lab-hero-copy">
+      <p class="lab-eyebrow"><i></i> INGREDIENTS / PROCESS / SENSORY / DEVELOPMENT</p>
+      <h1>THE CULINARY<br><em>LAB.</em></h1>
+      <p class="lab-intro">A working environment for turning culinary questions into documented experiments. Build a formulation, change one variable, record what happened and decide what to test next.</p>
+      <div class="lab-hero-tags"><span>01 / FORMULATE</span><span>02 / TEST</span><span>03 / EVALUATE</span><span>04 / REFINE</span></div>
+    </div>
+    <aside class="lab-hero-aside"><span class="lab-aside-index">FIELD NOTE / 001</span><div class="lab-orbit-mark" aria-hidden="true"><span></span><i></i><b></b></div><p>Not a recipe gallery.<br><em>A record of how a dish gets made.</em></p><small>BUILT FOR THE WORK BETWEEN IDEAS AND SERVICE.</small></aside>
+  </section>
+
+  <section class="lab-toolbar" aria-label="Project controls">
+    <div class="lab-project-picker"><label for="projectSelect">ACTIVE DEVELOPMENT</label><select id="projectSelect" disabled><option value="">NO PROJECTS YET</option></select></div>
+    <div class="lab-toolbar-actions">
+      <button class="lab-button lab-button--primary" id="newProjectBtn" type="button">＋ NEW PROJECT</button>
+      <button class="lab-button" id="exportProjectBtn" type="button" disabled>EXPORT PROJECT</button>
+      <button class="lab-button" id="importProjectBtn" type="button">IMPORT BACKUP</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div><span class="lab-save-state" id="saveStatus" role="status">LOCAL STORAGE / READY</span>
+  </section>
+
+  <section class="lab-empty-state" id="emptyState">
+    <span class="lab-empty-index">YOUR WORKSPACE STARTS HERE / 00</span>
+    <div><p class="lab-eyebrow">NO ACTIVE DEVELOPMENT</p><h2>Start with a <em>question.</em></h2><p>Create a project for a dish, product, component, technique or ingredient. The workspace will keep its formulations and trial history together.</p></div>
+    <button class="lab-button lab-button--primary" id="emptyCreateBtn" type="button">CREATE FIRST PROJECT <span>↗</span></button>
+  </section>
+
+  <section class="lab-workspace" id="workspace" hidden>
+    <div class="lab-project-heading"><div><p class="lab-eyebrow" id="activeProjectCategory">PROJECT / DEVELOPMENT</p><h2 id="activeProjectName">Untitled project</h2><p id="activeProjectBrief" class="lab-project-brief"></p></div>
+      <div class="lab-project-controls"><label for="projectStatus">STAGE</label><select id="projectStatus"><option>Concept</option><option>Research</option><option>Testing</option><option>Validation</option><option>Menu-ready</option><option>On hold</option></select><button class="lab-text-button" id="deleteProjectBtn" type="button">DELETE PROJECT</button></div>
+    </div>
+    <nav class="lab-tabs" role="tablist" aria-label="Lab modules">
+      <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" data-tab="formulation">01 / FORMULATION</button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-tab="trial">02 / TRIAL LOG</button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-tab="records">03 / RECORDS &amp; EXPORT</button>
+    </nav>
+
+    <section class="lab-panel" id="panel-formulation" data-panel="formulation" role="tabpanel">
+      <div class="lab-panel-heading"><div><p class="lab-eyebrow">FORMULATION STUDIO / 01</p><h3>Build the <em>batch.</em></h3><p>Enter ingredient weights and purchase rates. Percentages are calculated by total formulation weight.</p></div><span class="lab-panel-code">UNIT BASIS / GRAMS</span></div>
+      <div class="lab-table-wrap"><table class="lab-formula-table"><thead><tr><th>INGREDIENT</th><th>WEIGHT / G</th><th>RATE / ₹ PER KG</th><th>FORMULA %</th><th>COST / ₹</th><th><span class="sr-only">Row action</span></th></tr></thead><tbody id="ingredientRows"></tbody></table></div>
+      <div class="lab-formula-controls"><button class="lab-text-button" id="addIngredientBtn" type="button">＋ ADD INGREDIENT</button><span>WEIGH LIQUIDS IN GRAMS TO KEEP THE FORMULA BASIS CONSISTENT.</span></div>
+      <div class="lab-formula-bottom">
+        <div class="lab-yield-control"><label for="portionCount">PORTIONS / YIELD</label><input id="portionCount" type="number" min="1" step="1" value="4"></div>
+        <div class="lab-yield-control"><label for="targetFoodCost">TARGET FOOD COST / %</label><input id="targetFoodCost" type="number" min="1" max="100" step="1" value="30"></div>
+        <div class="lab-formula-stat"><small>BATCH WEIGHT</small><strong id="batchWeight">0 g</strong></div>
+        <div class="lab-formula-stat"><small>FORMULA COST</small><strong id="batchCost">₹0.00</strong></div>
+        <div class="lab-formula-stat"><small>COST / PORTION</small><strong id="portionCost">₹0.00</strong></div>
+        <div class="lab-formula-stat lab-formula-stat--accent"><small>THEORETICAL SELLING PRICE</small><strong id="suggestedPrice">—</strong></div>
+      </div>
+      <p class="lab-calculation-note">Selling price is a simple food-cost calculation only. It excludes labour, utilities, overheads, taxes, wastage and contribution margin.</p>
+      <div class="lab-notes-field"><label for="formulationNotes">FORMULATION NOTES / ALLERGENS / SUBSTITUTIONS</label><textarea id="formulationNotes" rows="3" placeholder="Record ingredient specification, supplier, allergen notes, substitutions or open questions..."></textarea></div>
+      <div class="lab-panel-footer"><span id="formulaSavedNote">Changes save in this browser.</span><button class="lab-button lab-button--primary" id="saveFormulaBtn" type="button">SAVE FORMULATION</button></div>
+    </section>
+
+    <section class="lab-panel" id="panel-trial" data-panel="trial" role="tabpanel" hidden>
+      <div class="lab-panel-heading"><div><p class="lab-eyebrow">EXPERIMENT RECORD / 02</p><h3>Change a <em>variable.</em></h3><p>Log what changed, what stayed constant and what the test actually produced.</p></div><span class="lab-panel-code">ONE CHANGE AT A TIME / WHERE PRACTICAL</span></div>
+      <form id="trialForm" class="lab-trial-form">
+        <div class="lab-form-grid">
+          <div class="lab-field lab-field--wide"><label for="trialTitle">TRIAL LABEL</label><input id="trialTitle" required maxlength="90" placeholder="e.g. Trial 03 — reduced-fat emulsion"></div>
+          <div class="lab-field"><label for="trialVariable">VARIABLE / QUESTION</label><input id="trialVariable" maxlength="160" placeholder="What are you testing?"></div>
+          <div class="lab-field"><label for="trialMethod">PROCESS / METHOD</label><input id="trialMethod" maxlength="180" placeholder="Cooking method, mixing order, treatment..."></div>
+          <div class="lab-field"><label for="trialTemperature">TEMPERATURE / °C</label><input id="trialTemperature" type="number" step="0.1" placeholder="Optional"></div>
+          <div class="lab-field"><label for="trialDuration">TIME / MINUTES</label><input id="trialDuration" type="number" min="0" step="0.1" placeholder="Optional"></div>
+          <div class="lab-field"><label for="trialPH">pH / OPTIONAL</label><input id="trialPH" type="number" min="0" max="14" step="0.01" placeholder="Measured value"></div>
+          <div class="lab-field lab-field--wide"><label for="trialConditions">CONTROLLED CONDITIONS / EQUIPMENT / SAMPLE</label><textarea id="trialConditions" rows="2" placeholder="Batch size, equipment, ingredient lot, control conditions..."></textarea></div>
+          <div class="lab-field lab-field--wide"><label for="trialObservation">OBSERVATION / RESULT</label><textarea id="trialObservation" rows="3" placeholder="Record sensory, visual and process observations. Separate measured facts from interpretation." required></textarea></div>
+          <div class="lab-field lab-field--wide"><label for="trialNext">NEXT ITERATION / DECISION</label><textarea id="trialNext" rows="2" placeholder="Keep, reject, repeat or change? What will you test next?"></textarea></div>
+        </div>
+        <div class="lab-sensory-block"><div class="lab-sensory-heading"><div><p class="lab-eyebrow">INTERNAL SENSORY CHECK / 1–5</p><h4>Evaluate the <em>result.</em></h4></div><p>Use the same descriptors and reference conditions when comparing trials. These are your own scores, not an external validation.</p></div>
+          <div class="lab-score-grid">
+            <label>APPEARANCE<select name="appearance"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>AROMA<select name="aroma"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>FLAVOUR<select name="flavour"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>TEXTURE<select name="texture"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>OVERALL BALANCE<select name="balance"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+          </div>
+        </div>
+        <div class="lab-panel-footer"><span>Record only what was observed or measured.</span><button class="lab-button lab-button--primary" type="submit">SAVE TRIAL RECORD</button></div>
+      </form>
+    </section>
+
+    <section class="lab-panel" id="panel-records" data-panel="records" role="tabpanel" hidden>
+      <div class="lab-panel-heading"><div><p class="lab-eyebrow">DEVELOPMENT HISTORY / 03</p><h3>Keep the <em>evidence.</em></h3><p>Review logged trials and export this project's working record.</p></div><span class="lab-panel-code" id="trialCountLabel">00 TRIALS LOGGED</span></div>
+      <div class="lab-record-actions"><button class="lab-button" id="exportCsvBtn" type="button">EXPORT TRIALS / CSV</button><button class="lab-button" id="exportProjectAgainBtn" type="button">EXPORT FULL PROJECT / JSON</button></div>
+      <div id="trialRecords" class="lab-record-list"></div>
+      <div class="lab-record-footnote">The log preserves your entries as entered. It does not independently validate food safety, shelf life, nutritional values or process critical limits.</div>
+    </section>
+  </section>
+
+  <section class="lab-method-note"><div><p class="lab-eyebrow">WORKING PRINCIPLE</p><h2>Document the <em>method.</em></h2></div><p>A useful R&amp;D record distinguishes the formulation, the process, the observation and the interpretation. Keep sample identity and conditions consistent, especially when comparing results. No result should be published as a finding until it has actually been measured or tested.</p></section>
+</main>
+
+<dialog class="lab-dialog" id="newProjectDialog"><form id="projectForm" method="dialog">
+  <div class="lab-dialog-head"><p class="lab-eyebrow">OPEN A NEW DEVELOPMENT FILE</p><button type="button" id="closeProjectDialog" class="lab-dialog-close" aria-label="Close">×</button></div>
+  <h2>New <em>project.</em></h2>
+  <div class="lab-form-grid">
+    <div class="lab-field lab-field--wide"><label for="newProjectName">PROJECT NAME</label><input id="newProjectName" required maxlength="100" placeholder="Name the dish, product, component or study"></div>
+    <div class="lab-field"><label for="newProjectCategory">DISCIPLINE</label><select id="newProjectCategory"><option>Restaurant dish</option><option>Sauce / condiment</option><option>Protein / main component</option><option>Bakery / pastry</option><option>Dessert / confectionery</option><option>Beverage</option><option>Fermentation / preservation</option><option>Grains / starches</option><option>Ingredient research</option><option>Plating / sensory</option><option>Food science / process</option><option>Other</option></select></div>
+    <div class="lab-field"><label for="newProjectStatus">STARTING STAGE</label><select id="newProjectStatus"><option>Concept</option><option>Research</option><option>Testing</option><option>Validation</option><option>Menu-ready</option><option>On hold</option></select></div>
+    <div class="lab-field lab-field--wide"><label for="newProjectBrief">DEVELOPMENT BRIEF</label><textarea id="newProjectBrief" rows="3" placeholder="What are you trying to understand, develop or improve?"></textarea></div>
+  </div>
+  <div class="lab-dialog-actions"><button class="lab-button" type="button" id="cancelProjectBtn">CANCEL</button><button class="lab-button lab-button--primary" type="submit">CREATE PROJECT</button></div>
+</form></dialog>
+
+<footer class="lab-footer"><a href="index.html">AKITO / ADITYA RAJGURU</a><span>CULINARY R&amp;D / FIELD NOTEBOOK</span><a href="index.html#contact">CONTACT ↗</a></footer>
+<script src="lab.js?v=culinary-lab-20261217-v1"></script>
+</body></html>
