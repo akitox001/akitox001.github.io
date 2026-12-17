@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=akito-case-studies-20261217-v1">
-  <link rel="stylesheet" href="lab.css?v=culinary-lab-20261217-v1">
+  <link rel="stylesheet" href="lab.css?v=culinary-wall-20261217-v8">
 
   
 </head>
@@ -90,7 +90,7 @@
     </button>
     <nav class="nav-panel" id="navPanel" aria-label="Main navigation">
       <a href="#home">HOME</a>
-      <a href="#interactive-study">INTERACTIVE FIELD</a>
+      <a href="#culinary-investigation">INVESTIGATION WALL</a>
       <a href="#work">WORK</a>
       <a href="lab.html">R&amp;D LAB</a>
       <a href="#grain">GRAIN NOTEBOOK</a>
@@ -109,7 +109,7 @@
         <h1>COOKING<br>WITH<br><em>CURIOSITY.</em></h1>
         <p class="hero-description">A culinary practice shaped by curiosity, technique and the stories carried by ingredients.</p>
         <a class="hero-cta" href="#work">EXPLORE WORK <span>↗</span></a>
-        <a class="hero-quick-link" href="#interactive-study">TRY THE INTERACTIVE FIELD <span>↘</span></a>
+        <a class="hero-quick-link" href="#culinary-investigation">TRY THE INVESTIGATION WALL <span>↘</span></a>
       </div>
       <aside class="hero-index" aria-label="Areas of practice">
         <div><small>01</small><span>Cook</span></div>
@@ -117,6 +117,75 @@
         <div><small>03</small><span>Develop</span></div>
         <div><small>04</small><span>Refine</span></div>
       </aside>
+    </section>
+    <section class="portfolio-investigation-shell" id="culinary-investigation" aria-label="Interactive culinary investigation wall">
+      <div class="lab-main">
+  <section class="culinary-web-section" id="culinaryWeb" data-standalone-wall="true" aria-labelledby="portfolioWallHeading">
+      <div class="culinary-web-heading">
+        <div><p class="lab-eyebrow">CULINARY INTELLIGENCE / LIVE INVESTIGATION MAP</p><h3 id="portfolioWallHeading">THINK IN <em>CONNECTIONS.</em></h3><p>Drag evidence into position. Connect ideas. Follow the relationships until the next experiment becomes obvious.</p></div>
+        <div class="web-heading-code"><span>MAP / 001</span><b>THE STRING WALL</b><small>INGREDIENT → PROCESS → OUTCOME</small></div>
+      </div>
+      <div class="web-toolbar">
+        <button class="web-action web-action--add" id="webAddNode" type="button">＋ ADD EVIDENCE NODE</button>
+        <button class="web-action" id="webConnectMode" type="button" aria-pressed="false">⌁ WEAVE A CONNECTION</button>
+        <label class="web-select-label">RELATION
+          <select id="webRelation"><option>influences</option><option>transforms</option><option>requires</option><option>measures</option><option>tests</option><option>supports</option><option>contradicts</option><option>targets</option><option>depends on</option></select>
+        </label>
+        <label class="web-select-label">FOCUS
+          <select id="webFilter"><option value="all">ALL EVIDENCE</option><option value="ingredient">INGREDIENTS</option><option value="technique">TECHNIQUES</option><option value="process">PROCESS VARIABLES</option><option value="sensory">SENSORY TARGETS</option><option value="hypothesis">HYPOTHESES</option><option value="trial">TRIALS / EVIDENCE</option><option value="reference">REFERENCES</option></select>
+        </label>
+        <div class="web-search-wrap"><input id="webSearch" type="search" placeholder="Find a node…" aria-label="Search nodes"></div>
+        <button class="web-action web-action--pulse" id="webPulse" type="button">✳ PULSE NETWORK</button>
+        <button class="web-action" id="webArrange" type="button">AUTO-ARRANGE</button>
+        <button class="web-action web-action--expand" id="webFullscreen" type="button" aria-pressed="false">⛶ EXPAND MAP</button>
+      </div>
+      <p class="web-mode-hint" id="webModeHint" aria-live="polite">SELECT A NODE TO INSPECT IT · DRAG TO REPOSITION · CLICK A STRING LABEL TO REMOVE A LINK</p>
+      <div class="web-layout" id="webLayout">
+        <div class="web-viewport" id="webViewport">
+          <div class="web-canvas" id="webCanvas">
+            <div class="web-canvas-stamp">AKITO / CULINARY R&amp;D<br><span>DEVELOPMENT MAP · PRIVATE WORKSPACE</span></div>
+            <div class="web-crosshair web-crosshair--one"></div><div class="web-crosshair web-crosshair--two"></div>
+            <svg class="web-edges" id="webEdges" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="web-edge-labels" id="webEdgeLabels"></div>
+            <div class="web-nodes" id="webNodes"></div>
+            <div class="web-coordinate web-coordinate--a">N / 01</div><div class="web-coordinate web-coordinate--b">FIELD / ACTIVE</div>
+          </div>
+        </div>
+        <aside class="web-inspector" id="webInspector">
+          <div class="web-inspector-empty" id="webInspectorEmpty"><span class="web-inspector-index">EVIDENCE INSPECTOR / 00</span><div class="web-inspector-symbol">⌖</div><h4>Select a <em>connection.</em></h4><p>Choose any node on the wall to inspect its role, edit its notes or review the ideas connected to it.</p><small>OR SWITCH ON WEAVE MODE TO CONNECT TWO NODES.</small></div>
+          <div class="web-inspector-body" id="webInspectorBody" hidden>
+            <div class="web-inspector-top"><span class="web-inspector-index" id="webNodeIndex">NODE / 00</span><button id="webCloseInspector" type="button" aria-label="Close node inspector">×</button></div>
+            <span class="web-node-type-label" id="webNodeTypeLabel">INGREDIENT</span>
+            <label class="web-inspector-label" for="webNodeTitle">NODE TITLE</label><input id="webNodeTitle" maxlength="90">
+            <label class="web-inspector-label" for="webNodeType">EVIDENCE TYPE</label><select id="webNodeType"><option value="ingredient">Ingredient</option><option value="technique">Technique</option><option value="process">Process variable</option><option value="sensory">Sensory target</option><option value="hypothesis">Hypothesis</option><option value="trial">Trial / evidence</option><option value="reference">Reference</option></select>
+            <label class="web-inspector-label" for="webNodeNotes">OBSERVATIONS / QUESTIONS</label><textarea id="webNodeNotes" rows="5" placeholder="What do you know? What still needs to be tested?"></textarea>
+            <div class="web-inspector-stats" id="webNodeStats"></div>
+            <div class="web-inspector-connections"><span class="web-inspector-label">DIRECT CONNECTIONS</span><div id="webNodeLinks"></div></div>
+            <div class="web-inspector-actions"><button class="web-save-node" id="webSaveNode" type="button">SAVE NODE</button><button class="web-delete-node" id="webDeleteNode" type="button">DELETE NODE</button></div>
+          </div>
+        </aside>
+      </div>
+      <div class="web-disconnected-panel" id="webDisconnectedPanel" hidden>
+        <div class="web-disconnected-heading"><span>DISCONNECTED STRINGS / RELATIONSHIP HISTORY</span><small>RECONNECT TO RESTORE THE ORIGINAL LINK</small></div>
+        <div class="web-disconnected-list" id="webDisconnectedList"></div>
+      </div>
+      <div class="web-network-footer"><div class="web-legend"><span><i class="type-dot type-dot--ingredient"></i>INGREDIENT</span><span><i class="type-dot type-dot--technique"></i>TECHNIQUE</span><span><i class="type-dot type-dot--process"></i>PROCESS</span><span><i class="type-dot type-dot--sensory"></i>SENSORY</span><span><i class="type-dot type-dot--hypothesis"></i>HYPOTHESIS</span><span><i class="type-dot type-dot--trial"></i>TRIAL / EVIDENCE</span></div><div class="web-network-readout" id="webNetworkReadout">NODES / 00&nbsp;&nbsp; LINKS / 00&nbsp;&nbsp; ISOLATED / 00</div></div>
+      <dialog class="web-node-dialog" id="webNodeDialog">
+        <form id="webNodeForm">
+          <div class="web-dialog-top"><p class="lab-eyebrow">ADD TO THE INVESTIGATION WALL</p><button type="button" id="webCloseDialog" aria-label="Close">×</button></div>
+          <h4>New piece of <em>evidence.</em></h4>
+          <label for="webNewNodeType">EVIDENCE TYPE</label><select id="webNewNodeType"><option value="ingredient">Ingredient</option><option value="technique">Technique</option><option value="process">Process variable</option><option value="sensory">Sensory target</option><option value="hypothesis">Hypothesis</option><option value="trial">Trial / evidence</option><option value="reference">Reference</option></select>
+          <label for="webNewNodeTitle">NODE TITLE</label><input id="webNewNodeTitle" required maxlength="90" placeholder="Name the ingredient, variable or idea">
+          <label for="webNewNodeNotes">NOTES / QUESTION</label><textarea id="webNewNodeNotes" rows="4" placeholder="What does this node represent? What do you want to find out?"></textarea>
+          <div class="web-dialog-actions"><button class="web-action" type="button" id="webCancelNode">CANCEL</button><button class="web-save-node" type="submit">PIN TO THE WALL</button></div>
+        </form>
+      </dialog>
+    </section>
+        <div class="portfolio-wall-underbar">
+          <span>INDEPENDENT PORTFOLIO WALL / YOUR CHANGES SAVE IN THIS BROWSER</span>
+          <a href="lab.html">OPEN THE FULL R&amp;D LAB <b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
     </section>
     <section class="crystal-showcase" id="interactive-study" aria-labelledby="crystalShowcaseTitle">
       <div class="crystal-showcase-copy">
@@ -618,5 +687,6 @@
   <script src="electric-emblem.js?v=akito-electric-emblem-20261215-v1"></script>
   <script src="orbit-images.js?v=akito-orbit-images-20261215-v1"></script>
   <script src="sound-design.js?v=akito-audio-recovery-cinema-20261217-v1"></script>
+  <script src="web-map.js?v=culinary-wall-20261217-v4"></script>
 </body>
 </html>
