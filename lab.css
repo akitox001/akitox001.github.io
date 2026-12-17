@@ -183,3 +183,227 @@
  .web-disconnected-route{font-size:14px}
  .web-disconnected-item button{font-size:11px}
 }
+
+/* Viewport-fit pass: keep the investigation wall inside the screen */
+.lab-main {
+  max-width: 1440px;
+  width: 100%;
+}
+.lab-main .culinary-web-section {
+  width: auto;
+  max-width: 100%;
+  margin: 24px 0 32px;
+  padding: clamp(16px, 2vw, 28px);
+}
+.lab-main .culinary-web-heading {
+  gap: 22px;
+  margin-bottom: 18px;
+}
+.lab-main .culinary-web-heading h3 {
+  font-size: clamp(30px, 3.4vw, 42px);
+}
+.lab-main .culinary-web-heading > div > p:last-child {
+  max-width: 680px;
+  font-size: 14px;
+}
+.lab-main .web-toolbar {
+  gap: 8px;
+  padding: 13px 0;
+}
+.lab-main .web-action {
+  min-height: 40px;
+  padding: 10px 12px;
+  font-size: 11px;
+}
+.lab-main .web-select-label {
+  font-size: 11px;
+}
+.lab-main .web-select-label select,
+.lab-main .web-search-wrap input {
+  min-width: 0;
+  height: 40px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.lab-main .web-search-wrap input {
+  width: 160px;
+}
+.lab-main .web-mode-hint {
+  min-height: 0;
+  margin: 10px 0 12px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.lab-main .web-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  gap: 12px;
+  align-items: stretch;
+}
+.lab-main .web-viewport {
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+.lab-main .web-canvas {
+  width: 100%;
+  min-width: 0;
+  height: clamp(420px, min(62vh, 590px), 590px);
+}
+.lab-main .web-node {
+  width: clamp(145px, 16vw, 190px);
+  min-height: 108px;
+  padding: 13px 12px 11px 15px;
+}
+.lab-main .web-node--core {
+  width: clamp(170px, 19vw, 220px);
+  min-height: 124px;
+}
+.lab-main .web-node-kicker {
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+.lab-main .web-node strong {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.lab-main .web-node--core strong {
+  font-size: 18px;
+}
+.lab-main .web-node small {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.lab-main .web-edge-label {
+  padding: 5px 7px;
+  font-size: 9px;
+}
+.lab-main .web-inspector {
+  min-height: 0;
+  max-height: clamp(420px, min(62vh, 590px), 590px);
+  overflow-y: auto;
+  padding: 18px;
+}
+.lab-main .web-inspector-empty {
+  min-height: 0;
+  height: 100%;
+  padding: 20px 0;
+}
+.lab-main .web-inspector-index,
+.lab-main .web-node-type-label,
+.lab-main .web-inspector-label {
+  font-size: 10px;
+}
+.lab-main .web-inspector-symbol {
+  margin: 20px 0 12px;
+  font-size: 42px;
+}
+.lab-main .web-inspector-empty h4 {
+  font-size: 28px;
+}
+.lab-main .web-inspector-empty p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.lab-main .web-inspector-empty small {
+  font-size: 9px;
+}
+.lab-main .web-inspector-body input,
+.lab-main .web-inspector-body select,
+.lab-main .web-inspector-body textarea {
+  padding: 9px;
+  font-size: 13px;
+}
+.lab-main .web-inspector-stats,
+.lab-main .web-inspector-connections button,
+.lab-main .web-no-links {
+  font-size: 11px;
+}
+.lab-main .web-save-node,
+.lab-main .web-delete-node {
+  padding: 10px;
+  font-size: 10px;
+}
+.lab-main .web-network-footer {
+  gap: 12px;
+}
+.lab-main .web-legend {
+  gap: 9px;
+}
+.lab-main .web-legend span,
+.lab-main .web-network-readout {
+  font-size: 9px;
+}
+@media (max-width: 1050px) {
+  .lab-main .web-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-main .web-viewport {
+    order: 1;
+  }
+  .lab-main .web-inspector {
+    order: 2;
+    max-height: 440px;
+  }
+  .lab-main .web-inspector-empty {
+    min-height: 170px;
+  }
+  .lab-main .web-canvas {
+    height: clamp(390px, 58vh, 540px);
+  }
+}
+@media (max-width: 620px) {
+  .lab-main .culinary-web-section {
+    margin: 20px 0 26px;
+    padding: 12px;
+  }
+  .lab-main .web-toolbar {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .lab-main .web-action {
+    min-height: 38px;
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+  .lab-main .web-mode-hint {
+    font-size: 10px;
+  }
+  .lab-main .web-canvas {
+    min-width: 0;
+    height: clamp(340px, 55vh, 440px);
+  }
+  .lab-main .web-node {
+    width: clamp(104px, 25vw, 140px);
+    min-height: 88px;
+    padding: 9px 8px 8px 11px;
+  }
+  .lab-main .web-node--core {
+    width: clamp(128px, 32vw, 165px);
+    min-height: 102px;
+  }
+  .lab-main .web-node-kicker {
+    font-size: 8px;
+    margin-bottom: 6px;
+  }
+  .lab-main .web-node strong {
+    font-size: 12px;
+  }
+  .lab-main .web-node--core strong {
+    font-size: 14px;
+  }
+  .lab-main .web-node small {
+    font-size: 9px;
+  }
+  .lab-main .web-edge-label {
+    padding: 4px 5px;
+    font-size: 8px;
+  }
+  .lab-main .web-inspector {
+    max-height: 420px;
+    padding: 15px;
+  }
+  .lab-main .web-network-readout {
+    font-size: 8px;
+  }
+}
