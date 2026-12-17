@@ -3077,3 +3077,42 @@ html.cover-open .site-shell {
 @media(prefers-reduced-motion:reduce) {
   .sound-toggle { transition:none; }
 }
+
+
+/* SELECTED CULINARY DEVELOPMENT / PROJECT FILES */
+.work-project-files{margin:52px 0 12px;padding-top:25px;border-top:1px solid rgba(24,25,24,.22)}
+.work-project-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,380px);align-items:end;gap:30px;margin-bottom:21px}
+.work-project-heading .work-kicker{margin-bottom:13px}
+.work-project-heading h3{margin:0;color:var(--ink);font:900 clamp(34px,4.6vw,58px)/.9 var(--sans);letter-spacing:-.08em}
+.work-project-heading h3 em{color:var(--red);font-style:normal}
+.work-project-heading>p{margin:0 0 3px;color:#696b62;font-size:11px;line-height:1.8}
+.work-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid rgba(24,25,24,.2)}
+.work-project-card{min-width:0;padding:19px 0 21px;border-bottom:1px solid rgba(24,25,24,.2)}
+.work-project-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#77786f;font:7px var(--mono);letter-spacing:.13em}
+.work-project-meta b{color:var(--red);font-weight:400;text-align:right}
+.work-project-card h4{margin:13px 0 8px;color:var(--ink);font:500 clamp(22px,2.2vw,29px)/1.12 var(--serif);letter-spacing:-.025em}
+.work-project-card h4 em{color:var(--red);font-style:italic}
+.work-project-card>p{max-width:570px;margin:0 0 13px;color:#61635c;font:11px/1.75 var(--sans)}
+.work-project-card dl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+.work-project-card dl div{padding-top:8px;border-top:1px solid rgba(24,25,24,.14)}
+.work-project-card dt{margin:0 0 5px;color:#87877d;font:7px var(--mono);letter-spacing:.12em}
+.work-project-card dd{margin:0;color:var(--ink);font:11px/1.45 var(--sans)}
+.work-project-card>small{display:block;color:#858579;font:7px/1.6 var(--mono);letter-spacing:.04em}
+
+/* HERITAGE RICE / SAMPLE-SPECIFIC R&D PROTOCOL */
+.grain-protocol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 23px}
+.grain-protocol article{min-width:0;padding:17px 16px 18px;border:1px solid rgba(238,233,223,.13);background:rgba(255,255,255,.025)}
+.grain-protocol article>span{display:block;margin-bottom:12px;color:var(--ref-orange);font:7px var(--mono);letter-spacing:.16em}
+.grain-protocol article strong{display:block;color:#eee9df;font:500 18px/1.2 var(--serif)}
+.grain-protocol article p{margin:9px 0 0;color:#aaa399;font:11px/1.65 var(--sans)}
+@media(max-width:760px){
+  .work-project-heading{grid-template-columns:1fr;gap:11px}
+  .work-project-heading>p{font-size:10px}
+  .grain-protocol{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .work-project-files{margin-top:36px;padding-top:20px}
+  .work-project-grid{grid-template-columns:1fr}
+  .work-project-card{padding:16px 0 18px}
+  .work-project-card dl{gap:7px}
+}

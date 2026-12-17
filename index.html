@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=akito-content-20261216-v1">
+  <link rel="stylesheet" href="styles.css?v=akito-content-20261217-v1">
 </head>
 <body>
   <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
@@ -190,7 +190,7 @@
           <p class="work-kicker">FEATURED WORK <span></span></p>
           <h2>ON THE <em>PLATE.</em></h2>
         </div>
-        <p>Seasonal ideas, technique and ingredient-led compositions from my kitchen.</p>
+        <p>Selected plate studies and culinary R&amp;D files — tracing ingredient choices, process variables and the thinking behind each direction.</p>
         <div class="gallery-controls">
           <div><button id="galleryPrev" type="button" aria-label="Scroll gallery left">←</button><button id="galleryNext" type="button" aria-label="Scroll gallery right">→</button></div>
         </div>
@@ -221,13 +221,49 @@
             <figcaption><span>06 / KITCHEN STUDY</span><strong>The familiar, reworked<br>Pasta, tomato and basil.</strong><small>ORIGINAL PHOTOGRAPHY / AKITO</small></figcaption>
           </figure>
         </div></div>
+      <div class="work-project-files" aria-labelledby="workProjectsTitle">
+        <div class="work-project-heading">
+          <div><p class="work-kicker">SELECTED DEVELOPMENT / SWAH &amp; CULINARY R&amp;D <span></span></p><h3 id="workProjectsTitle">BEHIND THE <em>PLATE.</em></h3></div>
+          <p>Working project files from ingredient testing, menu prototyping and rice-led culinary development. Prototype notes are labelled as such; no unrecorded sensory outcomes are implied.</p>
+        </div>
+        <div class="work-project-grid">
+          <article class="work-project-card">
+            <div class="work-project-meta"><span>01 / PROCESS STUDY</span><b>IN DEVELOPMENT</b></div>
+            <h4>Karuppu Kavuni <em>Hydration Study</em></h4>
+            <p>A controlled comparison of soak duration and absorption method for a dark, unpolished rice sample.</p>
+            <dl><div><dt>SOAK WINDOWS</dt><dd>30 min · 1 h · 2 h · 4 h · overnight</dd></div><div><dt>RATIO CHECKS</dt><dd>1:3.5 and 1:4 rice-to-water</dd></div></dl>
+            <small>METHOD NOTE / Findings are held until the measured trial results are consolidated.</small>
+          </article>
+          <article class="work-project-card">
+            <div class="work-project-meta"><span>02 / MENU PROTOTYPE</span><b>DEVELOPMENT</b></div>
+            <h4>Thooyamalli <em>Paneer Burrito</em></h4>
+            <p>A Mexican-inspired restaurant prototype using one-polished Thooyamalli rice with paneer. The brief explores how a fine Indian rice variety can work inside a familiar burrito format without losing its grain identity.</p>
+            <dl><div><dt>GRAIN</dt><dd>One-polished Thooyamalli</dd></div><div><dt>PROTEIN</dt><dd>Paneer</dd></div></dl>
+            <small>POSITION / GOURMET, RESTAURANT-LED PROTOTYPE.</small>
+          </article>
+          <article class="work-project-card">
+            <div class="work-project-meta"><span>03 / RECIPE DEVELOPMENT</span><b>PROTOTYPE</b></div>
+            <h4>Kalanamak <em>Jambalaya</em></h4>
+            <p>A rice-led interpretation developed around prawns and chicken sausage, using Kalanamak as the aromatic grain rather than treating rice as a neutral carrier.</p>
+            <dl><div><dt>SOAK</dt><dd>30 minutes</dd></div><div><dt>WORKING RATIO</dt><dd>1:2.5 rice-to-water</dd></div></dl>
+            <small>PROCESS PARAMETERS / Recipe-specific working values; not a universal varietal specification.</small>
+          </article>
+          <article class="work-project-card">
+            <div class="work-project-meta"><span>04 / MENU DEVELOPMENT</span><b>WORKING DISH</b></div>
+            <h4>Bhandara Chinoor <em>Paneer Thecha Rice</em></h4>
+            <p>A one-polished Chinoor rice direction with paneer and Maharashtrian thecha. The development brief brings an aromatic regional grain into a bold chilli-garlic profile while keeping the rice recognisable.</p>
+            <dl><div><dt>GRAIN</dt><dd>One-polished Bhandara Chinoor</dd></div><div><dt>PAIRING</dt><dd>Paneer · thecha</dd></div></dl>
+            <small>CULINARY DIRECTION / Final sensory notes can be added alongside the tested recipe.</small>
+          </article>
+        </div>
+      </div>
     </section>
     <section class="grain reference-feature" id="grain">
       <div class="grain-visual" role="img" aria-label="A bowl of dark heirloom rice grains"></div>
       <div class="grain-content">
         <p class="feature-kicker">THE GRAIN NOTEBOOK <span></span></p>
         <h2>HERITAGE <em>RICE.</em></h2>
-        <p>A growing notebook on India's heirloom rice — from Karuppu Kavuni to Kalanamak — documenting their origins, cooking behaviour and culinary potential.</p>
+        <p>A working library of Indian heritage rice, combining sourced variety profiles with kitchen trials on milling status, hydration, cooking behaviour and culinary application.</p>
         <a class="feature-link" href="#grain-lab">EXPLORE GRAINS <span>↗</span></a>
         <button class="rice-explorer-trigger" id="openRiceExplorer" type="button" aria-haspopup="dialog" aria-controls="riceExplorer">
           <span class="rice-trigger-mark" aria-hidden="true">▦</span><span>OPEN RICE EXPLORER</span><span class="rice-trigger-arrow" aria-hidden="true">↗</span>
@@ -237,7 +273,12 @@
     <section class="grain-lab" id="grain-lab">
       <div class="grain-lab-heading">
         <div><p class="feature-kicker">FIELD NOTES / HERITAGE RICE <span></span></p><h2>LOOK CLOSER.<br><em>TEST AGAIN.</em></h2></div>
-        <p>Trials in grain comparison, soaking, absorption and cooking behaviour. Each image records a stage of the process, from raw sample to culinary application.</p>
+        <p>Sample-specific trials in grain comparison, soaking, absorption and cooking behaviour. The notebook separates published variety information from kitchen observations and working parameters.</p>
+      </div>
+      <div class="grain-protocol" aria-label="Current SWAH rice research conventions and test parameters">
+        <article><span>01 / MILLING CONVENTION</span><strong>Record the polish.</strong><p>For this SWAH notebook, white rice varieties are treated as one-polish and red rice varieties as unpolished, unless the supplied specification states otherwise.</p></article>
+        <article><span>02 / HYDRATION SCREEN</span><strong>Change one variable at a time.</strong><p>Karuppu Kavuni soak windows: 30 minutes, 1 hour, 2 hours, 4 hours and overnight.</p></article>
+        <article><span>03 / ABSORPTION CHECK</span><strong>Keep the ratio attached to the method.</strong><p>Working rice-to-water comparisons: 1:3.5 and 1:4. Results must remain linked to the sample, soak and cooking method.</p></article>
       </div>
       <div class="grain-lab-grid">
         <figure class="grain-lab-card grain-lab-notes"><img loading="lazy" decoding="async" src="assets/grain-absorption-notes.jpg?v=akito-grain-notes-20261210-v1" alt="Handwritten absorption study notes on graph paper"><figcaption><span>01 / WORKING NOTES</span><strong>Absorption observations</strong><small>Handwritten trial notes</small></figcaption></figure>
@@ -525,7 +566,7 @@
   <script src="cover-gate.js?v=akito-thunder-transition-20261215-v2"></script>
   <script src="script.js?v=akito-motion-20261215-v4"></script>
   <script src="alchemy.js?v=akito-research-20261210-v1"></script>
-  <script src="rice-explorer.js?v=akito-rice-library-20261210-v1"></script>
+  <script src="rice-explorer.js?v=akito-rice-projects-20261217-v1"></script>
   <script src="crystal-field.js?v=akito-click-effects-20261215-v4"></script>
   <script src="scroll-expand.js?v=akito-scroll-expand-20261215-v1"></script>
   <script src="electric-emblem.js?v=akito-electric-emblem-20261215-v1"></script>
