@@ -1179,3 +1179,97 @@
     transition: none !important;
   }
 }
+
+
+/* Interactive 3D orbit: shallow spatial depth with full 360-degree rotation */
+.lab-main .web-viewport {
+  position: relative;
+  overflow: clip;
+  perspective: 1150px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  touch-action: none;
+  cursor: grab;
+}
+.lab-main .web-viewport.is-orbiting {
+  cursor: grabbing;
+}
+.lab-main .web-canvas {
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  backface-visibility: visible;
+  will-change: transform;
+  transition: transform .42s cubic-bezier(.2,.75,.2,1);
+}
+.lab-main .web-viewport.is-orbiting .web-canvas {
+  transition: none;
+}
+.lab-main .web-edges,
+.lab-main .web-edge-labels,
+.lab-main .web-nodes {
+  transform-style: preserve-3d;
+}
+.lab-main .web-edges {
+  overflow: visible;
+}
+.lab-main .web-edge-path {
+  transform-style: preserve-3d;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lab-main .web-edge-label {
+  transform: translate(-50%,-50%) translateZ(var(--edge-depth,0px)) rotateY(var(--counter-y,0deg)) rotateX(var(--counter-x,0deg));
+  backface-visibility: visible;
+}
+.lab-main .web-node {
+  transform: translate(-50%,-50%) translateZ(var(--node-depth,0px)) rotateY(var(--counter-y,0deg)) rotateX(var(--counter-x,0deg));
+  backface-visibility: visible;
+}
+.lab-main .web-node:hover {
+  transform: translate(-50%,-50%) translateZ(calc(var(--node-depth,0px) + 4px)) rotateY(var(--counter-y,0deg)) rotateX(var(--counter-x,0deg));
+}
+.lab-main .web-node.is-selected {
+  z-index: 5;
+}
+.lab-main .web-orbit-readout {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  min-height: 30px;
+  padding: 6px 9px;
+  border: 1px solid rgba(189,137,102,.2);
+  border-radius: 2px;
+  color: #c99a77;
+  background: rgba(189,137,102,.045);
+  font: 8px/1.3 "DM Mono",monospace;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+.lab-main .web-action--reset-view {
+  border-color: rgba(214,161,122,.34);
+  color: #d0a17e;
+}
+.lab-main .web-action--reset-view:hover {
+  border-color: #d6a17a;
+  background: rgba(189,137,102,.1);
+}
+.lab-main .web-canvas.is-weaving .web-node {
+  cursor: crosshair;
+}
+@media (max-width: 620px) {
+  .lab-main .web-orbit-readout {
+    min-height: 28px;
+    padding: 5px 7px;
+    font-size: 7px;
+    white-space: normal;
+  }
+  .lab-main .web-viewport {
+    perspective: 820px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-main .web-canvas {
+    transition: none !important;
+  }
+}
