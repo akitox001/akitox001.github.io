@@ -9,15 +9,14 @@
   let enabled = false;
   let audio = null;
   let master = null;
-  let sfxBus = null;
   let noiseBuffer = null;
   let scrollCueStarted = false;
   let cinematicScore = null;
   const SCORE_CHORDS = [
-    [73.42, 110.00, 146.83, 174.61, 220.00, 329.63],   // Dm add9
-    [58.27, 87.31, 116.54, 146.83, 174.61, 220.00],    // Bb maj7
-    [87.31, 130.81, 174.61, 220.00, 261.63, 392.00],   // F add9
-    [65.41, 98.00, 130.81, 164.81, 196.00, 293.66]     // C add9
+    [73.42, 110.00, 146.83, 174.61, 220.00, 293.66, 329.63],
+    [58.27, 87.31, 116.54, 146.83, 174.61, 220.00, 261.63],
+    [87.31, 130.81, 174.61, 220.00, 261.63, 329.63, 392.00],
+    [65.41, 98.00, 130.81, 164.81, 196.00, 246.94, 293.66]
   ];
   const SCORE_BASS = [36.71, 29.14, 43.65, 32.70];
 
@@ -39,12 +38,6 @@
       master = audio.createGain();
       master.gain.value = enabled ? 0.52 : 0;
       master.connect(audio.destination);
-
-      // Keep interface accents in a separate, deliberately restrained mix.
-      sfxBus = audio.createGain();
-      sfxBus.gain.value = 0.18;
-      sfxBus.connect(master);
-
       const length = Math.max(1, Math.floor(audio.sampleRate * 2.2));
       noiseBuffer = audio.createBuffer(1, length, audio.sampleRate);
       const data = noiseBuffer.getChannelData(0);
@@ -58,7 +51,6 @@
     } catch (_) {
       audio = null;
       master = null;
-      sfxBus = null;
       noiseBuffer = null;
       return null;
     }
@@ -70,19 +62,21 @@
     if (!ctx) return;
     const run = () => {
       if (!enabled) return;
-      // A saved SOUND ON preference still waits for the visitor's first gesture.
-      if (!cinematicScore || !cinematicScore.running) startCinematicScore(ctx);
-      callback(ctx);
+      // Existing cues always run independently of the background score.
+      try { callback(ctx); } catch (error) { console.warn("AKITO sound cue failed:", error); }
+      if (!cinematicScore || !cinematicScore.running) {
+        try { startCinematicScore(ctx); } catch (error) { console.warn("AKITO ambient score failed:", error); }
+      }
     };
     if (ctx.state === "running") run();
-    else ctx.resume().then(run).catch(() => {});
+    else ctx.resume().then(run).catch(error => console.warn("AKITO audio resume failed:", error));
   };
 
   const panNode = (ctx, pan) => {
-    if (typeof ctx.createStereoPanner !== "function") return sfxBus || master;
+    if (typeof ctx.createStereoPanner !== "function") return master;
     const panner = ctx.createStereoPanner();
     panner.pan.value = pan || 0;
-    panner.connect(sfxBus || master);
+    panner.connect(master);
     return panner;
   };
 
@@ -128,7 +122,9 @@
   };
 
   const playEnable = () => withAudio(ctx => {
-    master.gain.setTargetAtTime(.52, ctx.currentTime, .12);
+    master.gain.setTargetAtTime(.52, ctx.currentTime, .035);
+    tone(ctx, 620, 780, .11, .045, "sine", 0, 0);
+    tone(ctx, 880, 1040, .14, .025, "sine", .065, .08);
     startCinematicScore(ctx);
   });
 
@@ -143,8 +139,8 @@
   });
 
   const playTap = () => withAudio(ctx => {
-    // A quiet, rounded low-mid tactile cue; no sharp high-frequency click.
-    tone(ctx, 190, 145, .12, .010, "sine", 0, 0);
+    tone(ctx, 640, 485, .055, .035, "sine", 0, 0);
+    noise(ctx, .045, "highpass", 2400, 1450, .018, 0, .02, .8);
   });
 
   const playTheme = name => withAudio(ctx => {
@@ -159,28 +155,28 @@
       abyss:  {notes:[247,370], type:"sine", end:.9, pan:.18}
     };
     const theme = themes[name] || themes.ember;
-    tone(ctx, theme.notes[0], theme.notes[0] * theme.end, .42, .014, "sine", 0, theme.pan);
-    tone(ctx, theme.notes[1], theme.notes[1] * 1.01, .55, .009, "sine", .08, -theme.pan);
+    tone(ctx, theme.notes[0], theme.notes[0] * theme.end, .2, .045, theme.type, 0, theme.pan);
+    tone(ctx, theme.notes[1], theme.notes[1] * 1.01, .28, .027, "sine", .075, -theme.pan);
   });
 
   const playPulse = () => withAudio(ctx => {
-    noise(ctx, .075, "highpass", 2200, 1050, .012, 0, 0, .8);
-    tone(ctx, 104, 52, .24, .028, "sine", .015, 0);
+    noise(ctx, .075, "highpass", 2200, 1050, .035, 0, 0, .8);
+    tone(ctx, 104, 52, .24, .075, "triangle", .015, 0);
   });
 
   const playOrbit = () => withAudio(ctx => {
-    tone(ctx, 540, 760, .34, .012, "sine", 0, -.13);
-    tone(ctx, 810, 690, .42, .008, "sine", .07, .13);
+    tone(ctx, 540, 760, .22, .04, "sine", 0, -.13);
+    tone(ctx, 810, 690, .28, .022, "sine", .07, .13);
   });
 
   const playGrain = () => withAudio(ctx => {
-    noise(ctx, .075, "lowpass", 650, 210, .018, 0, -.04, .9);
-    tone(ctx, 146, 112, .18, .018, "sine", .01, .04);
+    noise(ctx, .075, "lowpass", 650, 210, .045, 0, -.04, .9);
+    tone(ctx, 146, 112, .13, .055, "triangle", .01, .04);
   });
 
   const playPaper = () => withAudio(ctx => {
-    noise(ctx, .17, "bandpass", 1750, 840, .014, 0, .08, .7);
-    tone(ctx, 510, 390, .18, .009, "sine", .025, -.06);
+    noise(ctx, .17, "bandpass", 1750, 840, .035, 0, .08, .7);
+    tone(ctx, 510, 390, .1, .024, "sine", .025, -.06);
   });
 
   const playWhoosh = () => withAudio(ctx => {
@@ -193,123 +189,69 @@
     bus.gain.value = 0;
     bus.connect(master);
 
-    // Wide, soft pad voices: two gently detuned oscillators for each chord tone.
-    const padFilter = ctx.createBiquadFilter();
-    padFilter.type = "lowpass";
-    padFilter.frequency.value = 920;
-    padFilter.Q.value = 0.48;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 760;
+    filter.Q.value = 0.55;
+    filter.connect(bus);
 
-    const dry = ctx.createGain();
-    dry.gain.value = 0.78;
-    padFilter.connect(dry);
-    dry.connect(bus);
-
-    // A long, quiet delay gives the sustained harmony a cinematic tail.
-    const delay = ctx.createDelay(3.5);
-    delay.delayTime.value = 1.72;
-    const damp = ctx.createBiquadFilter();
-    damp.type = "lowpass";
-    damp.frequency.value = 1250;
-    const feedback = ctx.createGain();
-    feedback.gain.value = 0.19;
-    const wet = ctx.createGain();
-    wet.gain.value = 0.25;
-    padFilter.connect(delay);
-    delay.connect(wet);
-    wet.connect(bus);
-    delay.connect(damp);
-    damp.connect(feedback);
-    feedback.connect(delay);
-
+    // Seven sustained chord tones, gently doubled and detuned for width.
     const voices = SCORE_CHORDS[0].map((frequency, index) => {
       const left = ctx.createOscillator();
       const right = ctx.createOscillator();
       const leftGain = ctx.createGain();
       const rightGain = ctx.createGain();
-      const panLeft = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
-      const panRight = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
+      const leftPan = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
+      const rightPan = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
 
       left.type = "triangle";
       right.type = "sine";
       left.frequency.value = frequency;
       right.frequency.value = frequency;
-      left.detune.value = -4.2 + index * 0.35;
-      right.detune.value = 4.0 - index * 0.25;
-      leftGain.gain.value = 0.030;
-      rightGain.gain.value = 0.025;
+      left.detune.value = -3.8;
+      right.detune.value = 3.8;
+      leftGain.gain.value = index < 3 ? 0.026 : 0.019;
+      rightGain.gain.value = index < 3 ? 0.023 : 0.017;
 
       left.connect(leftGain);
       right.connect(rightGain);
-      if (panLeft && panRight) {
-        panLeft.pan.value = -0.22;
-        panRight.pan.value = 0.22;
-        leftGain.connect(panLeft);
-        rightGain.connect(panRight);
-        panLeft.connect(padFilter);
-        panRight.connect(padFilter);
+      if (leftPan && rightPan) {
+        leftPan.pan.value = -0.24;
+        rightPan.pan.value = 0.24;
+        leftGain.connect(leftPan);
+        rightGain.connect(rightPan);
+        leftPan.connect(filter);
+        rightPan.connect(filter);
       } else {
-        leftGain.connect(padFilter);
-        rightGain.connect(padFilter);
+        leftGain.connect(filter);
+        rightGain.connect(filter);
       }
       left.start();
       right.start();
-      return { left, right, leftGain, rightGain };
+      return { left, right, leftGain, rightGain, leftPan, rightPan };
     });
 
-    // The bass is a continuous floor, not a beat or a percussive thump.
+    // Soft continuous low register; no beat, no repeated attack.
     const bass = ctx.createOscillator();
     const bassGain = ctx.createGain();
-    const bassFilter = ctx.createBiquadFilter();
     bass.type = "sine";
     bass.frequency.value = SCORE_BASS[0];
-    bassGain.gain.value = 0.075;
-    bassFilter.type = "lowpass";
-    bassFilter.frequency.value = 150;
-    bass.connect(bassFilter);
-    bassFilter.connect(bassGain);
+    bassGain.gain.value = 0.05;
+    bass.connect(bassGain);
     bassGain.connect(bus);
     bass.start();
 
-    // Filtered noise adds a very quiet atmospheric air layer.
-    const air = ctx.createBufferSource();
-    const airFilter = ctx.createBiquadFilter();
-    const airGain = ctx.createGain();
-    air.buffer = noiseBuffer;
-    air.loop = true;
-    airFilter.type = "lowpass";
-    airFilter.frequency.value = 720;
-    airFilter.Q.value = 0.35;
-    airGain.gain.value = 0.0038;
-    air.connect(airFilter);
-    airFilter.connect(airGain);
-    airGain.connect(bus);
-    air.start();
+    // Gentle filter breathing creates movement without extra note events.
+    const lfo = ctx.createOscillator();
+    const lfoDepth = ctx.createGain();
+    lfo.type = "sine";
+    lfo.frequency.value = 0.025;
+    lfoDepth.gain.value = 115;
+    lfo.connect(lfoDepth);
+    lfoDepth.connect(filter.frequency);
+    lfo.start();
 
-    // Slow modulation makes the pads breathe instead of sounding static.
-    const filterLfo = ctx.createOscillator();
-    const filterDepth = ctx.createGain();
-    filterLfo.type = "sine";
-    filterLfo.frequency.value = 0.035;
-    filterDepth.gain.value = 210;
-    filterLfo.connect(filterDepth);
-    filterDepth.connect(padFilter.frequency);
-    filterLfo.start();
-
-    const airLfo = ctx.createOscillator();
-    const airDepth = ctx.createGain();
-    airLfo.type = "sine";
-    airLfo.frequency.value = 0.061;
-    airDepth.gain.value = 0.0015;
-    airLfo.connect(airDepth);
-    airDepth.connect(airGain.gain);
-    airLfo.start();
-
-    return {
-      ctx, bus, padFilter, voices, bass, bassGain, bassFilter,
-      air, airFilter, airGain, filterLfo, filterDepth, airLfo, airDepth,
-      delay, damp, feedback, wet, dry,
-      timer: 0, cleanupTimer: 0, step: 0, running: false
-    };
+    return { ctx, bus, filter, voices, bass, bassGain, lfo, lfoDepth, timer: 0, cleanupTimer: 0, step: 0, running: false };
   };
 
   const startCinematicScore = ctx => {
@@ -321,28 +263,22 @@
 
     score.running = true;
     score.bus.gain.cancelScheduledValues(ctx.currentTime);
-    score.bus.gain.setTargetAtTime(0.82, ctx.currentTime, 4.2);
+    score.bus.gain.setTargetAtTime(0.95, ctx.currentTime, 5.2);
 
     const advance = () => {
       if (!enabled || !score.running || ctx.state !== "running") return;
-      const chordIndex = score.step % SCORE_CHORDS.length;
-      const chord = SCORE_CHORDS[chordIndex];
+      const index = score.step % SCORE_CHORDS.length;
+      const chord = SCORE_CHORDS[index];
       const now = ctx.currentTime;
-
-      score.voices.forEach((voice, index) => {
-        voice.left.frequency.setTargetAtTime(chord[index], now, 5.4);
-        voice.right.frequency.setTargetAtTime(chord[index], now, 5.4);
+      score.voices.forEach((voice, i) => {
+        voice.left.frequency.setTargetAtTime(chord[i], now, 6.5);
+        voice.right.frequency.setTargetAtTime(chord[i], now, 6.5);
       });
-      score.bass.frequency.setTargetAtTime(SCORE_BASS[chordIndex], now, 5.8);
-
-      // A slow filter swell marks the change without adding a pluck or beat.
-      score.padFilter.frequency.cancelScheduledValues(now);
-      score.padFilter.frequency.setTargetAtTime(760 + chordIndex * 48, now, 4.8);
-
+      score.bass.frequency.setTargetAtTime(SCORE_BASS[index], now, 7.0);
+      score.filter.frequency.setTargetAtTime(680 + index * 65, now, 6.0);
       score.step += 1;
-      score.timer = window.setTimeout(advance, 19000);
+      score.timer = window.setTimeout(advance, 22000);
     };
-
     advance();
   };
 
@@ -353,30 +289,30 @@
     if (score.timer) window.clearTimeout(score.timer);
     score.timer = 0;
     score.bus.gain.cancelScheduledValues(ctx.currentTime);
-    score.bus.gain.setTargetAtTime(0, ctx.currentTime, 0.48);
+    score.bus.gain.setTargetAtTime(0, ctx.currentTime, 0.7);
 
     score.cleanupTimer = window.setTimeout(() => {
       if (cinematicScore !== score || score.running) return;
-      const stop = node => {
+      const dispose = node => {
         try { node.stop(); } catch (_) {}
         try { node.disconnect(); } catch (_) {}
       };
       score.voices.forEach(voice => {
-        stop(voice.left); stop(voice.right);
-        voice.leftGain.disconnect(); voice.rightGain.disconnect();
+        dispose(voice.left);
+        dispose(voice.right);
+        voice.leftGain.disconnect();
+        voice.rightGain.disconnect();
+        if (voice.leftPan) voice.leftPan.disconnect();
+        if (voice.rightPan) voice.rightPan.disconnect();
       });
-      stop(score.bass);
-      score.bassGain.disconnect(); score.bassFilter.disconnect();
-      stop(score.air);
-      score.airFilter.disconnect(); score.airGain.disconnect();
-      stop(score.filterLfo); stop(score.airLfo);
-      score.filterDepth.disconnect(); score.airDepth.disconnect();
-      score.padFilter.disconnect();
-      score.delay.disconnect(); score.damp.disconnect();
-      score.feedback.disconnect(); score.wet.disconnect();
-      score.dry.disconnect(); score.bus.disconnect();
+      dispose(score.bass);
+      score.bassGain.disconnect();
+      dispose(score.lfo);
+      score.lfoDepth.disconnect();
+      score.filter.disconnect();
+      score.bus.disconnect();
       cinematicScore = null;
-    }, 2600);
+    }, 3600);
   };
 
   const matches = (target, selector) => !!(target && target.closest && target.closest(selector));
