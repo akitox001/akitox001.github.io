@@ -1290,6 +1290,11 @@
   padding: 0;
 }
 .culinary-lab-launch {
+  --card-tilt-x: 1.5deg;
+  --card-tilt-y: -1deg;
+  --card-lift: 0px;
+  --card-light-x: 50%;
+  --card-light-y: 50%;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
@@ -1298,27 +1303,71 @@
   width: 100%;
   min-height: 340px;
   padding: clamp(26px, 4.2vw, 58px);
-  overflow: hidden;
-  border: 1px solid rgba(226,215,191,.2);
-  border-radius: 2px;
+  overflow: visible;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform: perspective(1450px) rotateX(var(--card-tilt-x)) rotateY(var(--card-tilt-y)) translateY(var(--card-lift));
+  transform-origin: center;
+  border: 1px solid rgba(226,215,191,.24);
+  border-radius: 3px;
   text-align: left;
   color: #eee9dd;
   background:
-    radial-gradient(ellipse at 82% 48%, rgba(189,137,102,.13), transparent 38%),
-    linear-gradient(135deg, #151a16 0%, #0b0e0c 68%);
-  box-shadow: 0 28px 90px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.025);
+    radial-gradient(ellipse at 82% 48%, rgba(189,137,102,.16), transparent 38%),
+    linear-gradient(135deg, #171d18 0%, #0b0e0c 68%);
+  box-shadow:
+    0 38px 90px rgba(0,0,0,.34),
+    0 12px 28px rgba(0,0,0,.24),
+    inset 0 1px rgba(255,255,255,.07),
+    inset 0 -1px rgba(0,0,0,.6);
   cursor: pointer;
-  transition: border-color .25s ease, transform .35s ease, box-shadow .35s ease;
+  transition: border-color .25s ease, transform .18s ease-out, box-shadow .35s ease;
+  will-change: transform;
+}
+.culinary-lab-launch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px 0 -17px;
+  border: 1px solid rgba(99,69,52,.72);
+  border-radius: 3px;
+  background: linear-gradient(155deg, #4a3428 0%, #211b16 42%, #0b0e0c 100%);
+  box-shadow: 0 26px 48px rgba(0,0,0,.38), inset 0 1px rgba(255,220,190,.12);
+  transform: translateZ(-20px);
+  pointer-events: none;
+}
+.culinary-lab-launch::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--card-light-x) var(--card-light-y), rgba(255,229,204,.14), transparent 38%),
+    linear-gradient(120deg, transparent 22%, rgba(255,255,255,.035) 48%, transparent 72%);
+  opacity: .78;
+  mix-blend-mode: screen;
 }
 .culinary-lab-launch:hover,
 .culinary-lab-launch:focus-visible {
-  border-color: rgba(214,161,122,.66);
-  box-shadow: 0 32px 100px rgba(0,0,0,.38), 0 0 50px rgba(189,137,102,.08);
-  transform: translateY(-3px);
+  --card-lift: -5px;
+  border-color: rgba(214,161,122,.78);
+  box-shadow:
+    0 48px 105px rgba(0,0,0,.45),
+    0 18px 38px rgba(0,0,0,.28),
+    0 0 60px rgba(189,137,102,.11),
+    inset 0 1px rgba(255,255,255,.1);
   outline: none;
 }
-.culinary-lab-launch:focus-visible { outline: 1px solid #d6a17a; outline-offset: 4px; }
-.culinary-lab-launch-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; }
+.culinary-lab-launch:focus-visible { outline: 1px solid #d6a17a; outline-offset: 5px; }
+.culinary-lab-launch-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; transform: translateZ(34px); }
+.culinary-lab-launch-visual { transform: translateZ(52px) rotateY(-2deg); }
+.culinary-lab-launch-visual svg { filter: drop-shadow(0 18px 24px rgba(0,0,0,.22)); }
+.culinary-lab-launch-visual .lab-preview-lines { transform: translateZ(10px); }
+.culinary-lab-launch-visual .lab-preview-nodes { transform: translateZ(28px); }
+
 .culinary-lab-launch-copy .lab-eyebrow { margin: 0 0 24px; color: #d6a17a; font-size: 10px; letter-spacing: .15em; }
 .culinary-lab-launch-title {
   display: block;
@@ -1460,7 +1509,11 @@ body.culinary-lab-is-open { overflow: hidden; }
   .culinary-lab-screen .web-inspector-empty { min-height: 170px; }
   .culinary-lab-screen .web-canvas { height: min(62vh, 620px); }
 }
+@media (hover: none), (pointer: coarse) {
+  .culinary-lab-launch { --card-tilt-x: 0deg; --card-tilt-y: 0deg; }
+}
 @media (max-width: 680px) {
+  .culinary-lab-launch { transform: perspective(1200px) rotateX(0deg) rotateY(0deg); }
   .portfolio-investigation-shell { padding: 26px 15px; }
   .culinary-lab-launch { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 25px 21px 22px; }
   .culinary-lab-launch-copy .lab-eyebrow { margin-bottom: 17px; font-size: 8px; }
@@ -1482,6 +1535,6 @@ body.culinary-lab-is-open { overflow: hidden; }
   .culinary-lab-screen .portfolio-wall-underbar { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .culinary-lab-screen, .culinary-lab-launch { transition: none !important; }
+  .culinary-lab-screen, .culinary-lab-launch { transition: none !important; transform: none !important; will-change: auto; }
   .culinary-lab-launch:hover { transform: none; }
 }
