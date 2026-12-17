@@ -387,5 +387,34 @@ $("webNodeLinks").addEventListener("click",e=>{const b=e.target.closest("[data-i
 $("webEdgeLabels").addEventListener("click",e=>{const b=e.target.closest("[data-remove-edge]");if(b)removeEdge(b.dataset.removeEdge)});
 $("webDisconnectedList").addEventListener("click",e=>{const b=e.target.closest("[data-reconnect-edge]");if(b&&!b.disabled)reconnectEdge(b.dataset.reconnectEdge)});
 window.addEventListener("akito:project-active",onProject);
+function initPortfolioLabScreen(){
+ const openButton=$("culinaryLabOpen"),screen=$("culinaryLabScreen"),closeButton=$("culinaryLabClose");
+ if(!openButton||!screen||!closeButton)return;
+ function openScreen(){
+  screen.hidden=false;
+  document.body.classList.add("culinary-lab-is-open");
+  requestAnimationFrame(()=>{
+   screen.classList.add("is-open");
+   render();inspector();applyOrbit();
+   closeButton.focus();
+  });
+ }
+ function closeScreen(){
+  screen.classList.remove("is-open");
+  screen.hidden=true;
+  document.body.classList.remove("culinary-lab-is-open");
+  openButton.focus();
+ }
+ openButton.addEventListener("click",openScreen);
+ closeButton.addEventListener("click",closeScreen);
+ screen.addEventListener("click",event=>{if(event.target===screen)closeScreen();});
+ document.addEventListener("keydown",event=>{
+  if(event.key!=="Escape"||screen.hidden)return;
+  const nodeDialog=$("webNodeDialog");
+  if(nodeDialog&&nodeDialog.open)return;
+  closeScreen();
+ });
+}
+initPortfolioLabScreen();
 initStandaloneWall();
 })();
