@@ -1,0 +1,205 @@
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,suppressClick:false,filter:"all",search:"",pulseTimer:null};
+const TYPES={
+ ingredient:{label:"INGREDIENT",className:"ingredient",hint:"A raw material, element or component."},
+ technique:{label:"TECHNIQUE",className:"technique",hint:"A transformation or handling method."},
+ process:{label:"PROCESS VARIABLE",className:"process",hint:"A controllable condition such as time, temperature or sequence."},
+ sensory:{label:"SENSORY TARGET",className:"sensory",hint:"A desired or observed appearance, aroma, flavour or texture."},
+ hypothesis:{label:"HYPOTHESIS",className:"hypothesis",hint:"A proposition to investigate—not a confirmed result."},
+ trial:{label:"TRIAL / EVIDENCE",className:"trial",hint:"A measured result, trial note or observation."},
+ reference:{label:"REFERENCE",className:"reference",hint:"A source, specification or external reference."},
+ core:{label:"PROJECT",className:"core",hint:"The central development question."}
+};
+const id=()=>window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():"node-"+Date.now()+"-"+Math.floor(Math.random()*99999);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function starterGraph(name,brief){
+ const nodes=[
+  {id:"core",type:"core",title:name||"Development question",notes:brief||"The central dish, product or question being investigated.",x:500,y:330},
+  {id:"ingredient",type:"ingredient",title:"Ingredient",notes:"Add a primary ingredient or component. Record identity, specification and any questions about its behaviour.",x:190,y:150},
+  {id:"technique",type:"technique",title:"Technique",notes:"Add a transformation or handling method to investigate.",x:810,y:150},
+  {id:"process",type:"process",title:"Process variable",notes:"Add a variable such as time, temperature, pH, sequence, equipment or shear.",x:160,y:485},
+  {id:"sensory",type:"sensory",title:"Sensory target",notes:"Describe the intended appearance, aroma, flavour, texture or balance.",x:840,y:485},
+  {id:"hypothesis",type:"hypothesis",title:"Working hypothesis",notes:"What do you think will happen, and what is the reasoning? Keep it open until tested.",x:500,y:80},
+  {id:"trial",type:"trial",title:"Trial / evidence",notes:"Attach an actual test, observation, measurement or result when available.",x:500,y:585}
+ ];
+ const edges=[
+  {id:id(),from:"core",to:"ingredient",label:"investigates"},
+  {id:id(),from:"core",to:"technique",label:"transforms through"},
+  {id:id(),from:"core",to:"process",label:"controlled by"},
+  {id:id(),from:"core",to:"sensory",label:"aims for"},
+  {id:id(),from:"core",to:"hypothesis",label:"asks"},
+  {id:id(),from:"core",to:"trial",label:"examined by"}
+ ];
+ return{nodes,edges};
+}
+function activeNode(){return state.graph&&state.graph.nodes.find(n=>n.id===state.selectedId)||null}
+function save(){
+ const project=window.AkitoLab&&window.AkitoLab.getActiveProject?window.AkitoLab.getActiveProject():null;
+ if(project&&project.id===state.projectId&&window.AkitoLab.setGraph)window.AkitoLab.setGraph(state.graph);
+ updateReadout();
+}
+function degree(nodeId){return state.graph.edges.filter(e=>e.from===nodeId||e.to===nodeId).length}
+function nodeCenter(n){return{x:n.x,y:n.y}}
+function render(){
+ if(!state.graph)return;
+ const canvas=$("webCanvas"),nodes=$("webNodes"),svg=$("webEdges"),labels=$("webEdgeLabels");
+ canvas.classList.toggle("is-weaving",state.connectMode);
+ canvas.classList.toggle("is-energized",canvas.classList.contains("is-energized"));
+ svg.innerHTML=state.graph.edges.map(e=>{
+  const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
+  if(!a||!b)return"";
+  const dx=b.x-a.x,dy=b.y-a.y,curve=Math.min(70,Math.max(-70,dx*.08));
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" d="M '+a.x+' '+a.y+' Q '+(mx-curve)+' '+my+' '+b.x+' '+b.y+'"></path>';
+ }).join("");
+ labels.innerHTML=state.graph.edges.map(e=>{
+  const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
+  if(!a||!b)return"";
+  const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+  return '<button class="web-edge-label" type="button" data-remove-edge="'+esc(e.id)+'" style="left:'+(x/10)+'%;top:'+(y/6.6)+'%" title="Remove this connection">'+esc(e.label)+'</button>';
+ }).join("");
+ nodes.innerHTML=state.graph.nodes.map(n=>{
+  const type=TYPES[n.type]||TYPES.reference;
+  const query=state.search&&(n.title+" "+n.notes).toLowerCase().includes(state.search);
+  const typeVisible=state.filter==="all"||state.filter===n.type||n.type==="core";
+  const matched=!state.search||query;
+  const dim=!(typeVisible&&matched);
+  const selected=n.id===state.selectedId;
+  const source=n.id===state.connectFrom;
+  return '<button type="button" class="web-node web-node--'+type.className+(selected?' is-selected':'')+(source?' is-source':'')+(dim?' is-dimmed':'')+'" data-node-id="'+esc(n.id)+'" style="left:'+(n.x/10)+'%;top:'+(n.y/6.6)+'%" aria-pressed="'+(selected?'true':'false')+'">' +
+   '<span class="web-node-pin"></span><span class="web-node-kicker">'+type.label+' <i>· '+String(degree(n.id)).padStart(2,"0")+'</i></span><strong>'+esc(n.title)+'</strong><small>'+esc((n.notes||type.hint).slice(0,86))+'</small></button>';
+ }).join("");
+ updateReadout();
+}
+function updateReadout(){
+ if(!state.graph)return;
+ const total=state.graph.nodes.length,links=state.graph.edges.length,isolated=state.graph.nodes.filter(n=>degree(n.id)===0).length;
+ $("webNetworkReadout").textContent="NODES / "+String(total).padStart(2,"0")+"   LINKS / "+String(links).padStart(2,"0")+"   ISOLATED / "+String(isolated).padStart(2,"0");
+}
+function inspector(){
+ const node=activeNode();
+ $("webInspectorEmpty").hidden=!!node;$("webInspectorBody").hidden=!node;
+ if(!node)return;
+ $("webNodeIndex").textContent="NODE / "+String(state.graph.nodes.indexOf(node)+1).padStart(2,"0");
+ $("webNodeTypeLabel").textContent=(TYPES[node.type]||TYPES.reference).label;
+ $("webNodeTitle").value=node.title;$("webNodeType").value=node.type==="core"?"reference":node.type;
+ $("webNodeType").disabled=node.type==="core";
+ $("webNodeNotes").value=node.notes||"";
+ $("webNodeStats").textContent=degree(node.id)+" DIRECT CONNECTION"+(degree(node.id)===1?"":"S");
+ const connections=state.graph.edges.filter(e=>e.from===node.id||e.to===node.id).map(e=>{
+  const other=state.graph.nodes.find(n=>n.id===(e.from===node.id?e.to:e.from));
+  return '<button type="button" data-inspector-edge="'+esc(e.id)+'"><span>'+esc(e.label)+'</span><b>'+esc(other?other.title:"Unknown node")+' ×</b></button>';
+ }).join("");
+ $("webNodeLinks").innerHTML=connections||'<small class="web-no-links">No direct links yet.</small>';
+ $("webDeleteNode").disabled=node.type==="core";
+}
+function selectNode(nodeId){
+ state.selectedId=nodeId;
+ if(state.connectMode){
+  if(!state.connectFrom){state.connectFrom=nodeId;hint("FIRST NODE PINNED · NOW SELECT THE NODE TO CONNECT IT TO.");}
+  else if(state.connectFrom===nodeId){state.connectFrom=null;hint("SOURCE CLEARED · SELECT A FIRST NODE.");}
+  else{
+   const existing=state.graph.edges.find(e=>(e.from===state.connectFrom&&e.to===nodeId)||(e.from===nodeId&&e.to===state.connectFrom));
+   if(existing){state.graph.edges=state.graph.edges.filter(e=>e.id!==existing.id);hint("EXISTING STRING REMOVED.");}
+   else{state.graph.edges.push({id:id(),from:state.connectFrom,to:nodeId,label:$("webRelation").value});hint("CONNECTION WOVEN · KEEP FOLLOWING THE IDEA.");}
+   state.connectFrom=null;save();
+  }
+  render();inspector();return;
+ }
+ render();inspector();
+}
+function hint(text){$("webModeHint").textContent=text}
+function pointFromPointer(event){
+ const rect=$("webCanvas").getBoundingClientRect();
+ return{x:Math.max(90,Math.min(910,(event.clientX-rect.left)/rect.width*1000)),y:Math.max(55,Math.min(615,(event.clientY-rect.top)/rect.height*660))};
+}
+function nodeClick(event){
+ const button=event.target.closest("[data-node-id]");if(!button)return;
+ if(state.suppressClick){state.suppressClick=false;return;}
+ selectNode(button.dataset.nodeId);
+}
+function pointerDown(event){
+ const button=event.target.closest("[data-node-id]");
+ if(!button||state.connectMode)return;
+ if(event.button!==0)return;
+ const node=state.graph.nodes.find(n=>n.id===button.dataset.nodeId);if(!node)return;
+ const point=pointFromPointer(event);
+ state.drag={id:node.id,startX:event.clientX,startY:event.clientY,offsetX:node.x-point.x,offsetY:node.y-point.y,moved:false};
+ button.setPointerCapture&&button.setPointerCapture(event.pointerId);
+}
+function pointerMove(event){
+ if(!state.drag)return;
+ const dx=event.clientX-state.drag.startX,dy=event.clientY-state.drag.startY;
+ if(Math.abs(dx)+Math.abs(dy)>5)state.drag.moved=true;
+ if(!state.drag.moved)return;
+ const node=state.graph.nodes.find(n=>n.id===state.drag.id);if(!node)return;
+ const point=pointFromPointer(event);node.x=Math.max(90,Math.min(910,point.x+state.drag.offsetX));node.y=Math.max(55,Math.min(615,point.y+state.drag.offsetY));
+ const button=$("webNodes").querySelector('[data-node-id="'+CSS.escape(node.id)+'"]');
+ if(button){button.style.left=(node.x/10)+"%";button.style.top=(node.y/6.6)+"%";}
+ renderEdgesOnly();
+}
+function pointerUp(){
+ if(!state.drag)return;
+ const moved=state.drag.moved;state.drag=null;
+ if(moved){state.suppressClick=true;save();setTimeout(()=>{state.suppressClick=false},80);}
+}
+function renderEdgesOnly(){
+ const svg=$("webEdges"),labels=$("webEdgeLabels");
+ svg.innerHTML=state.graph.edges.map(e=>{const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);if(!a||!b)return"";const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" d="M '+a.x+' '+a.y+' Q '+mx+' '+my+' '+b.x+' '+b.y+'"></path>'}).join("");
+ labels.innerHTML=state.graph.edges.map(e=>{const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);if(!a||!b)return"";return '<button class="web-edge-label" type="button" data-remove-edge="'+esc(e.id)+'" style="left:'+((a.x+b.x)/20)+'%;top:'+((a.y+b.y)/13.2)+'%">'+esc(e.label)+'</button>'}).join("");
+}
+function addNode(event){
+ event.preventDefault();
+ const type=$("webNewNodeType").value,title=$("webNewNodeTitle").value.trim();if(!title)return;
+ const notes=$("webNewNodeNotes").value.trim(),angle=(state.graph.nodes.length*2.399)% (Math.PI*2),radius=230;
+ const node={id:id(),type,title,notes,x:Math.max(100,Math.min(900,500+Math.cos(angle)*radius)),y:Math.max(65,Math.min(605,330+Math.sin(angle)*radius))};
+ state.graph.nodes.push(node);
+ const core=state.graph.nodes.find(n=>n.type==="core");
+ if(core)state.graph.edges.push({id:id(),from:core.id,to:node.id,label:"relates to"});
+ state.selectedId=node.id;
+ $("webNodeDialog").close();$("webNodeForm").reset();save();render();inspector();hint("NEW EVIDENCE PINNED · DRAG IT INTO POSITION.");
+}
+function removeNode(){const n=activeNode();if(!n||n.type==="core")return;state.graph.nodes=state.graph.nodes.filter(x=>x.id!==n.id);state.graph.edges=state.graph.edges.filter(e=>e.from!==n.id&&e.to!==n.id);state.selectedId=null;save();render();inspector();hint("NODE REMOVED FROM THE WALL.");}
+function removeEdge(edgeId){state.graph.edges=state.graph.edges.filter(e=>e.id!==edgeId);save();render();inspector();hint("STRING REMOVED · THE EVIDENCE NODES REMAIN.");}
+function arrange(){
+ const core=state.graph.nodes.find(n=>n.type==="core");if(!core)return;
+ core.x=500;core.y=330;
+ const others=state.graph.nodes.filter(n=>n.id!==core.id),radiusX=340,radiusY=245;
+ others.forEach((n,i)=>{const a=(-Math.PI/2)+(Math.PI*2*i/Math.max(others.length,1));n.x=500+Math.cos(a)*radiusX;n.y=330+Math.sin(a)*radiusY;});
+ save();render();hint("WALL RESET TO A RADIAL LAYOUT · DRAG NODES TO MAKE YOUR OWN CLUSTERS.");
+}
+function pulse(){
+ const canvas=$("webCanvas");canvas.classList.remove("is-energized");void canvas.offsetWidth;canvas.classList.add("is-energized");
+ if(state.pulseTimer)clearTimeout(state.pulseTimer);
+ state.pulseTimer=setTimeout(()=>canvas.classList.remove("is-energized"),3600);
+}
+function onProject(event){
+ const detail=event.detail||{};state.projectId=detail.projectId||null;state.selectedId=null;state.connectMode=false;state.connectFrom=null;
+ if(!state.projectId){state.graph=null;$("culinaryWeb").hidden=true;return;}
+ $("culinaryWeb").hidden=false;
+ state.graph=detail.graph&&Array.isArray(detail.graph.nodes)&&Array.isArray(detail.graph.edges)?detail.graph:starterGraph(detail.name,detail.brief);
+ if(!detail.graph&&window.AkitoLab&&window.AkitoLab.setGraph)window.AkitoLab.setGraph(state.graph);
+ $("webConnectMode").setAttribute("aria-pressed","false");$("webConnectMode").classList.remove("is-active");
+ hint("SELECT A NODE TO INSPECT IT · DRAG TO REPOSITION · CLICK A STRING LABEL TO REMOVE A LINK.");
+ render();inspector();
+}
+$("webNodes").addEventListener("click",nodeClick);
+$("webNodes").addEventListener("pointerdown",pointerDown);
+document.addEventListener("pointermove",pointerMove);
+document.addEventListener("pointerup",pointerUp);
+$("webAddNode").addEventListener("click",()=>{ $("webNodeForm").reset();if($("webNodeDialog").showModal)$("webNodeDialog").showModal();else $("webNodeDialog").setAttribute("open","");$("webNewNodeTitle").focus();});
+function closeDialog(){if($("webNodeDialog").close)$("webNodeDialog").close();else $("webNodeDialog").removeAttribute("open")}
+$("webCloseDialog").addEventListener("click",closeDialog);$("webCancelNode").addEventListener("click",closeDialog);$("webNodeForm").addEventListener("submit",addNode);
+$("webConnectMode").addEventListener("click",()=>{state.connectMode=!state.connectMode;state.connectFrom=null;$("webConnectMode").classList.toggle("is-active",state.connectMode);$("webConnectMode").setAttribute("aria-pressed",state.connectMode?"true":"false");hint(state.connectMode?"WEAVE MODE · SELECT TWO NODES TO DRAW A RELATIONSHIP. SELECT AN EXISTING PAIR TO REMOVE ITS LINK.":"WEAVE MODE OFF · SELECT A NODE TO INSPECT IT.");render();});
+$("webFilter").addEventListener("change",e=>{state.filter=e.target.value;render()});
+$("webSearch").addEventListener("input",e=>{state.search=e.target.value.trim().toLowerCase();render()});
+$("webPulse").addEventListener("click",pulse);$("webArrange").addEventListener("click",arrange);
+$("webSaveNode").addEventListener("click",()=>{const n=activeNode();if(!n)return;n.title=$("webNodeTitle").value.trim()||n.title;if(n.type!=="core")n.type=$("webNodeType").value;n.notes=$("webNodeNotes").value.trim();save();render();inspector();hint("NODE UPDATED · THE MAP HAS BEEN SAVED TO THIS PROJECT.");});
+$("webDeleteNode").addEventListener("click",removeNode);
+$("webCloseInspector").addEventListener("click",()=>{state.selectedId=null;render();inspector()});
+$("webNodeLinks").addEventListener("click",e=>{const b=e.target.closest("[data-inspector-edge]");if(b)removeEdge(b.dataset.inspectorEdge)});
+$("webEdgeLabels").addEventListener("click",e=>{const b=e.target.closest("[data-remove-edge]");if(b)removeEdge(b.dataset.removeEdge)});
+window.addEventListener("akito:project-active",onProject);
+})();
