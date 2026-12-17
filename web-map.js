@@ -335,7 +335,7 @@ function initStandaloneWall(){
  host.hidden=false;
  $("webConnectMode").setAttribute("aria-pressed","false");
  $("webConnectMode").classList.remove("is-active");
- hint("SELECT A NODE TO INSPECT · DRAG TO REPOSITION · WEAVE MODE TO CONNECT IDEAS.");
+ hint("DRAG EMPTY MAP TO ORBIT 360° · DRAG NODES TO REPOSITION · WEAVE MODE TO CONNECT IDEAS.");
  render();inspector();
 }
 function onProject(event){
@@ -346,7 +346,7 @@ function onProject(event){
  state.graph=detail.graph&&Array.isArray(detail.graph.nodes)&&Array.isArray(detail.graph.edges)?detail.graph:starterGraph(detail.name,detail.brief);if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
  if(!detail.graph&&window.AkitoLab&&window.AkitoLab.setGraph)window.AkitoLab.setGraph(state.graph);
  $("webConnectMode").setAttribute("aria-pressed","false");$("webConnectMode").classList.remove("is-active");
- hint("SELECT A NODE TO INSPECT IT · DRAG TO REPOSITION · CLICK A STRING LABEL TO REMOVE A LINK.");
+ hint("DRAG EMPTY MAP TO ORBIT 360° · DRAG NODES TO REPOSITION · CLICK STRINGS TO DISCONNECT.");
  render();inspector();
 }
 $("webNodes").addEventListener("click",nodeClick);
