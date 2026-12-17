@@ -65,6 +65,7 @@
         <div class="web-search-wrap"><input id="webSearch" type="search" placeholder="Find a node…" aria-label="Search nodes"></div>
         <button class="web-action web-action--pulse" id="webPulse" type="button">✳ PULSE NETWORK</button>
         <button class="web-action" id="webArrange" type="button">AUTO-ARRANGE</button>
+        <button class="web-action web-action--expand" id="webFullscreen" type="button" aria-pressed="false">⛶ EXPAND MAP</button>
       </div>
       <p class="web-mode-hint" id="webModeHint" aria-live="polite">SELECT A NODE TO INSPECT IT · DRAG TO REPOSITION · CLICK A STRING LABEL TO REMOVE A LINK</p>
       <div class="web-layout">
@@ -91,6 +92,10 @@
             <div class="web-inspector-actions"><button class="web-save-node" id="webSaveNode" type="button">SAVE NODE</button><button class="web-delete-node" id="webDeleteNode" type="button">DELETE NODE</button></div>
           </div>
         </aside>
+      </div>
+      <div class="web-disconnected-panel" id="webDisconnectedPanel" hidden>
+        <div class="web-disconnected-heading"><span>DISCONNECTED STRINGS / RELATIONSHIP HISTORY</span><small>RECONNECT TO RESTORE THE ORIGINAL LINK</small></div>
+        <div class="web-disconnected-list" id="webDisconnectedList"></div>
       </div>
       <div class="web-network-footer"><div class="web-legend"><span><i class="type-dot type-dot--ingredient"></i>INGREDIENT</span><span><i class="type-dot type-dot--technique"></i>TECHNIQUE</span><span><i class="type-dot type-dot--process"></i>PROCESS</span><span><i class="type-dot type-dot--sensory"></i>SENSORY</span><span><i class="type-dot type-dot--hypothesis"></i>HYPOTHESIS</span><span><i class="type-dot type-dot--trial"></i>TRIAL / EVIDENCE</span></div><div class="web-network-readout" id="webNetworkReadout">NODES / 00&nbsp;&nbsp; LINKS / 00&nbsp;&nbsp; ISOLATED / 00</div></div>
       <dialog class="web-node-dialog" id="webNodeDialog">
@@ -179,6 +184,6 @@
 </form></dialog>
 
 <footer class="lab-footer"><a href="index.html">AKITO / ADITYA RAJGURU</a><span>CULINARY R&amp;D / FIELD NOTEBOOK</span><a href="index.html#contact">CONTACT ↗</a></footer>
-<script src="web-map.js?v=culinary-intelligence-web-20261217-v1"></script>
+<script src="web-map.js?v=culinary-intelligence-web-20261217-v2"></script>
 <script src="lab.js?v=culinary-intelligence-web-20261217-v2"></script>
 </body></html>

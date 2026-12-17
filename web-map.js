@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,suppressClick:false,filter:"all",search:"",pulseTimer:null};
+const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,dragFrame:0,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null};
 const TYPES={
  ingredient:{label:"INGREDIENT",className:"ingredient",hint:"A raw material, element or component."},
  technique:{label:"TECHNIQUE",className:"technique",hint:"A transformation or handling method."},
@@ -44,9 +44,9 @@ function degree(nodeId){return state.graph.edges.filter(e=>e.from===nodeId||e.to
 function nodeCenter(n){return{x:n.x,y:n.y}}
 function render(){
  if(!state.graph)return;
+ if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
  const canvas=$("webCanvas"),nodes=$("webNodes"),svg=$("webEdges"),labels=$("webEdgeLabels");
  canvas.classList.toggle("is-weaving",state.connectMode);
- canvas.classList.toggle("is-energized",canvas.classList.contains("is-energized"));
  svg.innerHTML=state.graph.edges.map(e=>{
   const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
   if(!a||!b)return"";
@@ -71,7 +71,19 @@ function render(){
   return '<button type="button" class="web-node web-node--'+type.className+(selected?' is-selected':'')+(source?' is-source':'')+(dim?' is-dimmed':'')+'" data-node-id="'+esc(n.id)+'" style="left:'+(n.x/10)+'%;top:'+(n.y/6.6)+'%" aria-pressed="'+(selected?'true':'false')+'">' +
    '<span class="web-node-pin"></span><span class="web-node-kicker">'+type.label+' <i>· '+String(degree(n.id)).padStart(2,"0")+'</i></span><strong>'+esc(n.title)+'</strong><small>'+esc((n.notes||type.hint).slice(0,86))+'</small></button>';
  }).join("");
+ renderDisconnected();
  updateReadout();
+}
+function renderDisconnected(){
+ const panel=$("webDisconnectedPanel"),list=$("webDisconnectedList");
+ if(!panel||!list||!state.graph)return;
+ const removed=Array.isArray(state.graph.removedEdges)?state.graph.removedEdges:[];
+ panel.hidden=removed.length===0;
+ list.innerHTML=removed.slice().reverse().map(edge=>{
+  const from=state.graph.nodes.find(n=>n.id===edge.from),to=state.graph.nodes.find(n=>n.id===edge.to);
+  const available=!!(from&&to);
+  return '<div class="web-disconnected-item"><span class="web-disconnected-route">'+esc(from?from.title:"Missing node")+' <i>→</i> '+esc(to?to.title:"Missing node")+'</span><span class="web-disconnected-relation">'+esc(edge.label)+'</span><button type="button" data-reconnect-edge="'+esc(edge.id)+'" '+(available?"":"disabled")+'>'+ (available?"↻ RECONNECT STRING":"NODE UNAVAILABLE") +'</button></div>';
+ }).join("");
 }
 function updateReadout(){
  if(!state.graph)return;
@@ -102,7 +114,7 @@ function selectNode(nodeId){
   else if(state.connectFrom===nodeId){state.connectFrom=null;hint("SOURCE CLEARED · SELECT A FIRST NODE.");}
   else{
    const existing=state.graph.edges.find(e=>(e.from===state.connectFrom&&e.to===nodeId)||(e.from===nodeId&&e.to===state.connectFrom));
-   if(existing){state.graph.edges=state.graph.edges.filter(e=>e.id!==existing.id);hint("EXISTING STRING REMOVED.");}
+   if(existing){disconnectEdge(existing.id);hint("EXISTING STRING DISCONNECTED · USE THE RECONNECT TRAY TO RESTORE IT.");}
    else{state.graph.edges.push({id:id(),from:state.connectFrom,to:nodeId,label:$("webRelation").value});hint("CONNECTION WOVEN · KEEP FOLLOWING THE IDEA.");}
    state.connectFrom=null;save();
   }
@@ -122,33 +134,56 @@ function nodeClick(event){
 }
 function pointerDown(event){
  const button=event.target.closest("[data-node-id]");
- if(!button||state.connectMode)return;
- if(event.button!==0)return;
+ if(!button||state.connectMode||event.button!==0)return;
  const node=state.graph.nodes.find(n=>n.id===button.dataset.nodeId);if(!node)return;
  const point=pointFromPointer(event);
  state.drag={id:node.id,startX:event.clientX,startY:event.clientY,offsetX:node.x-point.x,offsetY:node.y-point.y,moved:false};
- button.setPointerCapture&&button.setPointerCapture(event.pointerId);
+ try{button.setPointerCapture&&button.setPointerCapture(event.pointerId);}catch(error){}
 }
 function pointerMove(event){
  if(!state.drag)return;
  const dx=event.clientX-state.drag.startX,dy=event.clientY-state.drag.startY;
- if(Math.abs(dx)+Math.abs(dy)>5)state.drag.moved=true;
+ if(Math.abs(dx)+Math.abs(dy)>4)state.drag.moved=true;
  if(!state.drag.moved)return;
+ state.pendingPoint=pointFromPointer(event);
+ if(!state.dragFrame)state.dragFrame=requestAnimationFrame(flushDrag);
+}
+function flushDrag(){
+ state.dragFrame=0;
+ if(!state.drag||!state.pendingPoint)return;
  const node=state.graph.nodes.find(n=>n.id===state.drag.id);if(!node)return;
- const point=pointFromPointer(event);node.x=Math.max(90,Math.min(910,point.x+state.drag.offsetX));node.y=Math.max(55,Math.min(615,point.y+state.drag.offsetY));
+ const point=state.pendingPoint;state.pendingPoint=null;
+ node.x=Math.max(90,Math.min(910,point.x+state.drag.offsetX));
+ node.y=Math.max(55,Math.min(615,point.y+state.drag.offsetY));
  const button=$("webNodes").querySelector('[data-node-id="'+CSS.escape(node.id)+'"]');
  if(button){button.style.left=(node.x/10)+"%";button.style.top=(node.y/6.6)+"%";}
- renderEdgesOnly();
+ updateEdgeGeometry();
 }
 function pointerUp(){
  if(!state.drag)return;
- const moved=state.drag.moved;state.drag=null;
- if(moved){state.suppressClick=true;save();setTimeout(()=>{state.suppressClick=false},80);}
+ if(state.dragFrame){cancelAnimationFrame(state.dragFrame);state.dragFrame=0;}
+ flushDrag();
+ const moved=state.drag.moved;state.drag=null;state.pendingPoint=null;
+ if(moved){state.suppressClick=true;save();setTimeout(()=>{state.suppressClick=false},100);}
 }
-function renderEdgesOnly(){
+function updateEdgeGeometry(){
+ if(!state.graph)return;
  const svg=$("webEdges"),labels=$("webEdgeLabels");
- svg.innerHTML=state.graph.edges.map(e=>{const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);if(!a||!b)return"";const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" d="M '+a.x+' '+a.y+' Q '+mx+' '+my+' '+b.x+' '+b.y+'"></path>'}).join("");
- labels.innerHTML=state.graph.edges.map(e=>{const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);if(!a||!b)return"";return '<button class="web-edge-label" type="button" data-remove-edge="'+esc(e.id)+'" style="left:'+((a.x+b.x)/20)+'%;top:'+((a.y+b.y)/13.2)+'%">'+esc(e.label)+'</button>'}).join("");
+ svg.querySelectorAll(".web-edge-path").forEach(path=>{
+  const edge=state.graph.edges.find(e=>e.id===path.dataset.edgeId);
+  if(!edge)return;
+  const a=state.graph.nodes.find(n=>n.id===edge.from),b=state.graph.nodes.find(n=>n.id===edge.to);
+  if(!a||!b)return;
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  path.setAttribute("d","M "+a.x+" "+a.y+" Q "+mx+" "+my+" "+b.x+" "+b.y);
+ });
+ labels.querySelectorAll(".web-edge-label").forEach(label=>{
+  const edge=state.graph.edges.find(e=>e.id===label.dataset.removeEdge);
+  if(!edge)return;
+  const a=state.graph.nodes.find(n=>n.id===edge.from),b=state.graph.nodes.find(n=>n.id===edge.to);
+  if(!a||!b)return;
+  label.style.left=((a.x+b.x)/20)+"%";label.style.top=((a.y+b.y)/13.2)+"%";
+ });
 }
 function addNode(event){
  event.preventDefault();
@@ -161,8 +196,32 @@ function addNode(event){
  state.selectedId=node.id;
  $("webNodeDialog").close();$("webNodeForm").reset();save();render();inspector();hint("NEW EVIDENCE PINNED · DRAG IT INTO POSITION.");
 }
-function removeNode(){const n=activeNode();if(!n||n.type==="core")return;state.graph.nodes=state.graph.nodes.filter(x=>x.id!==n.id);state.graph.edges=state.graph.edges.filter(e=>e.from!==n.id&&e.to!==n.id);state.selectedId=null;save();render();inspector();hint("NODE REMOVED FROM THE WALL.");}
-function removeEdge(edgeId){state.graph.edges=state.graph.edges.filter(e=>e.id!==edgeId);save();render();inspector();hint("STRING REMOVED · THE EVIDENCE NODES REMAIN.");}
+function removeNode(){const n=activeNode();if(!n||n.type==="core")return;state.graph.nodes=state.graph.nodes.filter(x=>x.id!==n.id);state.graph.edges=state.graph.edges.filter(e=>e.from!==n.id&&e.to!==n.id);if(Array.isArray(state.graph.removedEdges))state.graph.removedEdges=state.graph.removedEdges.filter(e=>e.from!==n.id&&e.to!==n.id);state.selectedId=null;save();render();inspector();hint("NODE REMOVED FROM THE WALL.");}
+function disconnectEdge(edgeId){
+ const edge=state.graph.edges.find(e=>e.id===edgeId);
+ if(!edge)return false;
+ if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
+ state.graph.edges=state.graph.edges.filter(e=>e.id!==edgeId);
+ state.graph.removedEdges.push({...edge,removedAt:new Date().toISOString()});
+ return true;
+}
+function removeEdge(edgeId){
+ if(!disconnectEdge(edgeId))return;
+ save();render();inspector();hint("STRING DISCONNECTED · RESTORE IT FROM THE DISCONNECTED STRINGS TRAY.");
+}
+function reconnectEdge(edgeId){
+ if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
+ const edge=state.graph.removedEdges.find(e=>e.id===edgeId);
+ if(!edge)return false;
+ const fromExists=state.graph.nodes.some(n=>n.id===edge.from),toExists=state.graph.nodes.some(n=>n.id===edge.to);
+ if(!fromExists||!toExists){hint("RECONNECT FAILED · ONE OF THE NODES NO LONGER EXISTS.");return false;}
+ const duplicate=state.graph.edges.some(e=>(e.from===edge.from&&e.to===edge.to)||(e.from===edge.to&&e.to===edge.from));
+ if(duplicate){hint("A STRING ALREADY CONNECTS THESE TWO NODES.");return false;}
+ state.graph.removedEdges=state.graph.removedEdges.filter(e=>e.id!==edgeId);
+ const restored={id:edge.id,from:edge.from,to:edge.to,label:edge.label};
+ state.graph.edges.push(restored);save();render();inspector();hint("STRING RESTORED · THE ORIGINAL RELATIONSHIP IS BACK ON THE WALL.");
+ return true;
+}
 function arrange(){
  const core=state.graph.nodes.find(n=>n.type==="core");if(!core)return;
  core.x=500;core.y=330;
@@ -179,7 +238,7 @@ function onProject(event){
  const detail=event.detail||{};state.projectId=detail.projectId||null;state.selectedId=null;state.connectMode=false;state.connectFrom=null;
  if(!state.projectId){state.graph=null;$("culinaryWeb").hidden=true;return;}
  $("culinaryWeb").hidden=false;
- state.graph=detail.graph&&Array.isArray(detail.graph.nodes)&&Array.isArray(detail.graph.edges)?detail.graph:starterGraph(detail.name,detail.brief);
+ state.graph=detail.graph&&Array.isArray(detail.graph.nodes)&&Array.isArray(detail.graph.edges)?detail.graph:starterGraph(detail.name,detail.brief);if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
  if(!detail.graph&&window.AkitoLab&&window.AkitoLab.setGraph)window.AkitoLab.setGraph(state.graph);
  $("webConnectMode").setAttribute("aria-pressed","false");$("webConnectMode").classList.remove("is-active");
  hint("SELECT A NODE TO INSPECT IT · DRAG TO REPOSITION · CLICK A STRING LABEL TO REMOVE A LINK.");
@@ -188,7 +247,7 @@ function onProject(event){
 $("webNodes").addEventListener("click",nodeClick);
 $("webNodes").addEventListener("pointerdown",pointerDown);
 document.addEventListener("pointermove",pointerMove);
-document.addEventListener("pointerup",pointerUp);
+document.addEventListener("pointerup",pointerUp);document.addEventListener("pointercancel",pointerUp);window.addEventListener("blur",pointerUp);
 $("webAddNode").addEventListener("click",()=>{ $("webNodeForm").reset();if($("webNodeDialog").showModal)$("webNodeDialog").showModal();else $("webNodeDialog").setAttribute("open","");$("webNewNodeTitle").focus();});
 function closeDialog(){if($("webNodeDialog").close)$("webNodeDialog").close();else $("webNodeDialog").removeAttribute("open")}
 $("webCloseDialog").addEventListener("click",closeDialog);$("webCancelNode").addEventListener("click",closeDialog);$("webNodeForm").addEventListener("submit",addNode);
@@ -196,10 +255,14 @@ $("webConnectMode").addEventListener("click",()=>{state.connectMode=!state.conne
 $("webFilter").addEventListener("change",e=>{state.filter=e.target.value;render()});
 $("webSearch").addEventListener("input",e=>{state.search=e.target.value.trim().toLowerCase();render()});
 $("webPulse").addEventListener("click",pulse);$("webArrange").addEventListener("click",arrange);
+function updateFullscreenButton(){const active=document.fullscreenElement===$("webLayout");$("webFullscreen").setAttribute("aria-pressed",active?"true":"false");$("webFullscreen").textContent=active?"⛶ EXIT EXPANDED VIEW":"⛶ EXPAND MAP";}
+$("webFullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if($("webLayout").requestFullscreen){await $("webLayout").requestFullscreen();}else{hint("FULL-SCREEN VIEW IS NOT SUPPORTED IN THIS BROWSER.");}}catch(error){hint("FULL-SCREEN REQUEST WAS BLOCKED BY THE BROWSER.");}updateFullscreenButton();});
+document.addEventListener("fullscreenchange",updateFullscreenButton);
 $("webSaveNode").addEventListener("click",()=>{const n=activeNode();if(!n)return;n.title=$("webNodeTitle").value.trim()||n.title;if(n.type!=="core")n.type=$("webNodeType").value;n.notes=$("webNodeNotes").value.trim();save();render();inspector();hint("NODE UPDATED · THE MAP HAS BEEN SAVED TO THIS PROJECT.");});
 $("webDeleteNode").addEventListener("click",removeNode);
 $("webCloseInspector").addEventListener("click",()=>{state.selectedId=null;render();inspector()});
 $("webNodeLinks").addEventListener("click",e=>{const b=e.target.closest("[data-inspector-edge]");if(b)removeEdge(b.dataset.inspectorEdge)});
 $("webEdgeLabels").addEventListener("click",e=>{const b=e.target.closest("[data-remove-edge]");if(b)removeEdge(b.dataset.removeEdge)});
+$("webDisconnectedList").addEventListener("click",e=>{const b=e.target.closest("[data-reconnect-edge]");if(b&&!b.disabled)reconnectEdge(b.dataset.reconnectEdge)});
 window.addEventListener("akito:project-active",onProject);
 })();
