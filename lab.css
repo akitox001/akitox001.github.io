@@ -572,3 +572,114 @@
     padding: 12px;
   }
 }
+
+
+/* Denser evidence wall: fit more nodes in the same map area */
+/* Evidence cards are the space consumers: reduce their footprint, not the map. */
+.lab-main .web-node {
+  width: clamp(104px, 11vw, 136px);
+  min-height: 70px;
+  padding: 8px 8px 7px 11px;
+  border-left-width: 2px;
+}
+.lab-main .web-node--core {
+  width: clamp(128px, 13vw, 160px);
+  min-height: 86px;
+  padding: 10px 9px 8px 12px;
+  border-left-width: 3px;
+}
+.lab-main .web-node-pin {
+  width: 4px;
+  height: 4px;
+  top: 6px;
+  left: 6px;
+}
+.lab-main .web-node-kicker {
+  padding-left: 5px;
+  margin-bottom: 4px;
+  font-size: 7px;
+  letter-spacing: .06em;
+}
+.lab-main .web-node strong {
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.lab-main .web-node--core strong {
+  font-size: 13px;
+}
+.lab-main .web-node small {
+  margin-top: 3px;
+  font-size: 8px;
+  line-height: 1.2;
+  -webkit-line-clamp: 1;
+}
+.lab-main .web-edge-label {
+  padding: 3px 5px;
+  font-size: 7px;
+}
+.lab-main .web-nodes {
+  overflow: visible;
+}
+@media (max-width: 1050px) {
+  .lab-main .web-node {
+    width: clamp(98px, 12vw, 124px);
+    min-height: 66px;
+    padding: 7px 7px 6px 10px;
+  }
+  .lab-main .web-node--core {
+    width: clamp(118px, 14vw, 145px);
+    min-height: 80px;
+  }
+  .lab-main .web-node strong {
+    font-size: 10px;
+  }
+  .lab-main .web-node--core strong {
+    font-size: 12px;
+  }
+  .lab-main .web-node-kicker {
+    font-size: 6px;
+  }
+  .lab-main .web-node small {
+    font-size: 7px;
+  }
+}
+@media (max-width: 620px) {
+  .lab-main .web-node {
+    width: clamp(76px, 20vw, 96px);
+    min-height: 58px;
+    padding: 6px 5px 5px 8px;
+  }
+  .lab-main .web-node--core {
+    width: clamp(96px, 24vw, 120px);
+    min-height: 70px;
+    padding: 7px 6px 6px 9px;
+  }
+  .lab-main .web-node-pin {
+    width: 3px;
+    height: 3px;
+    top: 5px;
+    left: 5px;
+  }
+  .lab-main .web-node-kicker {
+    padding-left: 4px;
+    margin-bottom: 3px;
+    font-size: 6px;
+    letter-spacing: .03em;
+  }
+  .lab-main .web-node strong {
+    font-size: 9px;
+    line-height: 1.1;
+  }
+  .lab-main .web-node--core strong {
+    font-size: 10px;
+  }
+  .lab-main .web-node small {
+    font-size: 6px;
+    margin-top: 2px;
+  }
+  .lab-main .web-edge-label {
+    padding: 2px 3px;
+    font-size: 6px;
+  }
+}
