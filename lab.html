@@ -35,6 +35,7 @@
       <input id="importFile" type="file" accept="application/json,.json" hidden>
     </div><span class="lab-save-state" id="saveStatus" role="status">LOCAL STORAGE / READY</span>
   </section>
+  <p class="lab-local-note">LOCAL WORKSPACE ONLY / Projects are stored in this browser on this device. Export a JSON backup before clearing browser data or moving to another device.</p>
 
   <section class="lab-empty-state" id="emptyState">
     <span class="lab-empty-index">YOUR WORKSPACE STARTS HERE / 00</span>
@@ -85,11 +86,11 @@
         </div>
         <div class="lab-sensory-block"><div class="lab-sensory-heading"><div><p class="lab-eyebrow">INTERNAL SENSORY CHECK / 1–5</p><h4>Evaluate the <em>result.</em></h4></div><p>Use the same descriptors and reference conditions when comparing trials. These are your own scores, not an external validation.</p></div>
           <div class="lab-score-grid">
-            <label>APPEARANCE<select name="appearance"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
-            <label>AROMA<select name="aroma"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
-            <label>FLAVOUR<select name="flavour"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
-            <label>TEXTURE<select name="texture"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
-            <label>OVERALL BALANCE<select name="balance"><option value="3">3 / Balanced</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>APPEARANCE<select name="appearance"><option value="" selected>Not assessed</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="3">3 / Balanced</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>AROMA<select name="aroma"><option value="" selected>Not assessed</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="3">3 / Balanced</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>FLAVOUR<select name="flavour"><option value="" selected>Not assessed</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="3">3 / Balanced</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>TEXTURE<select name="texture"><option value="" selected>Not assessed</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="3">3 / Balanced</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
+            <label>OVERALL BALANCE<select name="balance"><option value="" selected>Not assessed</option><option value="1">1 / Weak</option><option value="2">2 / Below target</option><option value="3">3 / Balanced</option><option value="4">4 / Strong</option><option value="5">5 / Excellent</option></select></label>
           </div>
         </div>
         <div class="lab-panel-footer"><span>Record only what was observed or measured.</span><button class="lab-button lab-button--primary" type="submit">SAVE TRIAL RECORD</button></div>
