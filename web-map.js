@@ -172,9 +172,24 @@ function selectNode(nodeId){
  render();inspector();
 }
 function hint(text){$("webModeHint").textContent=text}
-function pointFromPointer(event){
- const rect=$("webCanvas").getBoundingClientRect();
- return{x:Math.max(90,Math.min(910,(event.clientX-rect.left)/rect.width*1000)),y:Math.max(55,Math.min(615,(event.clientY-rect.top)/rect.height*660))};
+function pointFromPointer(event,depth=0){
+ const canvas=$("webCanvas"),viewport=$("webViewport"),rect=canvas.getBoundingClientRect();
+ const width=canvas.clientWidth||rect.width,height=canvas.clientHeight||rect.height;
+ const centerX=(rect.left+rect.right)/2,centerY=(rect.top+rect.bottom)/2;
+ const perspectiveValue=parseFloat(getComputedStyle(viewport).perspective);
+ const distance=Number.isFinite(perspectiveValue)&&perspectiveValue>0?perspectiveValue:1150;
+ const px=event.clientX-centerX,py=event.clientY-centerY;
+ const rx=state.rotationX*Math.PI/180,ry=state.rotationY*Math.PI/180;
+ const sx=Math.sin(rx),cx=Math.cos(rx),sy=Math.sin(ry),cy=Math.cos(ry);
+ const originX=-sy*cx*distance,originY=sx*distance,originZ=cy*cx*distance;
+ const directionX=cy*px+sx*sy*py+cx*sy*distance;
+ const directionY=cx*py-sx*distance;
+ const directionZ=sy*px-sx*cy*py-cx*cy*distance;
+ const denominator=Math.abs(directionZ)<.0001?(directionZ<0?-.0001:.0001):directionZ;
+ const t=(depth-originZ)/denominator;
+ const localX=originX+t*directionX+width/2;
+ const localY=originY+t*directionY+height/2;
+ return{x:Math.max(90,Math.min(910,localX/width*1000)),y:Math.max(55,Math.min(615,localY/height*660))};
 }
 function nodeClick(event){
  const button=event.target.closest("[data-node-id]");if(!button)return;
@@ -185,8 +200,8 @@ function pointerDown(event){
  const button=event.target.closest("[data-node-id]");
  if(!button||state.connectMode||event.button!==0)return;
  const node=state.graph.nodes.find(n=>n.id===button.dataset.nodeId);if(!node)return;
- const point=pointFromPointer(event);
- state.drag={id:node.id,startX:event.clientX,startY:event.clientY,offsetX:node.x-point.x,offsetY:node.y-point.y,moved:false};
+ const point=pointFromPointer(event,Number(node.z)||0);
+ state.drag={id:node.id,z:Number(node.z)||0,startX:event.clientX,startY:event.clientY,offsetX:node.x-point.x,offsetY:node.y-point.y,moved:false};
  try{button.setPointerCapture&&button.setPointerCapture(event.pointerId);}catch(error){}
 }
 function pointerMove(event){
@@ -202,7 +217,7 @@ function pointerMove(event){
  const dx=event.clientX-state.drag.startX,dy=event.clientY-state.drag.startY;
  if(Math.abs(dx)+Math.abs(dy)>4)state.drag.moved=true;
  if(!state.drag.moved)return;
- state.pendingPoint=pointFromPointer(event);
+ state.pendingPoint=pointFromPointer(event,state.drag.z);
  if(!state.dragFrame)state.dragFrame=requestAnimationFrame(flushDrag);
 }
 function flushDrag(){
