@@ -3148,3 +3148,110 @@ html.cover-open .site-shell {
   .profile-entry h4{font-size:19px}
   .profile-entry p{font-size:10px}
 }
+
+
+/* LEGIBILITY PASS / larger supporting typography across the portfolio */
+.work-heading>p,
+.work-project-heading>p,
+.work-project-card>p,
+.profile-entry p,
+.profile-focus-list small,
+.about-copy p,
+.grain-content>p,
+.grain-lab-heading>p,
+.grain-protocol article p,
+.grain-lab-card figcaption small,
+.alchemy-content>p,
+.contact-action p {
+  font-size: clamp(14px,1.02vw,16px);
+  line-height: 1.75;
+}
+.dossier-page p:not(.dossier-page-index):not(.dossier-citation-line):not(.dossier-smallprint),
+.dossier-study p,
+.dossier-method-list p,
+.dossier-note p,
+.dossier-question li {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.work-project-meta,
+.work-project-card dt,
+.profile-entry-index,
+.profile-note,
+.grain-protocol article>span,
+.grain-lab-card figcaption span,
+.grain-lab-footnote,
+.gallery-item figcaption span,
+.gallery-item figcaption small,
+.gallery-controls,
+.work-kicker,
+.feature-kicker,
+.micro-label,
+.section-topline,
+.dossier-page-index,
+.dossier-eyebrow,
+.dossier-breadcrumb,
+.dossier-smallprint,
+.dossier-citation-line {
+  font-size: 10px !important;
+  line-height: 1.55;
+}
+.underlined-link,
+.hero-cta,
+.hero-quick-link,
+.feature-link,
+.alchemy-folder-trigger,
+.rice-explorer-trigger,
+.work-project-open {
+  font-size: 10px !important;
+}
+.work-project-card>small,
+.profile-note,
+.image-disclaimer,
+.grain-lab-card figcaption small,
+.gallery-item figcaption small {
+  font-size: 10px;
+  line-height: 1.6;
+}
+@media(max-width:680px) {
+  .work-heading>p,
+  .work-project-heading>p,
+  .work-project-card>p,
+  .profile-entry p,
+  .profile-focus-list small,
+  .about-copy p,
+  .grain-content>p,
+  .grain-lab-heading>p,
+  .grain-protocol article p,
+  .grain-lab-card figcaption small,
+  .alchemy-content>p,
+  .contact-action p,
+  .dossier-page p:not(.dossier-page-index):not(.dossier-citation-line):not(.dossier-smallprint),
+  .dossier-study p,
+  .dossier-method-list p,
+  .dossier-note p,
+  .dossier-question li {
+    font-size: 14px;
+  }
+  .work-project-meta,
+  .work-project-card dt,
+  .profile-entry-index,
+  .profile-note,
+  .grain-protocol article>span,
+  .grain-lab-card figcaption span,
+  .grain-lab-footnote,
+  .gallery-item figcaption span,
+  .gallery-item figcaption small,
+  .gallery-controls,
+  .work-kicker,
+  .feature-kicker,
+  .micro-label,
+  .section-topline,
+  .dossier-page-index,
+  .dossier-eyebrow,
+  .dossier-breadcrumb,
+  .dossier-smallprint,
+  .dossier-citation-line {
+    font-size: 9px !important;
+  }
+}

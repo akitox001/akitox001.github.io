@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - '*.html'
       - 'styles.css'
+      - '*.css'
       - '*.js'
       - 'assets/**'
       - 'Akito_ Cooking With Curiosity.png'
@@ -61,6 +63,11 @@ jobs:
           cp -R assets/. _site/assets/
           cp "Akito_ Cooking With Curiosity.png" _site/
           test -s _site/index.html
+          test -s _site/case-study.css
+          test -s _site/case-karuppu-kavuni.html
+          test -s _site/case-thooyamalli-burrito.html
+          test -s _site/case-kalanamak-jambalaya.html
+          test -s _site/case-bhandara-thecha.html
           test -s _site/sound-design.js
           test -s _site/cover-gate.js
           test -s _site/alchemy.js
