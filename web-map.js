@@ -309,7 +309,7 @@ $("webPulse").addEventListener("click",pulse);$("webArrange").addEventListener("
 function updateFullscreenButton(){const active=document.fullscreenElement===$("webLayout");$("webFullscreen").setAttribute("aria-pressed",active?"true":"false");$("webFullscreen").textContent=active?"⛶ EXIT EXPANDED VIEW":"⛶ EXPAND MAP";}
 $("webFullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if($("webLayout").requestFullscreen){await $("webLayout").requestFullscreen();}else{hint("FULL-SCREEN VIEW IS NOT SUPPORTED IN THIS BROWSER.");}}catch(error){hint("FULL-SCREEN REQUEST WAS BLOCKED BY THE BROWSER.");}updateFullscreenButton();});
 document.addEventListener("fullscreenchange",updateFullscreenButton);
-$("webSaveNode").addEventListener("click",()=>{const n=activeNode();if(!n)return;n.title=$("webNodeTitle").value.trim()||n.title;if(n.type!=="core")n.type=$("webNodeType").value;n.notes=$("webNodeNotes").value.trim();save();render();inspector();hint("NODE UPDATED · THE MAP HAS BEEN SAVED TO THIS PROJECT.");});
+$("webSaveNode").addEventListener("click",()=>{const n=activeNode();if(!n)return;n.title=$("webNodeTitle").value.trim()||n.title;if(n.type!=="core")n.type=$("webNodeType").value;n.notes=$("webNodeNotes").value.trim();save();render();inspector();hint(state.standalone?"NODE UPDATED · SAVED IN THIS BROWSER.":"NODE UPDATED · SAVED TO THIS PROJECT.");});
 $("webDeleteNode").addEventListener("click",removeNode);
 $("webCloseInspector").addEventListener("click",()=>{state.selectedId=null;render();inspector()});
 $("webNodeLinks").addEventListener("click",e=>{const b=e.target.closest("[data-inspector-edge]");if(b)removeEdge(b.dataset.inspectorEdge)});
