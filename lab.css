@@ -407,3 +407,168 @@
     font-size: 8px;
   }
 }
+
+ 
+/* Compact interaction controls and evidence nodes */
+.lab-main .web-action {
+  min-height: 34px;
+  padding: 8px 10px;
+  font-size: 10px;
+}
+.lab-main .web-select-label {
+  font-size: 9px;
+  gap: 4px;
+}
+.lab-main .web-select-label select,
+.lab-main .web-search-wrap input {
+  height: 34px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+.lab-main .web-search-wrap input {
+  width: 138px;
+}
+.lab-main .web-mode-hint {
+  font-size: 10px;
+  margin: 8px 0 10px;
+}
+.lab-main .web-node {
+  width: clamp(125px, 14vw, 165px);
+  min-height: 88px;
+  padding: 10px 10px 9px 13px;
+}
+.lab-main .web-node--core {
+  width: clamp(150px, 16vw, 190px);
+  min-height: 104px;
+}
+.lab-main .web-node-pin {
+  width: 5px;
+  height: 5px;
+  top: 7px;
+  left: 7px;
+}
+.lab-main .web-node-kicker {
+  padding-left: 6px;
+  margin-bottom: 6px;
+  font-size: 8px;
+}
+.lab-main .web-node strong {
+  font-size: 13px;
+  line-height: 1.2;
+}
+.lab-main .web-node--core strong {
+  font-size: 15px;
+}
+.lab-main .web-node small {
+  margin-top: 5px;
+  font-size: 9px;
+  line-height: 1.3;
+}
+.lab-main .web-edge-label {
+  padding: 4px 6px;
+  font-size: 8px;
+}
+.lab-main .web-inspector {
+  padding: 14px;
+}
+.lab-main .web-inspector-index,
+.lab-main .web-node-type-label,
+.lab-main .web-inspector-label {
+  font-size: 9px;
+}
+.lab-main .web-inspector-symbol {
+  margin: 14px 0 9px;
+  font-size: 34px;
+}
+.lab-main .web-inspector-empty h4 {
+  font-size: 24px;
+}
+.lab-main .web-inspector-empty p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 9px 0 16px;
+}
+.lab-main .web-inspector-empty small {
+  font-size: 8px;
+}
+.lab-main .web-inspector-body input,
+.lab-main .web-inspector-body select,
+.lab-main .web-inspector-body textarea {
+  padding: 7px 8px;
+  font-size: 12px;
+}
+.lab-main .web-inspector-label {
+  margin: 11px 0 5px;
+}
+.lab-main .web-inspector-stats,
+.lab-main .web-inspector-connections button,
+.lab-main .web-no-links {
+  font-size: 10px;
+}
+.lab-main .web-inspector-connections {
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.lab-main .web-inspector-connections button {
+  padding: 6px 7px;
+}
+.lab-main .web-inspector-actions {
+  gap: 6px;
+  margin-top: 14px;
+}
+.lab-main .web-save-node,
+.lab-main .web-delete-node {
+  padding: 8px;
+  font-size: 9px;
+}
+.lab-main .web-network-footer {
+  padding-top: 10px;
+}
+.lab-main .web-legend {
+  gap: 7px;
+}
+.lab-main .web-legend span,
+.lab-main .web-network-readout {
+  font-size: 8px;
+}
+.lab-main .web-disconnected-item button {
+  padding: 8px 10px;
+  font-size: 10px;
+}
+@media (max-width: 620px) {
+  .lab-main .web-action {
+    min-height: 32px;
+    padding: 7px 7px;
+    font-size: 9px;
+  }
+  .lab-main .web-node {
+    width: clamp(88px, 23vw, 118px);
+    min-height: 72px;
+    padding: 8px 7px 7px 10px;
+  }
+  .lab-main .web-node--core {
+    width: clamp(112px, 28vw, 145px);
+    min-height: 88px;
+  }
+  .lab-main .web-node-kicker {
+    font-size: 7px;
+    margin-bottom: 5px;
+  }
+  .lab-main .web-node strong {
+    font-size: 10px;
+  }
+  .lab-main .web-node--core strong {
+    font-size: 12px;
+  }
+  .lab-main .web-node small {
+    font-size: 8px;
+    margin-top: 4px;
+  }
+  .lab-main .web-edge-label {
+    padding: 3px 4px;
+    font-size: 7px;
+  }
+  .lab-main .web-inspector {
+    padding: 12px;
+  }
+}
