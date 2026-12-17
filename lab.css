@@ -1038,3 +1038,144 @@
     transform: none !important;
   }
 }
+
+
+/* Portfolio integration: responsive investigation wall above the particle field */
+.portfolio-investigation-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(40px, 5vw, 72px) 0 clamp(42px, 5vw, 68px);
+  overflow: clip;
+  color: var(--lab-paper);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(189,137,102,.075), transparent 36%),
+    linear-gradient(180deg, #090c0a 0%, #080a09 100%);
+  border-top: 1px solid rgba(226,215,191,.12);
+  border-bottom: 1px solid rgba(226,215,191,.13);
+}
+.portfolio-investigation-shell > .lab-main {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 5vw, 82px);
+}
+.portfolio-investigation-shell .culinary-web-section {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(16px, 2vw, 28px);
+}
+.portfolio-investigation-shell .culinary-web-heading {
+  align-items: end;
+  margin-bottom: 17px;
+}
+.portfolio-investigation-shell .culinary-web-heading h3 {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+.portfolio-investigation-shell .web-toolbar {
+  align-items: end;
+}
+.portfolio-investigation-shell .web-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  align-items: stretch;
+}
+.portfolio-investigation-shell .web-viewport {
+  min-height: 0;
+  overflow: hidden;
+}
+.portfolio-investigation-shell .web-canvas {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1000 / 660;
+}
+.portfolio-investigation-shell .web-inspector {
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+.portfolio-investigation-shell .web-inspector-empty {
+  min-height: 0;
+  height: 100%;
+}
+.portfolio-wall-underbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin: 13px 2px 0;
+  padding-top: 13px;
+  border-top: 1px solid rgba(226,215,191,.1);
+  color: rgba(226,215,191,.48);
+  font: 8px/1.6 "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.portfolio-wall-underbar a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #d6a17a;
+  transition: color .18s ease, gap .18s ease;
+}
+.portfolio-wall-underbar a:hover {
+  color: #f0d4bd;
+  gap: 18px;
+}
+.portfolio-wall-underbar b {
+  font-size: 13px;
+  font-weight: 400;
+}
+@media (max-width: 1050px) {
+  .portfolio-investigation-shell .web-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portfolio-investigation-shell .web-viewport {
+    order: 1;
+  }
+  .portfolio-investigation-shell .web-inspector {
+    order: 2;
+    max-height: 420px;
+  }
+  .portfolio-investigation-shell .web-inspector-empty {
+    min-height: 150px;
+  }
+}
+@media (max-width: 620px) {
+  .portfolio-investigation-shell {
+    padding: 34px 0 38px;
+  }
+  .portfolio-investigation-shell > .lab-main {
+    padding: 0 12px;
+  }
+  .portfolio-investigation-shell .culinary-web-section {
+    padding: 12px;
+  }
+  .portfolio-investigation-shell .culinary-web-heading h3 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+  .portfolio-investigation-shell .web-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+  .portfolio-investigation-shell .web-canvas {
+    aspect-ratio: 1 / 1;
+  }
+  .portfolio-investigation-shell .web-inspector {
+    max-height: 400px;
+  }
+  .portfolio-wall-underbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-wall-underbar a {
+    transition: none !important;
+  }
+}
