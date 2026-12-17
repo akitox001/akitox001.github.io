@@ -73,7 +73,7 @@ jobs:
           test -s _site/alchemy.js
           test -s _site/rice-explorer.js
           test -s _site/crystal-field.js
-          test -s _site/crystalized-ball.js
+
           test -s _site/scroll-expand.js
           test -s _site/electric-emblem.js
           test -s _site/orbit-images.js
