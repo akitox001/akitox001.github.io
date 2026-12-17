@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef } from "react";
+import { createRoot } from "react-dom/client";
 import { Renderer, Program, Mesh, Triangle, Geometry, RenderTarget, Texture } from "ogl";
 
 const BALL_PRESETS = {
