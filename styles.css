@@ -3356,3 +3356,19 @@ html.cover-open .site-shell {
 @media (prefers-reduced-motion:reduce) {
   .crystalized-orb-study { scroll-behavior:auto; }
 }
+
+
+/* CRYSTALIZED ORB — reliable canvas render */
+.crystalized-orb-viewport { min-height:238px; }
+.crystalized-ball {
+  position:relative; display:block; width:100%; height:100%;
+  min-height:238px; overflow:hidden; isolation:isolate;
+}
+.crystalized-ball__canvas {
+  position:absolute; inset:0; display:block;
+  width:100%; height:100%; touch-action:pan-y;
+}
+@media (max-width:520px) {
+  .crystalized-orb-viewport { height:238px; min-height:238px; }
+  .crystalized-ball { min-height:238px; }
+}
