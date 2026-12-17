@@ -11,6 +11,15 @@
   let master = null;
   let noiseBuffer = null;
   let scrollCueStarted = false;
+  let cinematicScore = null;
+  const SCORE_CHORDS = [
+    [73.42, 146.83, 220.00, 261.63, 329.63],   // Dm add9
+    [116.54, 174.61, 220.00, 261.63, 349.23],  // Bb maj9 colour
+    [87.31, 130.81, 174.61, 220.00, 261.63],   // F maj9 colour
+    [130.81, 196.00, 246.94, 293.66, 329.63]   // C add9
+  ];
+  const SCORE_LEVELS = [0.052, 0.040, 0.031, 0.024, 0.016];
+  const SCORE_MOTIF = [587.33, 523.25, 440.00, 493.88];
 
   try { enabled = window.localStorage.getItem(STORAGE_KEY) === "1"; } catch (_) {}
 
@@ -109,6 +118,7 @@
     master.gain.setTargetAtTime(.52, ctx.currentTime, .035);
     tone(ctx, 620, 780, .11, .045, "sine", 0, 0);
     tone(ctx, 880, 1040, .14, .025, "sine", .065, .08);
+    startCinematicScore(ctx);
   });
 
   const playThunder = () => withAudio(ctx => {
@@ -166,6 +176,98 @@
     noise(ctx, .48, "lowpass", 280, 1900, .055, 0, 0, .45);
     tone(ctx, 90, 145, .32, .025, "sine", .04, 0);
   });
+
+  const createCinematicScore = ctx => {
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 1150;
+    filter.Q.value = 0.55;
+
+    const bus = ctx.createGain();
+    bus.gain.value = 0;
+    filter.connect(bus);
+    bus.connect(master);
+
+    const voices = SCORE_LEVELS.map((level, index) => {
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = index === 0 || index === 3 ? "triangle" : "sine";
+      oscillator.frequency.value = SCORE_CHORDS[0][index];
+      oscillator.detune.value = [-2.5, 1.5, -1, 2, -1.5][index];
+      gain.gain.value = level;
+      oscillator.connect(gain);
+      gain.connect(filter);
+      oscillator.start();
+      return { oscillator, gain };
+    });
+
+    const lfo = ctx.createOscillator();
+    const lfoDepth = ctx.createGain();
+    lfo.type = "sine";
+    lfo.frequency.value = 0.047;
+    lfoDepth.gain.value = 0;
+    lfo.connect(lfoDepth);
+    lfoDepth.connect(bus.gain);
+    lfo.start();
+
+    return { ctx, filter, bus, voices, lfo, lfoDepth, timer: 0, cleanupTimer: 0, step: 0, running: false };
+  };
+
+  const startCinematicScore = ctx => {
+    if (!cinematicScore) cinematicScore = createCinematicScore(ctx);
+    const score = cinematicScore;
+    if (score.running) return;
+    score.running = true;
+    score.bus.gain.cancelScheduledValues(ctx.currentTime);
+    score.bus.gain.setTargetAtTime(0.31, ctx.currentTime, 2.8);
+    score.lfoDepth.gain.setTargetAtTime(0.018, ctx.currentTime, 3.5);
+
+    const advance = () => {
+      if (!enabled || !score.running || ctx.state !== "running") return;
+      const chordIndex = score.step % SCORE_CHORDS.length;
+      const chord = SCORE_CHORDS[chordIndex];
+      score.voices.forEach((voice, index) => {
+        voice.oscillator.frequency.setTargetAtTime(chord[index], ctx.currentTime, 3.8);
+      });
+
+      // A single distant, bell-like note marks each slow harmonic change.
+      if (score.step > 0) {
+        tone(ctx, SCORE_MOTIF[chordIndex], SCORE_MOTIF[chordIndex] * 0.985,
+          2.1, 0.010, "sine", 0.45, chordIndex % 2 ? 0.11 : -0.11);
+      }
+      score.step += 1;
+      score.timer = window.setTimeout(advance, 17000);
+    };
+
+    advance();
+  };
+
+  const stopCinematicScore = ctx => {
+    const score = cinematicScore;
+    if (!score || !score.running) return;
+    score.running = false;
+    if (score.timer) window.clearTimeout(score.timer);
+    score.timer = 0;
+    score.bus.gain.cancelScheduledValues(ctx.currentTime);
+    score.bus.gain.setTargetAtTime(0, ctx.currentTime, 0.22);
+    score.lfoDepth.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
+
+    // Dispose the sustained voices after the fade; restart can rebuild them.
+    score.cleanupTimer = window.setTimeout(() => {
+      if (cinematicScore !== score || score.running) return;
+      score.voices.forEach(voice => {
+        try { voice.oscillator.stop(); } catch (_) {}
+        voice.oscillator.disconnect();
+        voice.gain.disconnect();
+      });
+      try { score.lfo.stop(); } catch (_) {}
+      score.lfo.disconnect();
+      score.lfoDepth.disconnect();
+      score.filter.disconnect();
+      score.bus.disconnect();
+      cinematicScore = null;
+    }, 1400);
+  };
 
   const matches = (target, selector) => !!(target && target.closest && target.closest(selector));
 
@@ -231,6 +333,7 @@
       if (ctx && ctx.state === "suspended") ctx.resume().then(playEnable).catch(() => {});
       else playEnable();
     } else if (audio && master) {
+      stopCinematicScore(audio);
       master.gain.setTargetAtTime(0, audio.currentTime, .025);
     }
   });
