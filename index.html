@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=akito-case-studies-20261217-v1">
-  <link rel="stylesheet" href="lab.css?v=culinary-wall-20261217-v8">
+  <link rel="stylesheet" href="lab.css?v=culinary-wall-20261217-v9">
 
   
 </head>
@@ -138,8 +138,10 @@
         <button class="web-action web-action--pulse" id="webPulse" type="button">✳ PULSE NETWORK</button>
         <button class="web-action" id="webArrange" type="button">AUTO-ARRANGE</button>
         <button class="web-action web-action--expand" id="webFullscreen" type="button" aria-pressed="false">⛶ EXPAND MAP</button>
+        <button class="web-action web-action--reset-view" id="webResetOrbit" type="button" title="Return to the default 3D angle">↺ RESET VIEW</button>
+        <span class="web-orbit-readout" id="webOrbitReadout" aria-live="polite">ORBIT / DRAG EMPTY MAP</span>
       </div>
-      <p class="web-mode-hint" id="webModeHint" aria-live="polite">SELECT A NODE TO INSPECT IT · DRAG TO REPOSITION · CLICK A STRING LABEL TO REMOVE A LINK</p>
+      <p class="web-mode-hint" id="webModeHint" aria-live="polite">DRAG EMPTY MAP TO ORBIT 360° · DRAG NODES TO REPOSITION · CLICK STRINGS TO DISCONNECT</p>
       <div class="web-layout" id="webLayout">
         <div class="web-viewport" id="webViewport">
           <div class="web-canvas" id="webCanvas">
@@ -687,6 +689,6 @@
   <script src="electric-emblem.js?v=akito-electric-emblem-20261215-v1"></script>
   <script src="orbit-images.js?v=akito-orbit-images-20261215-v1"></script>
   <script src="sound-design.js?v=akito-audio-recovery-cinema-20261217-v1"></script>
-  <script src="web-map.js?v=culinary-wall-20261217-v5"></script>
+  <script src="web-map.js?v=culinary-wall-20261217-v6"></script>
 </body>
 </html>
