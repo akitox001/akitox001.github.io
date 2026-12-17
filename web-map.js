@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,dragFrame:0,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null};
+const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,dragFrame:0,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null,standalone:false};
 const TYPES={
  ingredient:{label:"INGREDIENT",className:"ingredient",hint:"A raw material, element or component."},
  technique:{label:"TECHNIQUE",className:"technique",hint:"A transformation or handling method."},
@@ -36,12 +36,24 @@ function starterGraph(name,brief){
 }
 function activeNode(){return state.graph&&state.graph.nodes.find(n=>n.id===state.selectedId)||null}
 function save(){
- const project=window.AkitoLab&&window.AkitoLab.getActiveProject?window.AkitoLab.getActiveProject():null;
- if(project&&project.id===state.projectId&&window.AkitoLab.setGraph)window.AkitoLab.setGraph(state.graph);
+ if(state.standalone){
+  try{localStorage.setItem("akito-portfolio-wall-v1",JSON.stringify(state.graph));}
+  catch(error){hint("LOCAL SAVE UNAVAILABLE · EXPORT OR KEEP THIS TAB OPEN.");}
+ }else{
+  const project=window.AkitoLab&&window.AkitoLab.getActiveProject?window.AkitoLab.getActiveProject():null;
+  if(project&&project.id===state.projectId&&window.AkitoLab.setGraph)window.AkitoLab.setGraph(state.graph);
+ }
  updateReadout();
 }
 function degree(nodeId){return state.graph.edges.filter(e=>e.from===nodeId||e.to===nodeId).length}
 function nodeCenter(n){return{x:n.x,y:n.y}}
+function edgeControl(a,b){
+ const dx=b.x-a.x;
+ const mx=(a.x+b.x)/2;
+ const my=(a.y+b.y)/2;
+ const curve=Math.max(-48,Math.min(48,dx*.055));
+ return{x:mx-curve,y:my};
+}
 function render(){
  if(!state.graph)return;
  if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
@@ -50,14 +62,13 @@ function render(){
  svg.innerHTML=state.graph.edges.map(e=>{
   const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
   if(!a||!b)return"";
-  const dx=b.x-a.x,dy=b.y-a.y,curve=Math.min(70,Math.max(-70,dx*.08));
-  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-  return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" d="M '+a.x+' '+a.y+' Q '+(mx-curve)+' '+my+' '+b.x+' '+b.y+'"></path>';
+  const control=edgeControl(a,b);
+  return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" d="M '+a.x+' '+a.y+' Q '+control.x+' '+control.y+' '+b.x+' '+b.y+'"></path>';
  }).join("");
  labels.innerHTML=state.graph.edges.map(e=>{
   const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
   if(!a||!b)return"";
-  const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+  const control=edgeControl(a,b),x=(a.x+2*control.x+b.x)/4,y=(a.y+2*control.y+b.y)/4;
   return '<button class="web-edge-label" type="button" data-remove-edge="'+esc(e.id)+'" style="left:'+(x/10)+'%;top:'+(y/6.6)+'%" title="Remove this connection">'+esc(e.label)+'</button>';
  }).join("");
  nodes.innerHTML=state.graph.nodes.map(n=>{
@@ -174,15 +185,18 @@ function updateEdgeGeometry(){
   if(!edge)return;
   const a=state.graph.nodes.find(n=>n.id===edge.from),b=state.graph.nodes.find(n=>n.id===edge.to);
   if(!a||!b)return;
-  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-  path.setAttribute("d","M "+a.x+" "+a.y+" Q "+mx+" "+my+" "+b.x+" "+b.y);
+  const control=edgeControl(a,b);
+  path.setAttribute("d","M "+a.x+" "+a.y+" Q "+control.x+" "+control.y+" "+b.x+" "+b.y);
  });
  labels.querySelectorAll(".web-edge-label").forEach(label=>{
   const edge=state.graph.edges.find(e=>e.id===label.dataset.removeEdge);
   if(!edge)return;
   const a=state.graph.nodes.find(n=>n.id===edge.from),b=state.graph.nodes.find(n=>n.id===edge.to);
   if(!a||!b)return;
-  label.style.left=((a.x+b.x)/20)+"%";label.style.top=((a.y+b.y)/13.2)+"%";
+  const control=edgeControl(a,b);
+  const midpoint={x:(a.x+2*control.x+b.x)/4,y:(a.y+2*control.y+b.y)/4};
+  label.style.left=(midpoint.x/10)+"%";
+  label.style.top=(midpoint.y/6.6)+"%";
  });
 }
 function addNode(event){
@@ -234,7 +248,44 @@ function pulse(){
  if(state.pulseTimer)clearTimeout(state.pulseTimer);
  state.pulseTimer=setTimeout(()=>canvas.classList.remove("is-energized"),3600);
 }
+function initStandaloneWall(){
+ const host=$("culinaryWeb");
+ if(!host||host.dataset.standaloneWall!=="true")return;
+ state.standalone=true;
+ state.projectId="portfolio-wall";
+ state.selectedId=null;
+ let saved=null;
+ try{
+  const parsed=JSON.parse(localStorage.getItem("akito-portfolio-wall-v1")||"null");
+  if(parsed&&Array.isArray(parsed.nodes)&&Array.isArray(parsed.edges))saved=parsed;
+ }catch(error){}
+ state.graph=saved||starterGraph("Culinary question","Connect ingredients, technique, process conditions and sensory outcomes. Build a working hypothesis, then attach evidence from your own trials.");
+ if(!saved){
+  const labels={
+   core:["Culinary question","The central question or dish being investigated."],
+   ingredient:["Primary ingredient","Specification, variety, quality and ingredient behaviour."],
+   technique:["Transformation","The cooking, handling or processing method."],
+   process:["Process variables","Time, temperature, pH, sequence or equipment."],
+   sensory:["Sensory target","Appearance, aroma, flavour, texture and balance."],
+   hypothesis:["Working hypothesis","A proposition to investigate, not a confirmed result."],
+   trial:["Trial / evidence","Attach a measured outcome or observation after testing."]
+  };
+  state.graph.nodes.forEach(node=>{
+   if(labels[node.id]){node.title=labels[node.id][0];node.notes=labels[node.id][1];}
+  });
+ }
+ state.graph.nodes=state.graph.nodes.filter(node=>node&&node.id&&Number.isFinite(Number(node.x))&&Number.isFinite(Number(node.y))).map(node=>({...node,x:Math.max(90,Math.min(910,Number(node.x))),y:Math.max(55,Math.min(615,Number(node.y)))}));
+ const nodeIds=new Set(state.graph.nodes.map(node=>node.id));
+ state.graph.edges=state.graph.edges.filter(edge=>edge&&nodeIds.has(edge.from)&&nodeIds.has(edge.to));
+ if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
+ host.hidden=false;
+ $("webConnectMode").setAttribute("aria-pressed","false");
+ $("webConnectMode").classList.remove("is-active");
+ hint("SELECT A NODE TO INSPECT · DRAG TO REPOSITION · WEAVE MODE TO CONNECT IDEAS.");
+ render();inspector();
+}
 function onProject(event){
+ state.standalone=false;
  const detail=event.detail||{};state.projectId=detail.projectId||null;state.selectedId=null;state.connectMode=false;state.connectFrom=null;
  if(!state.projectId){state.graph=null;$("culinaryWeb").hidden=true;return;}
  $("culinaryWeb").hidden=false;
@@ -265,4 +316,5 @@ $("webNodeLinks").addEventListener("click",e=>{const b=e.target.closest("[data-i
 $("webEdgeLabels").addEventListener("click",e=>{const b=e.target.closest("[data-remove-edge]");if(b)removeEdge(b.dataset.removeEdge)});
 $("webDisconnectedList").addEventListener("click",e=>{const b=e.target.closest("[data-reconnect-edge]");if(b&&!b.disabled)reconnectEdge(b.dataset.reconnectEdge)});
 window.addEventListener("akito:project-active",onProject);
+initStandaloneWall();
 })();
