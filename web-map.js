@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,orbitDrag:null,rotationX:-10,rotationY:16,dragFrame:0,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null,standalone:false};
+const state={projectId:null,graph:null,selectedId:null,connectMode:false,connectFrom:null,drag:null,orbitDrag:null,rotationX:-10,rotationY:16,dragFrame:0,orbitFrame:0,pendingOrbit:null,pendingPoint:null,suppressClick:false,filter:"all",search:"",pulseTimer:null,standalone:false};
 const TYPES={
  ingredient:{label:"INGREDIENT",className:"ingredient",hint:"A raw material, element or component."},
  technique:{label:"TECHNIQUE",className:"technique",hint:"A transformation or handling method."},
@@ -79,7 +79,17 @@ function save(){
  }
  updateReadout();
 }
-function degree(nodeId){return state.graph.edges.filter(e=>e.from===nodeId||e.to===nodeId).length}
+function graphIndex(){
+ const nodesById=new Map(),edgesById=new Map(),degreeById=new Map();
+ state.graph.nodes.forEach(node=>{nodesById.set(node.id,node);degreeById.set(node.id,0);});
+ state.graph.edges.forEach(edge=>{
+  edgesById.set(edge.id,edge);
+  degreeById.set(edge.from,(degreeById.get(edge.from)||0)+1);
+  degreeById.set(edge.to,(degreeById.get(edge.to)||0)+1);
+ });
+ return{nodesById,edgesById,degreeById};
+}
+function degree(nodeId,index){return index?(index.degreeById.get(nodeId)||0):state.graph.edges.reduce((count,e)=>count+(e.from===nodeId||e.to===nodeId?1:0),0)}
 function nodeCenter(n){return{x:n.x,y:n.y}}
 function edgeControl(a,b){
  const dx=b.x-a.x;
@@ -94,16 +104,17 @@ function render(){
  applyOrbit();
  if(!Array.isArray(state.graph.removedEdges))state.graph.removedEdges=[];
  const canvas=$("webCanvas"),nodes=$("webNodes"),svg=$("webEdges"),labels=$("webEdgeLabels");
+ const index=graphIndex();
  canvas.classList.toggle("is-weaving",state.connectMode);
  svg.innerHTML=state.graph.edges.map(e=>{
-  const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
+  const a=index.nodesById.get(e.from),b=index.nodesById.get(e.to);
   if(!a||!b)return"";
   const control=edgeControl(a,b);
   const depth=((Number(a.z)||0)+(Number(b.z)||0))/2;
   return '<path class="web-edge-path" data-edge-id="'+esc(e.id)+'" style="transform:translateZ('+depth+'px)" d="M '+a.x+' '+a.y+' Q '+control.x+' '+control.y+' '+b.x+' '+b.y+'"></path>';
  }).join("");
  labels.innerHTML=state.graph.edges.map(e=>{
-  const a=state.graph.nodes.find(n=>n.id===e.from),b=state.graph.nodes.find(n=>n.id===e.to);
+  const a=index.nodesById.get(e.from),b=index.nodesById.get(e.to);
   if(!a||!b)return"";
   const control=edgeControl(a,b),x=(a.x+2*control.x+b.x)/4,y=(a.y+2*control.y+b.y)/4;
   const depth=((Number(a.z)||0)+(Number(b.z)||0))/2;
@@ -118,39 +129,44 @@ function render(){
   const selected=n.id===state.selectedId;
   const source=n.id===state.connectFrom;
   return '<button type="button" class="web-node web-node--'+type.className+(selected?' is-selected':'')+(source?' is-source':'')+(dim?' is-dimmed':'')+'" data-node-id="'+esc(n.id)+'" style="left:'+(n.x/10)+'%;top:'+(n.y/6.6)+'%;--node-depth:'+n.z+'px" aria-pressed="'+(selected?'true':'false')+'">' +
-   '<span class="web-node-pin"></span><span class="web-node-kicker">'+type.label+' <i>· '+String(degree(n.id)).padStart(2,"0")+'</i></span><strong>'+esc(n.title)+'</strong><small>'+esc((n.notes||type.hint).slice(0,86))+'</small></button>';
+   '<span class="web-node-pin"></span><span class="web-node-kicker">'+type.label+' <i>· '+String(degree(n.id,index)).padStart(2,"0")+'</i></span><strong>'+esc(n.title)+'</strong><small>'+esc((n.notes||type.hint).slice(0,86))+'</small></button>';
  }).join("");
- renderDisconnected();
- updateReadout();
+ renderDisconnected(index.nodesById);
+ updateReadout(index);
 }
-function renderDisconnected(){
+function renderDisconnected(nodesById){
  const panel=$("webDisconnectedPanel"),list=$("webDisconnectedList");
  if(!panel||!list||!state.graph)return;
+ const index=nodesById||graphIndex().nodesById;
  const removed=Array.isArray(state.graph.removedEdges)?state.graph.removedEdges:[];
  panel.hidden=removed.length===0;
  list.innerHTML=removed.slice().reverse().map(edge=>{
-  const from=state.graph.nodes.find(n=>n.id===edge.from),to=state.graph.nodes.find(n=>n.id===edge.to);
+  const from=index.get(edge.from),to=index.get(edge.to);
   const available=!!(from&&to);
   return '<div class="web-disconnected-item"><span class="web-disconnected-route">'+esc(from?from.title:"Missing node")+' <i>→</i> '+esc(to?to.title:"Missing node")+'</span><span class="web-disconnected-relation">'+esc(edge.label)+'</span><button type="button" data-reconnect-edge="'+esc(edge.id)+'" '+(available?"":"disabled")+'>'+ (available?"↻ RECONNECT STRING":"NODE UNAVAILABLE") +'</button></div>';
  }).join("");
 }
-function updateReadout(){
+function updateReadout(index){
  if(!state.graph)return;
- const total=state.graph.nodes.length,links=state.graph.edges.length,isolated=state.graph.nodes.filter(n=>degree(n.id)===0).length;
+ const graph=index||graphIndex();
+ const total=state.graph.nodes.length,links=state.graph.edges.length;
+ let isolated=0;
+ state.graph.nodes.forEach(node=>{if((graph.degreeById.get(node.id)||0)===0)isolated++;});
  $("webNetworkReadout").textContent="NODES / "+String(total).padStart(2,"0")+"   LINKS / "+String(links).padStart(2,"0")+"   ISOLATED / "+String(isolated).padStart(2,"0");
 }
 function inspector(){
  const node=activeNode();
  $("webInspectorEmpty").hidden=!!node;$("webInspectorBody").hidden=!node;
  if(!node)return;
+ const index=graphIndex(),nodeDegree=degree(node.id,index);
  $("webNodeIndex").textContent="NODE / "+String(state.graph.nodes.indexOf(node)+1).padStart(2,"0");
  $("webNodeTypeLabel").textContent=(TYPES[node.type]||TYPES.reference).label;
  $("webNodeTitle").value=node.title;$("webNodeType").value=node.type==="core"?"reference":node.type;
  $("webNodeType").disabled=node.type==="core";
  $("webNodeNotes").value=node.notes||"";
- $("webNodeStats").textContent=degree(node.id)+" DIRECT CONNECTION"+(degree(node.id)===1?"":"S");
+ $("webNodeStats").textContent=nodeDegree+" DIRECT CONNECTION"+(nodeDegree===1?"":"S");
  const connections=state.graph.edges.filter(e=>e.from===node.id||e.to===node.id).map(e=>{
-  const other=state.graph.nodes.find(n=>n.id===(e.from===node.id?e.to:e.from));
+  const other=index.nodesById.get(e.from===node.id?e.to:e.from);
   return '<button type="button" data-inspector-edge="'+esc(e.id)+'"><span>'+esc(e.label)+'</span><b>'+esc(other?other.title:"Unknown node")+' ×</b></button>';
  }).join("");
  $("webNodeLinks").innerHTML=connections||'<small class="web-no-links">No direct links yet.</small>';
@@ -201,17 +217,27 @@ function pointerDown(event){
  if(!button||state.connectMode||event.button!==0)return;
  const node=state.graph.nodes.find(n=>n.id===button.dataset.nodeId);if(!node)return;
  const point=pointFromPointer(event,Number(node.z)||0);
- state.drag={id:node.id,z:Number(node.z)||0,startX:event.clientX,startY:event.clientY,offsetX:node.x-point.x,offsetY:node.y-point.y,moved:false};
+ state.drag={id:node.id,node,button,z:Number(node.z)||0,startX:event.clientX,startY:event.clientY,offsetX:node.x-point.x,offsetY:node.y-point.y,moved:false};
  try{button.setPointerCapture&&button.setPointerCapture(event.pointerId);}catch(error){}
+}
+function flushOrbit(){
+ state.orbitFrame=0;
+ const delta=state.pendingOrbit;
+ state.pendingOrbit=null;
+ if(!state.orbitDrag||!delta)return;
+ state.rotationY=((state.rotationY+delta.dx*.52)%360+360)%360;
+ state.rotationX=((state.rotationX-delta.dy*.52)%360+360)%360;
+ applyOrbit();
 }
 function pointerMove(event){
  if(state.orbitDrag){
   if(event.pointerId!==state.orbitDrag.pointerId)return;
   const dx=event.clientX-state.orbitDrag.lastX,dy=event.clientY-state.orbitDrag.lastY;
   state.orbitDrag.lastX=event.clientX;state.orbitDrag.lastY=event.clientY;
-  state.rotationY=((state.rotationY+dx*.52)%360+360)%360;
-  state.rotationX=((state.rotationX-dy*.52)%360+360)%360;
-  applyOrbit();return;
+  if(!state.pendingOrbit)state.pendingOrbit={dx:0,dy:0};
+  state.pendingOrbit.dx+=dx;state.pendingOrbit.dy+=dy;
+  if(!state.orbitFrame)state.orbitFrame=requestAnimationFrame(flushOrbit);
+  return;
  }
  if(!state.drag)return;
  const dx=event.clientX-state.drag.startX,dy=event.clientY-state.drag.startY;
@@ -223,17 +249,19 @@ function pointerMove(event){
 function flushDrag(){
  state.dragFrame=0;
  if(!state.drag||!state.pendingPoint)return;
- const node=state.graph.nodes.find(n=>n.id===state.drag.id);if(!node)return;
+ const node=state.drag.node;if(!node)return;
  const point=state.pendingPoint;state.pendingPoint=null;
  node.x=Math.max(90,Math.min(910,point.x+state.drag.offsetX));
  node.y=Math.max(55,Math.min(615,point.y+state.drag.offsetY));
- const button=$("webNodes").querySelector('[data-node-id="'+CSS.escape(node.id)+'"]');
+ const button=state.drag.button;
  if(button){button.style.left=(node.x/10)+"%";button.style.top=(node.y/6.6)+"%";}
  updateEdgeGeometry();
 }
 function pointerUp(event){
  if(state.orbitDrag){
   if(event&&event.pointerId!==undefined&&event.pointerId!==state.orbitDrag.pointerId)return;
+  if(state.orbitFrame){cancelAnimationFrame(state.orbitFrame);state.orbitFrame=0;}
+  flushOrbit();
   state.orbitDrag=null;
   const viewport=$("webViewport");
   if(viewport)viewport.classList.remove("is-orbiting");
@@ -247,19 +275,19 @@ function pointerUp(event){
 }
 function updateEdgeGeometry(){
  if(!state.graph)return;
- const svg=$("webEdges"),labels=$("webEdgeLabels");
+ const index=graphIndex(),svg=$("webEdges"),labels=$("webEdgeLabels");
  svg.querySelectorAll(".web-edge-path").forEach(path=>{
-  const edge=state.graph.edges.find(e=>e.id===path.dataset.edgeId);
+  const edge=index.edgesById.get(path.dataset.edgeId);
   if(!edge)return;
-  const a=state.graph.nodes.find(n=>n.id===edge.from),b=state.graph.nodes.find(n=>n.id===edge.to);
+  const a=index.nodesById.get(edge.from),b=index.nodesById.get(edge.to);
   if(!a||!b)return;
   const control=edgeControl(a,b);
   path.setAttribute("d","M "+a.x+" "+a.y+" Q "+control.x+" "+control.y+" "+b.x+" "+b.y);
  });
  labels.querySelectorAll(".web-edge-label").forEach(label=>{
-  const edge=state.graph.edges.find(e=>e.id===label.dataset.removeEdge);
+  const edge=index.edgesById.get(label.dataset.removeEdge);
   if(!edge)return;
-  const a=state.graph.nodes.find(n=>n.id===edge.from),b=state.graph.nodes.find(n=>n.id===edge.to);
+  const a=index.nodesById.get(edge.from),b=index.nodesById.get(edge.to);
   if(!a||!b)return;
   const control=edgeControl(a,b);
   const midpoint={x:(a.x+2*control.x+b.x)/4,y:(a.y+2*control.y+b.y)/4};
@@ -390,27 +418,7 @@ window.addEventListener("akito:project-active",onProject);
 function initPortfolioLabScreen(){
  const openButton=$("culinaryLabOpen"),screen=$("culinaryLabScreen"),closeButton=$("culinaryLabClose");
  if(!openButton||!screen||!closeButton)return;
- function resetCardTilt(){
-  openButton.style.setProperty("--card-tilt-x","0deg");
-  openButton.style.setProperty("--card-tilt-y","0deg");
-  openButton.style.setProperty("--card-light-x","50%");
-  openButton.style.setProperty("--card-light-y","50%");
- }
- openButton.addEventListener("pointermove",event=>{
-  if(event.pointerType==="touch")return;
-  const rect=openButton.getBoundingClientRect();
-  if(!rect.width||!rect.height)return;
-  const px=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-  const py=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
-  openButton.style.setProperty("--card-tilt-x",((.5-py)*8).toFixed(2)+"deg");
-  openButton.style.setProperty("--card-tilt-y",((px-.5)*12).toFixed(2)+"deg");
-  openButton.style.setProperty("--card-light-x",(px*100).toFixed(1)+"%");
-  openButton.style.setProperty("--card-light-y",(py*100).toFixed(1)+"%");
- });
- openButton.addEventListener("pointerleave",resetCardTilt);
- openButton.addEventListener("blur",resetCardTilt);
  function openScreen(){
-  resetCardTilt();
   screen.hidden=false;
   document.body.classList.add("culinary-lab-is-open");
   requestAnimationFrame(()=>{
