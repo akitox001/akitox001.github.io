@@ -61,8 +61,14 @@
     if (!enabled) return;
     const ctx = initAudio();
     if (!ctx) return;
-    if (ctx.state === "running") callback(ctx);
-    else ctx.resume().then(() => { if (enabled) callback(ctx); }).catch(() => {});
+    const run = () => {
+      if (!enabled) return;
+      // A saved SOUND ON preference still waits for the visitor's first gesture.
+      if (!cinematicScore || !cinematicScore.running) startCinematicScore(ctx);
+      callback(ctx);
+    };
+    if (ctx.state === "running") run();
+    else ctx.resume().then(run).catch(() => {});
   };
 
   const panNode = (ctx, pan) => {
