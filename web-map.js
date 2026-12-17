@@ -390,7 +390,27 @@ window.addEventListener("akito:project-active",onProject);
 function initPortfolioLabScreen(){
  const openButton=$("culinaryLabOpen"),screen=$("culinaryLabScreen"),closeButton=$("culinaryLabClose");
  if(!openButton||!screen||!closeButton)return;
+ function resetCardTilt(){
+  openButton.style.setProperty("--card-tilt-x","0deg");
+  openButton.style.setProperty("--card-tilt-y","0deg");
+  openButton.style.setProperty("--card-light-x","50%");
+  openButton.style.setProperty("--card-light-y","50%");
+ }
+ openButton.addEventListener("pointermove",event=>{
+  if(event.pointerType==="touch")return;
+  const rect=openButton.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const px=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+  const py=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+  openButton.style.setProperty("--card-tilt-x",((.5-py)*8).toFixed(2)+"deg");
+  openButton.style.setProperty("--card-tilt-y",((px-.5)*12).toFixed(2)+"deg");
+  openButton.style.setProperty("--card-light-x",(px*100).toFixed(1)+"%");
+  openButton.style.setProperty("--card-light-y",(py*100).toFixed(1)+"%");
+ });
+ openButton.addEventListener("pointerleave",resetCardTilt);
+ openButton.addEventListener("blur",resetCardTilt);
  function openScreen(){
+  resetCardTilt();
   screen.hidden=false;
   document.body.classList.add("culinary-lab-is-open");
   requestAnimationFrame(()=>{
