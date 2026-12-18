@@ -83,5 +83,20 @@ $("exportCsv").addEventListener("click",csv);$("exportJson").addEventListener("c
 $("importBackup").addEventListener("change",e=>{if(e.target.files&&e.target.files[0])importBackup(e.target.files[0]);e.target.value=""});
 window.addEventListener("resize",renderChart);
 document.querySelectorAll(".nm-nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nm-nav a").forEach(x=>x.classList.remove("is-active"));a.classList.add("is-active")}));
+function updateScenario(){
+ const count=Math.max(0,Number($("scenarioCells").value)||0);
+ const choice=$("scenarioRate").value;
+ $("customRateWrap").hidden=choice!=="custom";
+ const rate=choice==="custom"?Math.min(100,Math.max(0,Number($("customRate").value)||0)):Number(choice);
+ const estimate=Math.floor(count*rate/100);
+ $("scenarioOutput").textContent=estimate.toLocaleString("en-IN");
+ $("scenarioTrack").style.width=rate+"%";
+ const label=choice==="90"?"90% lower-bound illustration":choice==="55"?"approximately 55% published reporter reference":"user-entered assumption";
+ $("scenarioCaption").textContent=label+" applied to "+count.toLocaleString("en-IN")+" starting cells. This count refers to reporter-positive cells only.";
+}
+$("scenarioCells").addEventListener("input",updateScenario);
+$("scenarioRate").addEventListener("change",updateScenario);
+$("customRate").addEventListener("input",updateScenario);
 load();renderDesign();renderAssays();$("measureDate").value=today();$("chartAssay").value="viability";renderData();renderNotes();renderStatus();
+updateScenario();
 })();
