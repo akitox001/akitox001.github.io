@@ -101,6 +101,8 @@ function updateScenario(){
  const rate=choice==="custom"?Math.min(100,Math.max(0,Number($("customRate").value)||0)):Number(choice);
  const estimate=Math.floor(count*rate/100);
  $("scenarioOutput").textContent=estimate.toLocaleString("en-IN");
+ $("scenarioMyoEarly").textContent=Math.floor(count*.60).toLocaleString("en-IN")+"–"+Math.floor(count*.70).toLocaleString("en-IN");
+ $("scenarioMyoLate").textContent="≈"+Math.floor(count*.20).toLocaleString("en-IN");
  $("scenarioTrack").style.width=rate+"%";
  const label=choice==="90"?"90% lower-bound illustration":choice==="55"?"approximately 55% published reporter reference":"user-entered assumption";
  $("scenarioCaption").textContent=label+" applied to "+count.toLocaleString("en-IN")+" starting cells. This count refers to reporter-positive cells only.";
