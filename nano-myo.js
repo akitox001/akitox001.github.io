@@ -7,13 +7,24 @@ const assays={
   pdi:{label:"LNP polydispersity index (PDI)",unit:"unitless"},
   zeta:{label:"LNP zeta potential",unit:"mV"},
   encapsulation:{label:"mRNA encapsulation efficiency",unit:"%"},
+  rna_integrity:{label:"mRNA integrity",unit:"%"},
   viability:{label:"Cell viability",unit:"%"},
   uptake:{label:"Reporter-positive cells / delivery readout",unit:"%"},
+  mfi:{label:"Reporter mean fluorescence intensity",unit:"instrument units"},
   myod1:{label:"MYOD1 transcript / expression",unit:"fold vs reference"},
+  myf5:{label:"MYF5 transcript / expression",unit:"fold vs reference"},
   myog:{label:"MYOG transcript / expression",unit:"fold vs reference"},
+  myh6:{label:"MYH6 transcript / expression",unit:"fold vs reference"},
   myhc:{label:"MYHC protein / expression",unit:"fold vs reference"},
+  mck:{label:"MCK transcript / expression",unit:"fold vs reference"},
   desmin:{label:"DESMIN protein / expression",unit:"fold vs reference"},
-  fusion:{label:"Myogenic fusion index",unit:"%"}
+  six1:{label:"SIX1 transcript / expression",unit:"fold vs reference"},
+  thy1:{label:"THY-1 fibroblast-associated marker",unit:"fold vs reference"},
+  col1a1:{label:"COL1A1 / collagen-associated expression",unit:"fold vs reference"},
+  fusion:{label:"Myogenic fusion index",unit:"%"},
+  expansion:{label:"Cell expansion relative to baseline",unit:"fold"},
+  cell_count:{label:"Total viable cell count",unit:"cells"},
+  scaffold_porosity:{label:"Scaffold porosity",unit:"%"}
 };
 const groups=[
   {id:"untreated",code:"G01",name:"Untreated fibroblast baseline",role:"Baseline cell state; defines starting expression and morphology."},
