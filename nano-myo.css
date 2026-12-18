@@ -308,3 +308,15 @@ body.nano-page{background:#05070b;color:#e8f0f7;font:16px/1.65 var(--nm-sans);ba
  .nm-end-note{padding:28px 18px}.nm-tools{right:8px;bottom:8px}.nm-footer{padding:20px 16px}
 }
 @media(prefers-reduced-motion:reduce){.nm-scenario-track span{transition:none}}
+
+
+.nm-comparator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+.nm-comparator-grid article{padding:16px;border:1px solid #29334e;background:#0b0f1a}
+.nm-comparator-grid small{display:block;color:#a99aff;font:8px var(--nm-mono);letter-spacing:.07em;line-height:1.6}
+.nm-comparator-grid strong{display:block;margin:8px 0 6px;color:#d1caff;font:600 clamp(22px,2.4vw,31px) var(--nm-serif);letter-spacing:-.04em}
+.nm-comparator-grid p{margin:0;color:#a4b2c2;font-size:11px;line-height:1.65}
+.nm-kitchen-boundary{border-color:rgba(183,243,107,.28);background:linear-gradient(135deg,rgba(183,243,107,.045),#0b1018 70%)}
+.nm-kitchen-boundary .nm-panel-label{color:#b7f36b}
+.nm-kitchen-boundary p{color:#b7c4d1;font-size:13px;line-height:1.8;margin:0;max-width:1100px}
+@media(max-width:850px){.nm-comparator-grid{grid-template-columns:1fr 1fr}.nm-comparator-grid article:last-child{grid-column:1/-1}}
+@media(max-width:600px){.nm-comparator-grid{grid-template-columns:1fr}.nm-comparator-grid article:last-child{grid-column:auto}}
