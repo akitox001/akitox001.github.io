@@ -262,7 +262,7 @@ function addLipidAtom(view, group, normal, loc, el, radius, type, label) {
 function addLipidBond(view, group, normal, a, b, type, color = 0x77899a) {
   return view.addBond(group, localPoint(normal, ...a), localPoint(normal, ...b), color, 0.026, { kind: "lipidBond", lipidType: type });
 }
-function createLipidMotif(view, group, type, normal, id) {
+function createLipidMotif(view, group, type, normal, id, omegaMode = "none") {
   const offset = 3.65;
   if (type === "cholesterol") {
     const rings = [-0.34, -0.08, 0.18];
@@ -290,8 +290,11 @@ function createLipidMotif(view, group, type, normal, id) {
 
   const isPeg = type === "peg";
   const isOmega = type === "omega3";
+  const omegaAsFifth = isOmega && omegaMode.endsWith("-fifth");
   const isIon = type === "ionizable";
-  const head = isIon ? [
+  const head = omegaAsFifth ? [
+    ["O", [0, 0, offset + 0.12]], ["O", [0.16, 0.03, offset + 0.04]], ["C", [-0.13, 0.02, offset - 0.08]]
+  ] : isIon ? [
     ["N", [0, 0, offset + 0.10]], ["C", [0.18, 0.04, offset - 0.05]],
     ["O", [-0.17, 0.05, offset - 0.03]], ["C", [0, -0.18, offset - 0.10]]
   ] : [
@@ -311,22 +314,24 @@ function createLipidMotif(view, group, type, normal, id) {
       prior = p;
     }
   }
-  const chainCount = isIon ? 2 : 2;
+  const chainCount = omegaAsFifth ? 1 : 2;
   for (let chain = 0; chain < chainCount; chain++) {
     let prior = head[head.length - 1][1];
     const chainPts = [];
-    for (let k = 0; k < 7; k++) {
-      const kink = isOmega && k >= 3 ? (k % 2 ? 0.12 : -0.10) : 0;
-      const x = (chain === 0 ? -0.13 : 0.13) + kink + (k % 2 ? 0.035 : -0.035);
-      const y = (chain === 0 ? -0.11 : 0.11) + (k % 2 ? 0.035 : -0.035);
-      const z = offset - 0.30 - k * 0.22;
+    const chainLength = omegaAsFifth ? 12 : 7;
+    for (let k = 0; k < chainLength; k++) {
+      const kink = isOmega && k >= 2 ? Math.sin(k * 1.35) * (omegaAsFifth ? 0.22 : 0.12) : 0;
+      const x = (omegaAsFifth ? 0 : (chain === 0 ? -0.13 : 0.13)) + kink + (k % 2 ? 0.035 : -0.035);
+      const y = (omegaAsFifth ? 0 : (chain === 0 ? -0.11 : 0.11)) + (k % 2 ? 0.035 : -0.035);
+      const z = offset - 0.30 - k * (omegaAsFifth ? 0.11 : 0.22);
       const p = [x, y, z];
       chainPts.push(p);
-      addLipidAtom(view, group, normal, p, "C", 0.075, type, isOmega ? "Polyunsaturated fatty-acid chain carbon" : "Hydrocarbon chain carbon");
-      addLipidBond(view, group, normal, prior, p, type, isOmega && k === 4 ? 0x00d7ef : 0x72889d);
+      const atomLabel = omegaAsFifth ? "Omega-3 fatty-acid chain carbon" : (isOmega ? "Polyunsaturated phospholipid tail carbon" : "Hydrocarbon chain carbon");
+      addLipidAtom(view, group, normal, p, "C", 0.075, type, atomLabel);
+      const highlightedBond = isOmega && k >= 2 && k % 2 === 0;
+      addLipidBond(view, group, normal, prior, p, type, highlightedBond ? 0x54e6ff : 0x72889d);
       prior = p;
     }
-    if (isOmega) addLipidBond(view, group, normal, chainPts[3], chainPts[4], type, 0x54e6ff);
   }
 }
 
@@ -399,7 +404,7 @@ function drawLnp() {
     const r = Math.sqrt(Math.max(0, 1 - y * y));
     const angle = i * golden;
     const normal = new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r);
-    createLipidMotif(lnpView, group, type, normal, i);
+    createLipidMotif(lnpView, group, type, normal, i, c.mode);
   });
   if (c.mode.endsWith("-cargo") && c.cargoIndex > 0) {
     const fatty = c.mode.startsWith("dha") ? "DHA" : "EPA";
@@ -534,7 +539,7 @@ function initialize() {
   lnpView = createViewer("lnpViewport", 12.8, info => {
     if (info.kind === "rnaCore") $("lnpSelectionInfo").textContent = "RNA-containing interior: schematic mRNA cargo. This does not specify a measured RNA packing state.";
     else if (info.lipidType) {
-      const labels = { ionizable: "Ionizable lipid", helper: "Helper phospholipid", cholesterol: "Cholesterol / sterol", peg: "PEG-lipid", omega3: "DHA/EPA-bearing phospholipid" };
+      const labels = { ionizable: "Ionizable lipid", helper: "Helper phospholipid", cholesterol: "Cholesterol / sterol", peg: "PEG-lipid", omega3: "Omega-3 lipid-associated component" };
       $("lnpSelectionInfo").textContent = (labels[info.lipidType] || info.lipidType) + " · " + (info.label || info.kind) + ". Simplified molecular motif; not exact atomic coordinates.";
     } else if (info.kind === "omegaCargo") $("lnpSelectionInfo").textContent = info.label + ". Displayed as a separate cargo motif, not a covalent modification of RNA.";
     else if (info.element) $("lnpSelectionInfo").textContent = "Element: " + info.element + (info.lipidType ? " · Component: " + info.lipidType : "") + ". Atoms and bonds are schematic.";
