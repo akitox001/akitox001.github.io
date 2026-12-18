@@ -49,7 +49,7 @@ function drawChart(){
 const canvas=$("measurementChart"),ctx=canvas.getContext("2d"),width=canvas.clientWidth||700,height=260,dpr=window.devicePixelRatio||1;
 canvas.width=width*dpr;canvas.height=height*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,height);
 const assay=$("chartAssay").value,subset=state.measurements.filter(m=>m.assay===assay);
-const palette=["#bd8966","#a7b89a","#9baec1","#c5b6a2","#a98caa","#c4a75e"];
+const palette=["#087f8c","#3685b5","#e47759","#5d6bb1","#76a98f","#c18b42"];
 if(!subset.length){$("chartEmpty").hidden=false;$("chartSummary").textContent="NO DATA TO SUMMARISE";return}
 const means=groups.filter(g=>state.enabledGroups.includes(g.id)).map(g=>({group:g,values:subset.filter(m=>m.group===g.id).map(m=>m.value)})).filter(x=>x.values.length).map(x=>({...x,mean:x.values.reduce((a,b)=>a+b,0)/x.values.length}));
 if(!means.length){$("chartEmpty").hidden=false;$("chartSummary").textContent="NO ENABLED GROUPS HAVE DATA";return}
@@ -57,10 +57,10 @@ $("chartEmpty").hidden=true;
 const left=58,right=width-18,top=18,bottom=height-48,plotH=bottom-top;
 const minVal=Math.min(0,...means.map(x=>x.mean)),maxVal=Math.max(0,...means.map(x=>x.mean)),range=(maxVal-minVal)||1;
 const yFor=v=>top+(maxVal-v)/range*plotH,zeroY=yFor(0);
-ctx.strokeStyle="rgba(226,215,191,.14)";ctx.lineWidth=1;ctx.font="10px monospace";ctx.fillStyle="#8b887e";
+ctx.strokeStyle="rgba(16,42,67,.14)";ctx.lineWidth=1;ctx.font="10px monospace";ctx.fillStyle="#60788a";
 for(let i=0;i<=4;i++){const v=maxVal-(range*i/4),y=yFor(v);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.textAlign="right";ctx.fillText(Number(v.toPrecision(3)).toString(),left-9,y+3)}
 const slot=(right-left)/means.length;
-means.forEach((item,i)=>{const y=yFor(item.mean),barTop=Math.min(y,zeroY),barH=Math.max(1,Math.abs(zeroY-y)),x=left+i*slot+slot*.2,w=slot*.58;ctx.fillStyle=palette[i%palette.length];ctx.fillRect(x,barTop,w,barH);ctx.fillStyle="#d9d2c3";ctx.textAlign="center";ctx.font="9px monospace";ctx.fillText(Number(item.mean.toPrecision(3)).toString(),x+w/2,Math.max(12,barTop-7));ctx.fillStyle="#8b887e";ctx.fillText(item.group.code,x+w/2,bottom+17);ctx.fillText("n="+item.values.length,x+w/2,bottom+31)});
+means.forEach((item,i)=>{const y=yFor(item.mean),barTop=Math.min(y,zeroY),barH=Math.max(1,Math.abs(zeroY-y)),x=left+i*slot+slot*.2,w=slot*.58;ctx.fillStyle=palette[i%palette.length];ctx.fillRect(x,barTop,w,barH);ctx.fillStyle="#102a43";ctx.textAlign="center";ctx.font="9px monospace";ctx.fillText(Number(item.mean.toPrecision(3)).toString(),x+w/2,Math.max(12,barTop-7));ctx.fillStyle="#60788a";ctx.fillText(item.group.code,x+w/2,bottom+17);ctx.fillText("n="+item.values.length,x+w/2,bottom+31)});
 ctx.textAlign="left";
 $("chartSummary").textContent=means.map(x=>x.group.code+" MEAN "+x.mean.toPrecision(4)+" ("+x.values.length+" ENTRIES)").join("  /  ");
 }
