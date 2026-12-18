@@ -25,7 +25,9 @@ function createViewer(viewportId, initialRadius, onPick) {
   scene.background = new THREE.Color(0x050a12);
   scene.fog = new THREE.Fog(0x050a12, 16, 35);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" }); }
+  catch (error) { viewport.innerHTML = '<div class="nm-3d-loading">WEBGL IS UNAVAILABLE IN THIS BROWSER / DEVICE</div>'; return null; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
   renderer.setClearColor(0x050a12, 1);
   viewport.innerHTML = "";
@@ -531,6 +533,7 @@ function wireMoleculeControls() {
 }
 function initialize() {
   loadState();
+  wireMoleculeControls();
   if (!window.THREE) {
     ["mrnaViewport", "lnpViewport"].forEach(id => { if ($(id)) $(id).innerHTML = '<div class="nm-3d-loading">THREE-D LIBRARY UNAVAILABLE — CHECK CONNECTION AND WEBGL SUPPORT</div>'; });
     return;
@@ -544,7 +547,6 @@ function initialize() {
     } else if (info.kind === "omegaCargo") $("lnpSelectionInfo").textContent = info.label + ". Displayed as a separate cargo motif, not a covalent modification of RNA.";
     else if (info.element) $("lnpSelectionInfo").textContent = "Element: " + info.element + (info.lipidType ? " · Component: " + info.lipidType : "") + ". Atoms and bonds are schematic.";
   });
-  wireMoleculeControls();
   renderRna();
   setOmegaMode();
   drawLnp();
