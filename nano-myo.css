@@ -37,7 +37,7 @@ body.nano-page{background-color:var(--nm-bg);background-image:linear-gradient(rg
 .nm-kicker i{width:8px;height:8px;border-radius:2px;background:#0a9ea5;box-shadow:0 0 0 4px rgba(10,158,165,.12)}
 .nm-index{font-size:9px;color:#087f8c}
 .nm-hero h1{font:800 clamp(64px,8vw,108px)/.9 var(--nm-sans);letter-spacing:-.085em;color:#102a43}
-.nm-hero h1 em{font:800 inherit;color:#087f8c;letter-spacing:-.09em}
+.nm-hero h1 em{font-family:var(--nm-sans);font-weight:800;font-style:normal;color:#087f8c;letter-spacing:-.09em}
 .nm-lede{font-size:15px;color:#526a7e;max-width:590px;margin:22px 0 24px;line-height:1.75}
 .nm-tags{gap:7px;font-size:8px}
 .nm-tags span{border:1px solid rgba(8,127,140,.2);background:#e1f2f3;color:#176b76;padding:7px 10px;border-radius:4px}
@@ -69,7 +69,7 @@ body.nano-page{background-color:var(--nm-bg);background-image:linear-gradient(rg
 .nm-section-head{margin-bottom:22px}
 .nm-eyebrow{font-size:8px;color:#087f8c}
 .nm-section-head h2{font:800 clamp(34px,4.6vw,51px)/1.03 var(--nm-sans);letter-spacing:-.065em;color:#102a43}
-.nm-section-head h2 em{font:800 inherit;color:#087f8c}
+.nm-section-head h2 em{font-family:var(--nm-sans);font-weight:800;font-style:normal;color:#087f8c}
 .nm-code{color:#7990a0}
 .nm-feature,.nm-brief-card{border:1px solid var(--nm-line);border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(16,42,67,.035)}
 .nm-feature-label{color:#087f8c;font-size:8px}
@@ -125,7 +125,7 @@ body.nano-page{background-color:var(--nm-bg);background-image:linear-gradient(rg
 .nm-reference a{color:#087f8c}
 .nm-end-note{border:1px solid #cddde5;border-radius:8px;background:linear-gradient(135deg,#e1f2f3,#f7fafc 55%,#eaf0f7);padding:42px}
 .nm-end-note h2{font:800 clamp(34px,4.5vw,52px)/1.05 var(--nm-sans);color:#102a43;letter-spacing:-.06em}
-.nm-end-note h2 em{font:800 inherit;color:#087f8c}
+.nm-end-note h2 em{font-family:var(--nm-sans);font-weight:800;font-style:normal;color:#087f8c}
 .nm-end-note>p:not(.nm-eyebrow){color:#526a7e}
 .nm-end-note a{color:#087f8c}
 .nm-footer{border-color:#d2dde4;color:#718596;background:#e9eff3;font-size:8px}
