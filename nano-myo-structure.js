@@ -430,7 +430,7 @@ function drawLnp() {
   $("readHelper").textContent = c.helper.toFixed(1) + "%";
   $("readChol").textContent = c.cholesterol.toFixed(1) + "%";
   $("readPeg").textContent = c.peg.toFixed(1) + "%";
-  $("readOmega").textContent = c.omega.toFixed(1) + (c.mode.endsWith("-cargo") ? " / cargo" : "%");
+  $("readOmega").textContent = c.mode.endsWith("-cargo") ? c.cargoIndex.toFixed(1) + " index" : c.omega.toFixed(1) + "%";
   $("readUnits").textContent = species.length;
   $("omegaShareValue").textContent = Number($("omegaShare").value).toFixed(1) + (c.mode.endsWith("-cargo") ? " index" : "%");
   updateOmegaDescription(c);
@@ -518,7 +518,9 @@ function wireMoleculeControls() {
   $("lnpFullscreen").addEventListener("click", () => lnpView && lnpView.fullscreen());
   ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"].forEach(id => $(id).addEventListener("input", () => {
     const sum = ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"].reduce((a, x) => a + Math.max(0, Number($(x).value) || 0), 0);
-    $("compositionTotal").textContent = sum.toFixed(1) + "%";
+    const mode = $("omegaMode").value;
+    const addOn = (mode === "dha-fifth" || mode === "epa-fifth") ? (Number($("omegaShare").value) || 0) : 0;
+    $("compositionTotal").textContent = (sum + addOn).toFixed(1) + "%";
   }));
   $("normalizeComposition").addEventListener("click", normalizeBaseComposition);
   $("omegaMode").addEventListener("change", () => { setOmegaMode(); drawLnp(); });
