@@ -410,3 +410,13 @@ body.nano-page{background:#05070b;color:#e8f0f7;font:16px/1.65 var(--nm-sans);ba
 .nm-molecule-research-links a:hover{text-decoration:underline}
 @media(max-width:1000px){.nm-molecule-grid,.nm-lnp-grid{grid-template-columns:1fr}.nm-molecule-control{display:grid;grid-template-columns:1fr 1fr}.nm-control-heading,.nm-caution-mini,.nm-base-tools,.nm-metric-grid,.nm-selected-info{grid-column:1/-1}.nm-molecule-control>.nm-field{grid-column:1/-1}.nm-molecule-control .nm-seq-actions{grid-column:1/-1}.nm-3d-viewport{height:420px}}
 @media(max-width:650px){.nm-molecule-head{align-items:flex-start;flex-direction:column}.nm-molecule-head h2{font-size:41px}.nm-molecule-index{text-align:left;min-width:0}.nm-3d-viewport{height:350px}.nm-3d-viewport-large{height:390px}.nm-molecule-control{display:flex}.nm-viewer-tools span{width:100%;margin:3px 0 0}.nm-composition-row{grid-template-columns:minmax(0,1fr) 70px 35px}.nm-metric-grid{grid-template-columns:repeat(3,1fr)}}
+
+
+.nm-omega-literature{margin-top:15px;padding:19px 21px;border:1px solid rgba(183,243,107,.26);border-left:3px solid #b7f36b;background:linear-gradient(115deg,rgba(183,243,107,.065),rgba(11,16,24,.96) 60%)}
+.nm-omega-literature-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nm-omega-literature-head span{font:9px var(--nm-mono);letter-spacing:.1em;color:#d5efbd}
+.nm-omega-literature-head b{font:8px var(--nm-mono);letter-spacing:.08em;color:#ffbd85}
+.nm-omega-literature h3{font:600 18px/1.4 var(--nm-sans);color:#eaf4ff;margin:13px 0 8px}
+.nm-omega-literature p{font-size:12px;line-height:1.75;color:#aebdcc;margin:0 0 10px}
+.nm-omega-literature a{font:9px var(--nm-mono);letter-spacing:.08em;color:#b7f36b}
+.nm-omega-literature a:hover{text-decoration:underline}
