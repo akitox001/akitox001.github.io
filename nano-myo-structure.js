@@ -152,10 +152,14 @@ function createViewer(viewportId, initialRadius, onPick) {
   };
 }
 
-function nucleotideRegion(i, n) {
+function nucleotideRegion(i, seq) {
+  const n = seq.length;
+  const tailLength = Math.min(12, Math.floor(n * 0.12));
   if (i < Math.min(18, Math.floor(n * 0.18))) return "5′ UTR / illustrative";
   if (i < Math.floor(n * 0.72)) return "Coding region / illustrative";
-  if (i >= n - Math.min(12, Math.floor(n * 0.12))) return "Poly(A)-rich tail / illustrative";
+  if (i >= n - tailLength) {
+    return /^A+$/.test(seq.slice(n - tailLength)) ? "Poly(A)-rich tail / illustrative" : "3′ terminal region / not poly(A)-verified";
+  }
   return "3′ UTR / illustrative";
 }
 function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
@@ -176,7 +180,7 @@ function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
     const sugar = p.clone().add(tangent.clone().multiplyScalar(0.14 * scale));
     const base = p.clone().add(radial.multiplyScalar(0.42 * scale)).add(tangent.clone().multiplyScalar(0.13 * scale));
     positions.push({ phosphate, sugar, base });
-    const info = { ntIndex: i, base: text[i], region: nucleotideRegion(i, n), kind: "nucleotide" };
+    const info = { ntIndex: i, base: text[i], region: nucleotideRegion(i, text), kind: "nucleotide" };
     view.addAtom(group, phosphate, "P", 0.105 * scale, { ...info, part: "phosphate" });
     view.addAtom(group, sugar, "C", 0.09 * scale, { ...info, part: "ribose" });
     const baseMesh = new THREE.Mesh(new THREE.SphereGeometry(0.125 * scale, 12, 10), view.addMaterial(BASES[text[i]]));
@@ -207,7 +211,7 @@ function updateRnaSelection(info) {
   selectedIndex = info.ntIndex;
   const b = sequence[selectedIndex];
   $("selectedBase").textContent = "#" + String(selectedIndex + 1).padStart(3, "0") + " / " + b;
-  $("rnaRegion").textContent = nucleotideRegion(selectedIndex, sequence.length);
+  $("rnaRegion").textContent = nucleotideRegion(selectedIndex, sequence);
   $("mrnaSelectionInfo").textContent = "Nucleotide " + (selectedIndex + 1) + " of " + sequence.length + " · " + b + " · " + nucleotideRegion(selectedIndex, sequence.length) + ". Select a replacement base or insert/remove a nucleotide.";
 }
 function renderRna() {
@@ -547,6 +551,7 @@ function initialize() {
       const labels = { ionizable: "Ionizable lipid", helper: "Helper phospholipid", cholesterol: "Cholesterol / sterol", peg: "PEG-lipid", omega3: "Omega-3 lipid-associated component" };
       $("lnpSelectionInfo").textContent = (labels[info.lipidType] || info.lipidType) + " · " + (info.label || info.kind) + ". Simplified molecular motif; not exact atomic coordinates.";
     } else if (info.kind === "omegaCargo") $("lnpSelectionInfo").textContent = info.label + ". Displayed as a separate cargo motif, not a covalent modification of RNA.";
+    else if (Number.isInteger(info.ntIndex)) $("lnpSelectionInfo").textContent = "RNA payload · nucleotide " + (info.ntIndex + 1) + " / " + info.base + " · " + info.element + " atom. The transcript is shown as a schematic single strand.";
     else if (info.element) $("lnpSelectionInfo").textContent = "Element: " + info.element + (info.lipidType ? " · Component: " + info.lipidType : "") + ". Atoms and bonds are schematic.";
   });
   renderRna();
