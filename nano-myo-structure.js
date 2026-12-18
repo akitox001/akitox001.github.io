@@ -1,0 +1,539 @@
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const KEY = "nmy-molecular-workbench-v1";
+const DEFAULT_RNA = "GGGAAUUGUACUAAGGAGGUACCAUGGCUACUGAUGGCUACUACUGGACCUAACGUGGAGCUAAGCUUACCGUGACCAUCGUGGCUAAGGACCUAUGCUAACAAAAAAAAAAAA";
+const BASES = { A: 0x00d7ef, U: 0xff8d6b, G: 0xa99aff, C: 0xb7f36b };
+const ELEMENTS = { C: 0xc1cad4, O: 0xff625f, N: 0x5b9dff, P: 0xffc857 };
+let sequence = DEFAULT_RNA;
+let selectedIndex = 0;
+let mrnaView = null;
+let lnpView = null;
+let currentComposition = null;
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function cleanSequence(v) { return String(v || "").toUpperCase().replace(/T/g, "U").replace(/[^ACGU]/g, ""); }
+function elementMaterial(color) { return new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.1 }); }
+
+function createViewer(viewportId, initialRadius, onPick) {
+  const viewport = $(viewportId);
+  if (!viewport || !window.THREE) {
+    if (viewport) viewport.innerHTML = '<div class="nm-3d-loading">3D RENDERER UNAVAILABLE — ENABLE WEBGL / NETWORK ACCESS</div>';
+    return null;
+  }
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x050a12);
+  scene.fog = new THREE.Fog(0x050a12, 16, 35);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.setClearColor(0x050a12, 1);
+  viewport.innerHTML = "";
+  viewport.appendChild(renderer.domElement);
+  const ambient = new THREE.AmbientLight(0x9db7d5, 0.85);
+  const key = new THREE.DirectionalLight(0xd9f7ff, 1.8);
+  key.position.set(5, 7, 9);
+  const fill = new THREE.PointLight(0x00bcd4, 1.1, 30);
+  fill.position.set(-7, -3, -5);
+  const rim = new THREE.PointLight(0x8877ff, 0.9, 24);
+  rim.position.set(3, 2, -8);
+  scene.add(ambient, key, fill, rim);
+  let currentGroup = new THREE.Group();
+  scene.add(currentGroup);
+  let theta = 0.5, phi = 1.28, radius = initialRadius;
+  let dragging = false, downX = 0, downY = 0, lastX = 0, lastY = 0, moved = false;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const materialCache = new Map();
+  const geometry = new THREE.SphereGeometry(1, 10, 8);
+  const cylinderGeometry = new THREE.CylinderGeometry(1, 1, 1, 7, 1, false);
+  const getMaterial = (color) => {
+    if (!materialCache.has(color)) materialCache.set(color, elementMaterial(color));
+    return materialCache.get(color);
+  };
+  function resize() {
+    const w = Math.max(1, viewport.clientWidth);
+    const h = Math.max(1, viewport.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  function updateCamera() {
+    camera.position.set(
+      radius * Math.sin(phi) * Math.sin(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.cos(theta)
+    );
+    camera.lookAt(0, 0, 0);
+  }
+  function setGroup(group) {
+    scene.remove(currentGroup);
+    currentGroup.traverse((obj) => {
+      if (obj.geometry && obj.geometry !== geometry && obj.geometry !== cylinderGeometry) obj.geometry.dispose();
+    });
+    currentGroup = group;
+    scene.add(currentGroup);
+  }
+  function addAtom(group, pos, element, size, info = {}) {
+    const mesh = new THREE.Mesh(geometry, getMaterial(ELEMENTS[element] || 0xffffff));
+    mesh.position.copy(pos);
+    mesh.scale.setScalar(size);
+    mesh.userData = { ...info, element };
+    group.add(mesh);
+    return mesh;
+  }
+  function addBond(group, a, b, color = 0x647b91, thickness = 0.025, info = {}) {
+    const delta = new THREE.Vector3().subVectors(b, a);
+    const length = delta.length();
+    if (length < 0.001) return null;
+    const mesh = new THREE.Mesh(cylinderGeometry, getMaterial(color));
+    mesh.position.copy(a).add(b).multiplyScalar(0.5);
+    mesh.scale.set(thickness, length, thickness);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
+    mesh.userData = { ...info, kind: "bond" };
+    group.add(mesh);
+    return mesh;
+  }
+  function handlePointerDown(e) {
+    dragging = true; moved = false;
+    downX = lastX = e.clientX; downY = lastY = e.clientY;
+    if (renderer.domElement.setPointerCapture) renderer.domElement.setPointerCapture(e.pointerId);
+  }
+  function handlePointerMove(e) {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 4) moved = true;
+    theta -= dx * 0.008;
+    phi = clamp(phi + dy * 0.008, 0.12, Math.PI - 0.12);
+    lastX = e.clientX; lastY = e.clientY;
+    updateCamera();
+  }
+  function handlePointerUp(e) {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(currentGroup.children, true);
+      const hit = hits.find(x => x.object.userData && Object.keys(x.object.userData).length);
+      if (hit && onPick) onPick(hit.object.userData, hit.object);
+    }
+  }
+  renderer.domElement.addEventListener("pointerdown", handlePointerDown);
+  renderer.domElement.addEventListener("pointermove", handlePointerMove);
+  renderer.domElement.addEventListener("pointerup", handlePointerUp);
+  renderer.domElement.addEventListener("pointercancel", handlePointerUp);
+  renderer.domElement.addEventListener("wheel", e => {
+    e.preventDefault();
+    radius = clamp(radius * (e.deltaY > 0 ? 1.09 : 0.92), 4.5, 25);
+    updateCamera();
+  }, { passive: false });
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(viewport);
+  else window.addEventListener("resize", resize);
+  resize(); updateCamera();
+  const animate = () => {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  };
+  animate();
+  return {
+    scene,
+    get group() { return currentGroup; },
+    setGroup,
+    addAtom,
+    addBond,
+    reset() { theta = 0.5; phi = 1.28; radius = initialRadius; updateCamera(); },
+    fullscreen() { if (viewport.requestFullscreen) viewport.requestFullscreen(); },
+    addMaterial: getMaterial
+  };
+}
+
+function nucleotideRegion(i, n) {
+  if (i < Math.min(18, Math.floor(n * 0.18))) return "5′ UTR / illustrative";
+  if (i < Math.floor(n * 0.72)) return "Coding region / illustrative";
+  if (i >= n - Math.min(12, Math.floor(n * 0.12))) return "Poly(A)-rich tail / illustrative";
+  return "3′ UTR / illustrative";
+}
+function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
+  const group = new THREE.Group();
+  const text = maxN > 0 ? seq.slice(0, maxN) : seq;
+  const n = text.length;
+  if (!n) return group;
+  const positions = [];
+  const centerY = (n - 1) * 0.5;
+  for (let i = 0; i < n; i++) {
+    const angle = i * 0.36;
+    const y = (centerY - i) * 0.075;
+    const radius = (1.15 + 0.18 * Math.sin(i * 0.11)) * scale;
+    const p = new THREE.Vector3(Math.cos(angle) * radius, y * scale, Math.sin(angle) * radius);
+    const tangent = new THREE.Vector3(-Math.sin(angle), 0, Math.cos(angle)).normalize();
+    const radial = new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle)).normalize();
+    const phosphate = p.clone().add(tangent.clone().multiplyScalar(-0.16 * scale));
+    const sugar = p.clone().add(tangent.clone().multiplyScalar(0.14 * scale));
+    const base = p.clone().add(radial.multiplyScalar(0.42 * scale)).add(tangent.clone().multiplyScalar(0.13 * scale));
+    positions.push({ phosphate, sugar, base });
+    const info = { ntIndex: i, base: text[i], region: nucleotideRegion(i, n), kind: "nucleotide" };
+    view.addAtom(group, phosphate, "P", 0.105 * scale, { ...info, part: "phosphate" });
+    view.addAtom(group, sugar, "C", 0.09 * scale, { ...info, part: "ribose" });
+    const baseMesh = new THREE.Mesh(new THREE.SphereGeometry(0.125 * scale, 12, 10), view.addMaterial(BASES[text[i]]));
+    baseMesh.position.copy(base);
+    baseMesh.userData = { ...info, part: "base", selectable: clickable };
+    group.add(baseMesh);
+    view.addBond(group, phosphate, sugar, 0xb6c6d6, 0.022 * scale, info);
+    view.addBond(group, sugar, base, 0x6a7c8f, 0.018 * scale, info);
+    if (i > 0) view.addBond(group, positions[i - 1].sugar, phosphate, 0x758aa0, 0.021 * scale, info);
+  }
+  const capPosition = positions[0].phosphate.clone().add(new THREE.Vector3(-0.22 * scale, 0.28 * scale, 0));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.19 * scale, 14, 10), view.addMaterial(0xffc857));
+  cap.position.copy(capPosition);
+  cap.userData = { kind: "cap", name: "5′ cap (schematic)", element: "CAP" };
+  group.add(cap);
+  const tailPosition = positions[n - 1].base.clone();
+  const tailMarker = new THREE.Mesh(new THREE.SphereGeometry(0.15 * scale, 12, 8), view.addMaterial(0xb7f36b));
+  tailMarker.position.copy(tailPosition);
+  tailMarker.userData = { kind: "polyA", name: "3′ end / poly(A)-rich region (schematic)" };
+  group.add(tailMarker);
+  return group;
+}
+function updateRnaSelection(info) {
+  if (!info || !Number.isInteger(info.ntIndex)) {
+    $("mrnaSelectionInfo").textContent = info && info.kind === "cap" ? "5′ cap: a separate transcript feature, not a nucleotide base." : "3′ end marker: the poly(A)-rich region is represented schematically.";
+    return;
+  }
+  selectedIndex = info.ntIndex;
+  const b = sequence[selectedIndex];
+  $("selectedBase").textContent = "#" + String(selectedIndex + 1).padStart(3, "0") + " / " + b;
+  $("rnaRegion").textContent = nucleotideRegion(selectedIndex, sequence.length);
+  $("mrnaSelectionInfo").textContent = "Nucleotide " + (selectedIndex + 1) + " of " + sequence.length + " · " + b + " · " + nucleotideRegion(selectedIndex, sequence.length) + ". Select a replacement base or insert/remove a nucleotide.";
+}
+function renderRna() {
+  if (!mrnaView) return;
+  const group = makeRnaGroup(mrnaView, sequence, 1, 0, true);
+  mrnaView.setGroup(group);
+  const counts = { A: 0, U: 0, G: 0, C: 0 };
+  for (const b of sequence) counts[b]++;
+  const gc = sequence.length ? ((counts.G + counts.C) / sequence.length * 100) : 0;
+  $("rnaLength").textContent = sequence.length + " nt";
+  $("rnaGC").textContent = gc.toFixed(1) + "%";
+  $("mrnaStatus").textContent = "EDITED / MODEL ONLY";
+  updateRnaSelection({ ntIndex: clamp(selectedIndex, 0, sequence.length - 1) });
+}
+function applySequenceFromEditor() {
+  const seq = cleanSequence($("mrnaSequence").value);
+  if (seq.length < 12 || seq.length > 300) {
+    $("mrnaSelectionInfo").textContent = "Sequence must contain 12–300 valid RNA nucleotides (A, U, G, C).";
+    return;
+  }
+  sequence = seq;
+  $("mrnaSequence").value = sequence;
+  selectedIndex = clamp(selectedIndex, 0, sequence.length - 1);
+  renderRna(); saveState();
+}
+function saveState() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      sequence,
+      lipidInputs: ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio", "omegaMode", "omegaShare"].reduce((a, id) => { a[id] = $(id).value; return a; }, {})
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved.sequence === "string") sequence = cleanSequence(saved.sequence) || DEFAULT_RNA;
+    if (saved && saved.lipidInputs) Object.keys(saved.lipidInputs).forEach(id => { if ($(id)) $(id).value = saved.lipidInputs[id]; });
+  } catch (e) {}
+  $("mrnaSequence").value = sequence;
+}
+
+function localPoint(normal, x, y, z) {
+  const n = normal.clone().normalize();
+  const reference = Math.abs(n.y) > 0.88 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+  const t = new THREE.Vector3().crossVectors(reference, n).normalize();
+  const b = new THREE.Vector3().crossVectors(n, t).normalize();
+  return t.multiplyScalar(x).add(b.multiplyScalar(y)).add(n.multiplyScalar(z));
+}
+function addLipidAtom(view, group, normal, loc, el, radius, type, label) {
+  const pos = localPoint(normal, loc[0], loc[1], loc[2]);
+  return view.addAtom(group, pos, el, radius, { kind: "lipidAtom", lipidType: type, label: label || type });
+}
+function addLipidBond(view, group, normal, a, b, type, color = 0x77899a) {
+  return view.addBond(group, localPoint(normal, ...a), localPoint(normal, ...b), color, 0.026, { kind: "lipidBond", lipidType: type });
+}
+function createLipidMotif(view, group, type, normal, id) {
+  const offset = 3.65;
+  if (type === "cholesterol") {
+    const rings = [-0.34, -0.08, 0.18];
+    let previous = null;
+    rings.forEach((cx, ringIndex) => {
+      const pts = [];
+      for (let k = 0; k < 6; k++) {
+        const angle = (Math.PI / 3) * k + Math.PI / 6;
+        const p = [cx + Math.cos(angle) * 0.19, Math.sin(angle) * 0.18, offset - ringIndex * 0.08];
+        pts.push(p);
+        addLipidAtom(view, group, normal, p, "C", 0.09, type, "Cholesterol carbon ring");
+      }
+      for (let k = 0; k < 6; k++) addLipidBond(view, group, normal, pts[k], pts[(k + 1) % 6], type, 0x9d8cff);
+      if (previous) addLipidBond(view, group, normal, previous, pts[0], type, 0x9d8cff);
+      previous = pts[3];
+    });
+    for (let i = 0; i < 3; i++) {
+      const p1 = [-0.34 + i * 0.18, 0.2, offset - 0.2 - i * 0.14];
+      const p2 = [-0.3 + i * 0.18, 0.28, offset - 0.4 - i * 0.14];
+      addLipidAtom(view, group, normal, p2, "C", 0.075, type, "Cholesterol side chain");
+      addLipidBond(view, group, normal, p1, p2, type, 0x9d8cff);
+    }
+    return;
+  }
+
+  const isPeg = type === "peg";
+  const isOmega = type === "omega3";
+  const isIon = type === "ionizable";
+  const head = isIon ? [
+    ["N", [0, 0, offset + 0.10]], ["C", [0.18, 0.04, offset - 0.05]],
+    ["O", [-0.17, 0.05, offset - 0.03]], ["C", [0, -0.18, offset - 0.10]]
+  ] : [
+    ["P", [0, 0, offset + 0.12]], ["O", [0.17, 0, offset + 0.06]],
+    ["O", [-0.16, 0.02, offset + 0.04]], ["N", [0, 0.17, offset - 0.02]],
+    ["C", [0, -0.15, offset - 0.16]]
+  ];
+  head.forEach(([el, p]) => addLipidAtom(view, group, normal, p, el, el === "P" ? 0.13 : 0.09, type, isIon ? "Ionizable lipid headgroup" : "Phospholipid headgroup"));
+  for (let i = 0; i < head.length - 1; i++) addLipidBond(view, group, normal, head[i][1], head[i + 1][1], type);
+  if (isPeg) {
+    let prior = head[0][1];
+    for (let k = 0; k < 7; k++) {
+      const p = [0.04 * Math.sin(k * 0.9), 0.02 * Math.cos(k * 0.8), offset + 0.27 + k * 0.16];
+      const el = k % 2 ? "O" : "C";
+      addLipidAtom(view, group, normal, p, el, 0.075, type, "PEG polymer repeat");
+      addLipidBond(view, group, normal, prior, p, type, 0xff9b70);
+      prior = p;
+    }
+  }
+  const chainCount = isIon ? 2 : 2;
+  for (let chain = 0; chain < chainCount; chain++) {
+    let prior = head[head.length - 1][1];
+    const chainPts = [];
+    for (let k = 0; k < 7; k++) {
+      const kink = isOmega && k >= 3 ? (k % 2 ? 0.12 : -0.10) : 0;
+      const x = (chain === 0 ? -0.13 : 0.13) + kink + (k % 2 ? 0.035 : -0.035);
+      const y = (chain === 0 ? -0.11 : 0.11) + (k % 2 ? 0.035 : -0.035);
+      const z = offset - 0.30 - k * 0.22;
+      const p = [x, y, z];
+      chainPts.push(p);
+      addLipidAtom(view, group, normal, p, "C", 0.075, type, isOmega ? "Polyunsaturated fatty-acid chain carbon" : "Hydrocarbon chain carbon");
+      addLipidBond(view, group, normal, prior, p, type, isOmega && k === 4 ? 0x00d7ef : 0x72889d);
+      prior = p;
+    }
+    if (isOmega) addLipidBond(view, group, normal, chainPts[3], chainPts[4], type, 0x54e6ff);
+  }
+}
+
+function computeComposition() {
+  const raw = {
+    ionizable: Math.max(0, Number($("ionizableRatio").value) || 0),
+    helper: Math.max(0, Number($("helperRatio").value) || 0),
+    cholesterol: Math.max(0, Number($("cholesterolRatio").value) || 0),
+    peg: Math.max(0, Number($("pegRatio").value) || 0)
+  };
+  const mode = $("omegaMode").value;
+  const amount = clamp(Number($("omegaShare").value) || 0, 0, 10);
+  let omega = 0;
+  if (mode === "dha-phospholipid" || mode === "epa-phospholipid") {
+    omega = Math.min(amount, raw.helper);
+    raw.helper = Math.max(0, raw.helper - omega);
+  }
+  const sum = raw.ionizable + raw.helper + raw.cholesterol + raw.peg + omega;
+  $("compositionTotal").textContent = sum.toFixed(1) + "%";
+  if (sum <= 0) return null;
+  const scale = 100 / sum;
+  return {
+    ionizable: raw.ionizable * scale,
+    helper: raw.helper * scale,
+    cholesterol: raw.cholesterol * scale,
+    peg: raw.peg * scale,
+    omega: omega * scale,
+    mode,
+    cargoIndex: mode.endsWith("-cargo") ? amount : 0
+  };
+}
+function compositionSpecies(c) {
+  const s = [
+    { type: "ionizable", ratio: c.ionizable },
+    { type: "helper", ratio: c.helper },
+    { type: "cholesterol", ratio: c.cholesterol },
+    { type: "peg", ratio: c.peg },
+    { type: "omega3", ratio: c.omega }
+  ];
+  const totalUnits = 44;
+  const counts = s.map(x => Math.floor(totalUnits * x.ratio / 100));
+  let remainder = totalUnits - counts.reduce((a, b) => a + b, 0);
+  const order = s.map((x, i) => ({ i, frac: totalUnits * x.ratio / 100 - counts[i] })).sort((a, b) => b.frac - a.frac);
+  for (let i = 0; i < remainder; i++) counts[order[i % order.length].i]++;
+  return s.flatMap((x, i) => Array(counts[i]).fill(x.type));
+}
+function drawLnp() {
+  if (!lnpView) return;
+  const c = computeComposition();
+  if (!c) {
+    $("lnpSelectionInfo").textContent = "Composition total must be greater than zero.";
+    return;
+  }
+  currentComposition = c;
+  const group = new THREE.Group();
+  const core = new THREE.Mesh(
+    new THREE.SphereGeometry(1.45, 28, 20),
+    new THREE.MeshPhysicalMaterial({ color: 0x123a55, transparent: true, opacity: 0.10, roughness: 0.25, metalness: 0.1, wireframe: true })
+  );
+  core.userData = { kind: "rnaCore", name: "RNA-containing interior (schematic)" };
+  group.add(core);
+  const rna = makeRnaGroup(lnpView, sequence, 0.38, Math.min(58, sequence.length), false);
+  group.add(rna);
+  const species = compositionSpecies(c);
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  species.forEach((type, i) => {
+    const y = 1 - (2 * (i + 0.5)) / species.length;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const angle = i * golden;
+    const normal = new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r);
+    createLipidMotif(lnpView, group, type, normal, i);
+  });
+  if (c.mode.endsWith("-cargo") && c.cargoIndex > 0) {
+    const fatty = c.mode.startsWith("dha") ? "DHA" : "EPA";
+    const count = Math.max(1, Math.round(c.cargoIndex * 1.2));
+    for (let i = 0; i < count; i++) {
+      const angle = i * 2.4, y = 1 - 2 * (i + .5) / count, rr = Math.sqrt(Math.max(0, 1 - y * y));
+      const n = new THREE.Vector3(Math.cos(angle) * rr, y, Math.sin(angle) * rr);
+      let prev = null;
+      for (let k = 0; k < 8; k++) {
+        const pos = n.clone().multiplyScalar(0.8 + k * 0.10).add(new THREE.Vector3(Math.sin(k * .9 + i) * .12, Math.cos(k * .7 + i) * .1, 0));
+        const atom = lnpView.addAtom(group, pos, "C", 0.07, { kind: "omegaCargo", lipidType: fatty, label: fatty + " fatty-acid cargo motif" });
+        if (prev) lnpView.addBond(group, prev.position, atom.position, 0x83c7eb, .02, { kind: "omegaCargoBond", lipidType: fatty });
+        prev = atom;
+      }
+      const endO = lnpView.addAtom(group, prev.position.clone().add(new THREE.Vector3(.08, .02, .02)), "O", .085, { kind: "omegaCargo", lipidType: fatty, label: fatty + " carboxyl oxygen" });
+      lnpView.addBond(group, prev.position, endO.position, 0x83c7eb, .02, { kind: "omegaCargoBond", lipidType: fatty });
+    }
+  }
+  lnpView.setGroup(group);
+  $("readIon").textContent = c.ionizable.toFixed(1) + "%";
+  $("readHelper").textContent = c.helper.toFixed(1) + "%";
+  $("readChol").textContent = c.cholesterol.toFixed(1) + "%";
+  $("readPeg").textContent = c.peg.toFixed(1) + "%";
+  $("readOmega").textContent = c.omega.toFixed(1) + (c.mode.endsWith("-cargo") ? " / cargo" : "%");
+  $("readUnits").textContent = species.length;
+  $("omegaShareValue").textContent = Number($("omegaShare").value).toFixed(1) + (c.mode.endsWith("-cargo") ? " index" : "%");
+  updateOmegaDescription(c);
+  saveState();
+}
+function updateOmegaDescription(c) {
+  const mode = $("omegaMode").value;
+  const label = $("omegaShareLabel");
+  if (mode.endsWith("-cargo")) {
+    label.firstChild.textContent = "CO-ENCAPSULATED CARGO DISPLAY INDEX / NOT MOL %";
+    $("omegaExplanation").textContent = mode.startsWith("dha")
+      ? "DHA is displayed as a separate co-encapsulated cargo motif inside the particle. It is not connected to the mRNA backbone. The slider is a visual loading index, not a measured cargo ratio."
+      : "EPA is displayed as a separate co-encapsulated cargo motif inside the particle. It is not connected to the mRNA backbone. The slider is a visual loading index, not a measured cargo ratio.";
+  } else if (mode.endsWith("-phospholipid")) {
+    label.firstChild.textContent = "OMEGA-3 PHOSPHOLIPID SHARE / REPLACES HELPER LIPID";
+    $("omegaExplanation").textContent = mode.startsWith("dha")
+      ? "DHA-containing phospholipid is shown as a hypothetical helper-lipid replacement. DHA is represented in a phospholipid tail, not inserted into the mRNA sequence. Food/LNP compatibility and effects are unvalidated."
+      : "EPA-containing phospholipid is shown as a hypothetical helper-lipid replacement. EPA is represented in a phospholipid tail, not inserted into the mRNA sequence. Food/LNP compatibility and effects are unvalidated.";
+  } else {
+    label.firstChild.textContent = "OMEGA-3 PHOSPHOLIPID SHARE / REPLACES HELPER LIPID";
+    $("omegaExplanation").textContent = "No omega-3 component is included in this reference view.";
+  }
+}
+function normalizeBaseComposition() {
+  const ids = ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"];
+  const vals = ids.map(id => Math.max(0, Number($(id).value) || 0));
+  const sum = vals.reduce((a, b) => a + b, 0);
+  if (sum <= 0) return;
+  ids.forEach((id, i) => { $(id).value = (vals[i] * 100 / sum).toFixed(1); });
+  drawLnp();
+}
+function setOmegaMode() {
+  const mode = $("omegaMode").value;
+  $("omegaShare").max = mode === "dha-phospholipid" || mode === "epa-phospholipid" ? 10 : 10;
+  if (mode === "none") $("omegaShare").value = 0;
+  updateOmegaDescription(computeComposition());
+}
+function addOmega(delta) {
+  if ($("omegaMode").value === "none" && delta > 0) $("omegaMode").value = "dha-phospholipid";
+  if ($("omegaMode").value === "none") return;
+  $("omegaShare").value = clamp((Number($("omegaShare").value) || 0) + delta, 0, 10);
+  updateOmegaDescription(computeComposition());
+  drawLnp();
+}
+function wireMoleculeControls() {
+  $("applySequence").addEventListener("click", applySequenceFromEditor);
+  $("resetSequence").addEventListener("click", () => { sequence = DEFAULT_RNA; selectedIndex = 0; $("mrnaSequence").value = sequence; renderRna(); saveState(); });
+  document.querySelectorAll(".nm-base-buttons button").forEach(button => button.addEventListener("click", () => {
+    const base = button.dataset.base;
+    const chars = sequence.split("");
+    chars[selectedIndex] = base;
+    sequence = chars.join("");
+    $("mrnaSequence").value = sequence;
+    renderRna(); saveState();
+  }));
+  $("insertBase").addEventListener("click", () => {
+    if (sequence.length >= 300) return;
+    const chars = sequence.split("");
+    chars.splice(selectedIndex + 1, 0, "U");
+    sequence = chars.join("");
+    selectedIndex = Math.min(selectedIndex + 1, sequence.length - 1);
+    $("mrnaSequence").value = sequence;
+    renderRna(); saveState();
+  });
+  $("removeBase").addEventListener("click", () => {
+    if (sequence.length <= 12) return;
+    const chars = sequence.split("");
+    chars.splice(selectedIndex, 1);
+    sequence = chars.join("");
+    selectedIndex = clamp(selectedIndex, 0, sequence.length - 1);
+    $("mrnaSequence").value = sequence;
+    renderRna(); saveState();
+  });
+  $("mrnaResetView").addEventListener("click", () => mrnaView && mrnaView.reset());
+  $("lnpResetView").addEventListener("click", () => lnpView && lnpView.reset());
+  $("mrnaFullscreen").addEventListener("click", () => mrnaView && mrnaView.fullscreen());
+  $("lnpFullscreen").addEventListener("click", () => lnpView && lnpView.fullscreen());
+  ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"].forEach(id => $(id).addEventListener("input", () => {
+    const sum = ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"].reduce((a, x) => a + Math.max(0, Number($(x).value) || 0), 0);
+    $("compositionTotal").textContent = sum.toFixed(1) + "%";
+  }));
+  $("normalizeComposition").addEventListener("click", normalizeBaseComposition);
+  $("omegaMode").addEventListener("change", () => { setOmegaMode(); drawLnp(); });
+  $("omegaShare").addEventListener("input", () => { updateOmegaDescription(computeComposition()); $("omegaShareValue").textContent = Number($("omegaShare").value).toFixed(1) + ($("omegaMode").value.endsWith("-cargo") ? " index" : "%"); });
+  $("addOmega").addEventListener("click", () => addOmega(1));
+  $("removeOmega").addEventListener("click", () => addOmega(-1));
+  $("applyLnpComposition").addEventListener("click", drawLnp);
+  $("resetLnpComposition").addEventListener("click", () => {
+    $("ionizableRatio").value = 50; $("helperRatio").value = 10; $("cholesterolRatio").value = 38.5; $("pegRatio").value = 1.5;
+    $("omegaMode").value = "none"; $("omegaShare").value = 0; $("compositionTotal").textContent = "100.0%"; drawLnp();
+  });
+}
+function initialize() {
+  loadState();
+  if (!window.THREE) {
+    ["mrnaViewport", "lnpViewport"].forEach(id => { if ($(id)) $(id).innerHTML = '<div class="nm-3d-loading">THREE-D LIBRARY UNAVAILABLE — CHECK CONNECTION AND WEBGL SUPPORT</div>'; });
+    return;
+  }
+  mrnaView = createViewer("mrnaViewport", 12.5, info => updateRnaSelection(info));
+  lnpView = createViewer("lnpViewport", 12.8, info => {
+    if (info.kind === "rnaCore") $("lnpSelectionInfo").textContent = "RNA-containing interior: schematic mRNA cargo. This does not specify a measured RNA packing state.";
+    else if (info.lipidType) {
+      const labels = { ionizable: "Ionizable lipid", helper: "Helper phospholipid", cholesterol: "Cholesterol / sterol", peg: "PEG-lipid", omega3: "DHA/EPA-bearing phospholipid" };
+      $("lnpSelectionInfo").textContent = (labels[info.lipidType] || info.lipidType) + " · " + (info.label || info.kind) + ". Simplified molecular motif; not exact atomic coordinates.";
+    } else if (info.kind === "omegaCargo") $("lnpSelectionInfo").textContent = info.label + ". Displayed as a separate cargo motif, not a covalent modification of RNA.";
+    else if (info.element) $("lnpSelectionInfo").textContent = "Element: " + info.element + (info.lipidType ? " · Component: " + info.lipidType : "") + ". Atoms and bonds are schematic.";
+  });
+  wireMoleculeControls();
+  renderRna();
+  setOmegaMode();
+  drawLnp();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
+else initialize();
+})();
