@@ -3,29 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080a09">
+  <meta name="theme-color" content="#eef3f7">
   <meta name="description" content="NANO-MYO research workspace: plan, document and analyse nanoparticle-mediated myogenic reprogramming research in avian cells.">
-  <title>NANO-MYO Research Lab — AKITO</title>
-  <link rel="icon" type="image/svg+xml" href="assets/akito-bowl-mark.svg">
+  <title>NANO-MYO | Avian Cell Systems</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-20261218-v1">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-clinical-20261218-v2">
 </head>
 <body class="nano-page">
 <header class="nm-header">
-  <a class="nm-brand" href="index.html"><img src="assets/akito-bowl-mark.svg" alt=""><span><b>AKITO</b><small>INDEPENDENT RESEARCH / CELLULAR AGRICULTURE</small></span></a>
-  <div class="nm-header-meta"><span>RESEARCH FILE / 001</span><span>VERSION 1.0</span></div>
-  <a class="nm-back" href="lab.html">← CULINARY R&amp;D LAB</a>
+  <a class="nm-brand" href="#overview" aria-label="NANO-MYO study home"><span class="nm-brand-mark">N<span>·</span>M</span><span><b>AVIAN CELL SYSTEMS</b><small>MOLECULAR DELIVERY / MYOGENIC RESPONSE</small></span></a>
+  <div class="nm-header-meta"><span>STUDY NMY-001</span><span>RESEARCH CONSOLE / 01</span></div>
+  <a class="nm-back" href="#overview">STUDY OVERVIEW <span>↘</span></a>
 </header>
 <main class="nm-main">
   <section class="nm-hero">
     <div class="nm-hero-copy">
-      <p class="nm-kicker"><i></i> FOOD ALCHEMY / CELLULAR IDENTITY ENGINEERING</p>
-      <p class="nm-index">PROJECT 01 — NANO-BIOLOGY</p>
+      <p class="nm-kicker"><i></i> AVIAN CELL ENGINEERING / MOLECULAR BIOLOGY</p>
+      <p class="nm-index">EXPERIMENTAL PROGRAMME / 001</p>
       <h1>NANO—<em>MYO.</em></h1>
-      <p class="nm-lede">A research workspace for investigating transient nanoparticle-mediated molecular delivery and myogenic differentiation in avian-derived cells.</p>
-      <div class="nm-tags"><span>01 / DESIGN</span><span>02 / MEASURE</span><span>03 / INTERPRET</span><span>04 / REFINE</span></div>
+      <p class="nm-lede">A structured environment for study design, controlled comparisons and quantitative assessment of nanoparticle-mediated MYOD1 delivery in avian fibroblast models.</p>
+      <div class="nm-tags"><span>01 / QUALIFY</span><span>02 / COMPARE</span><span>03 / QUANTIFY</span><span>04 / REPORT</span></div>
     </div>
     <aside class="nm-hero-art" aria-label="Research concept illustration">
       <div class="nm-orbit nm-orbit-a"></div><div class="nm-orbit nm-orbit-b"></div><div class="nm-orbit nm-orbit-c"></div>
@@ -37,7 +36,7 @@
 
   <section class="nm-alert" role="note">
     <span class="nm-alert-mark">!</span>
-    <p><b>Research workspace, not a wet-lab protocol.</b> Use this page to develop hypotheses, define controls, record approved laboratory measurements and analyse entered data. It does not provide experimental operating instructions, generate biological results or replace institutional biosafety review.</p>
+    <p><b>Planning and data environment — not an experimental protocol.</b> Use this console to specify the study, document approved observations and review entered measurements. It does not supply laboratory procedures, fabricate results or replace institutional biosafety, ethics or quality oversight.</p>
   </section>
 
   <section class="nm-status-grid" aria-label="Project status">
@@ -53,7 +52,7 @@
   </nav>
 
   <section class="nm-section" id="overview">
-    <div class="nm-section-head"><div><p class="nm-eyebrow">RESEARCH BRIEF / 01</p><h2>Define the <em>question.</em></h2></div><span class="nm-code">NMY / BRIEF</span></div>
+    <div class="nm-section-head"><div><p class="nm-eyebrow">STUDY SUMMARY / 01</p><h2>Study <em>premise.</em></h2></div><span class="nm-code">NMY / BRIEF</span></div>
     <div class="nm-overview-grid">
       <article class="nm-feature">
         <span class="nm-feature-label">CENTRAL RESEARCH QUESTION</span>
@@ -116,7 +115,7 @@
           <label class="nm-field">MEASUREMENT DATE<input id="measureDate" type="date" required></label>
           <label class="nm-field">OBSERVED VALUE<input id="measureValue" type="number" step="any" required placeholder="Enter measured value"></label>
           <label class="nm-field">UNIT<span id="measureUnit" class="nm-unit-readout">Select an assay</span></label>
-          <label class="nm-field nm-wide">METHOD / INSTRUMENT / BATCH<textarea id="measureMethod" rows="2" placeholder="Record assay method, instrument, batch ID and any deviations."></textarea></label>
+          <label class="nm-field nm-wide">ASSAY / INSTRUMENT / RUN ID<textarea id="measureMethod" rows="2" placeholder="Record assay method, instrument, batch ID and any deviations."></textarea></label>
           <label class="nm-field nm-wide">RAW OBSERVATION / DATA QUALITY NOTE<textarea id="measureNotes" rows="2" placeholder="Note exclusions, missing values, technical issues or other context."></textarea></label>
         </div>
         <div class="nm-form-actions"><span>Enter measured values only. Keep raw observations and interpretation distinct.</span><button class="nm-button nm-button-primary" type="submit">ADD TO DATA REGISTER</button></div>
@@ -140,7 +139,7 @@
     <div class="nm-section-head"><div><p class="nm-eyebrow">RESEARCH JOURNAL / 04</p><h2>Think through the <em>work.</em></h2></div><span class="nm-code">NMY / NOTES</span></div>
     <div class="nm-notebook-grid">
       <form id="noteForm" class="nm-panel">
-        <div class="nm-panel-top"><div><span class="nm-panel-label">FIELD NOTE</span><h3>Add an entry</h3></div></div>
+        <div class="nm-panel-top"><div><span class="nm-panel-label">RESEARCH ENTRY</span><h3>Add an entry</h3></div></div>
         <label class="nm-field">ENTRY TYPE<select id="noteType"><option>Research question</option><option>Literature insight</option><option>Protocol decision</option><option>Unexpected observation</option><option>Interpretation</option><option>Next action</option></select></label>
         <label class="nm-field">TITLE<input id="noteTitle" maxlength="100" required placeholder="Give this note a clear title"></label>
         <label class="nm-field">NOTE<textarea id="noteBody" rows="6" required placeholder="Record what you learned, what remains uncertain and what evidence would resolve it."></textarea></label>
@@ -158,12 +157,12 @@
       <article class="nm-reference"><span class="nm-reference-year">2026 / PREPRINT</span><div><h3>High Efficiency Gene Editing And Phenotype Generation In Avian Embryos Using Lipid Nanoparticles As a Vector Delivery Platform</h3><p>Reports reporter-mRNA LNP delivery in chicken fibroblasts. Preprint findings require peer review; the reported work does not establish MYOD1-driven myogenic conversion.</p><a href="https://www.biorxiv.org/content/10.64898/2026.10.13.753869v1.full" target="_blank" rel="noopener">READ THE PREPRINT ↗</a></div></article>
       <article class="nm-reference"><span class="nm-reference-year">2023 / PEER REVIEWED</span><div><h3>Spontaneous immortalization of chicken fibroblasts generates stable, high-yield cell lines for serum-free production of cultured meat</h3><p>Relevant background on chicken fibroblast cell models and cultivated-meat production constraints.</p><a href="https://www.nature.com/articles/s43016-022-00658-w" target="_blank" rel="noopener">READ THE STUDY ↗</a></div></article>
     </div>
-    <div class="nm-gap-note"><b>WORKING GAP — NOT A PRIORITY CLAIM</b><p>The project should test whether transient LNP-delivered MYOD1 can add value over existing non-viral myogenic conversion approaches in an avian model. A formal systematic review and patent search are required before describing this as novel.</p></div>
+    <div class="nm-gap-note"><b>OPEN QUESTION / REQUIRES VALIDATION</b><p>The differentiating contribution, if any, must be established by comparing delivery performance and phenotype outcomes against suitable non-LNP methods. Novelty requires a systematic literature review and patent landscape assessment.</p></div>
   </section>
 
-  <section class="nm-end-note"><p class="nm-eyebrow">RESEARCH PRINCIPLE</p><h2>Make the claim fit the <em>evidence.</em></h2><p>Keep species identity, cellular phenotype, tissue architecture and food functionality as separate claims. Advance from one to the next only when the preceding stage is supported by reproducible data.</p><a href="lab.html">RETURN TO THE CULINARY R&amp;D LAB ↗</a></section>
+  <section class="nm-end-note"><p class="nm-eyebrow">EVIDENCE STANDARD</p><h2>Separate observation from <em>interpretation.</em></h2><p>Do not equate cargo delivery with reprogramming, marker expression with mature tissue, or cellular phenotype with food functionality. Each conclusion requires its own validated evidence.</p><a href="#overview">RETURN TO STUDY OVERVIEW ↑</a></section>
 </main>
-<footer class="nm-footer"><a href="index.html">AKITO / ADITYA RAJGURU</a><span>FOOD ALCHEMY / CELLULAR IDENTITY ENGINEERING</span><span>NANO-MYO / RESEARCH FILE 001</span></footer>
+<footer class="nm-footer"><span>AVIAN CELL SYSTEMS</span><span>MOLECULAR DELIVERY / MYOGENIC RESPONSE</span><span>STUDY NMY-001 / REVISION 02</span></footer>
 
 <div class="nm-tools">
   <button id="backupButton" type="button">EXPORT BACKUP</button>
