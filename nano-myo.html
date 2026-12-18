@@ -117,13 +117,15 @@
           <label class="nm-field">MOLECULAR PLACEMENT
             <select id="omegaMode">
               <option value="none">None / reference LNP</option>
-              <option value="dha-phospholipid">DHA-containing phospholipid / membrane component</option>
-              <option value="epa-phospholipid">EPA-containing phospholipid / membrane component</option>
+              <option value="dha-fifth">DHA / fifth LNP component (pDNA-LNP precedent)</option>
+              <option value="epa-fifth">EPA / fifth LNP component (pDNA-LNP precedent)</option>
+              <option value="dha-phospholipid">DHA-containing helper phospholipid (hypothesis)</option>
+              <option value="epa-phospholipid">EPA-containing helper phospholipid (hypothesis)</option>
               <option value="dha-cargo">DHA / separate co-encapsulated cargo</option>
               <option value="epa-cargo">EPA / separate co-encapsulated cargo</option>
             </select>
           </label>
-          <label class="nm-field" id="omegaShareLabel">OMEGA-3 PHOSPHOLIPID SHARE / REPLACES HELPER LIPID
+          <label class="nm-field" id="omegaShareLabel">OMEGA-3 FIFTH COMPONENT / NORMALISED WITH LIPIDS
             <div class="nm-range-line"><input id="omegaShare" type="range" min="0" max="10" step="0.5" value="0"><strong id="omegaShareValue">0.0%</strong></div>
           </label>
           <div class="nm-omega-actions"><button type="button" class="nm-button" id="addOmega">＋ ADD OMEGA-3</button><button type="button" class="nm-button nm-button-danger" id="removeOmega">− REMOVE OMEGA-3</button></div>
@@ -142,6 +144,12 @@
       </aside>
     </div>
     <div class="nm-particle-disclaimer"><b>NOT AN ATOMISTIC MOLECULAR-DYNAMICS SIMULATION</b><p>The lipid motifs use simplified element-coloured atoms and bonds to explain molecular components. Their coordinates, stoichiometry and particle arrangement are illustrative, not validated force-field structures. A true atomistic model requires exact lipid chemical structures, validated parameters, protonation states, solvent/ion conditions and molecular-dynamics validation.</p></div>
+    <div class="nm-omega-literature">
+      <div class="nm-omega-literature-head"><span>OMEGA-3 / PUBLISHED PRECEDENT</span><b>DNA-LNP · NOT mRNA-LNP</b></div>
+      <h3>DHA and EPA have been investigated as additional lipid-associated components in nucleic-acid nanoparticles.</h3>
+      <p>A 2024 study co-loaded DHA and EPA as fifth components in lipid nanoparticles carrying plasmid DNA. It reported no adverse change in particle size or PDI, encapsulation efficiency above 80%, and reduced early IFN-β response in the tested macrophage-like cells. This is a useful precedent for a hypothesis—not proof of equivalent behaviour with mRNA, chicken fibroblasts, or cultivated-food systems.</p>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11195186/" target="_blank" rel="noopener">READ THE PUBLISHED DNA-LNP STUDY ↗</a>
+    </div>
     <div class="nm-molecule-research-links">
       <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13756100/" target="_blank" rel="noopener">mRNA design and LNP composition review ↗</a>
       <a href="https://pubmed.ncbi.nlm.nih.gov/39145436/" target="_blank" rel="noopener">Coarse-grained mRNA-LNP self-assembly study ↗</a>
