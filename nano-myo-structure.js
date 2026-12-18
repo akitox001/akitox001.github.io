@@ -78,7 +78,7 @@ function createViewer(viewportId, initialRadius, onPick) {
     const mesh = new THREE.Mesh(geometry, getMaterial(ELEMENTS[element] || 0xffffff));
     mesh.position.copy(pos);
     mesh.scale.setScalar(size);
-    mesh.userData = { ...info, element };
+    mesh.userData = { selectable: true, ...info, element };
     group.add(mesh);
     return mesh;
   }
@@ -90,7 +90,7 @@ function createViewer(viewportId, initialRadius, onPick) {
     mesh.position.copy(a).add(b).multiplyScalar(0.5);
     mesh.scale.set(thickness, length, thickness);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
-    mesh.userData = { ...info, kind: "bond" };
+    mesh.userData = { selectable: false, ...info, kind: "bond" };
     group.add(mesh);
     return mesh;
   }
@@ -117,7 +117,7 @@ function createViewer(viewportId, initialRadius, onPick) {
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(currentGroup.children, true);
-      const hit = hits.find(x => x.object.userData && Object.keys(x.object.userData).length);
+      const hit = hits.find(x => x.object.userData && x.object.userData.selectable) || hits.find(x => x.object.userData && x.object.userData.kind && x.object.userData.kind !== "bond");
       if (hit && onPick) onPick(hit.object.userData, hit.object);
     }
   }
