@@ -1544,3 +1544,17 @@ body.culinary-lab-is-open { overflow: hidden; }
   .culinary-lab-screen, .culinary-lab-launch { transition: none !important; transform: none !important; will-change: auto; }
   .culinary-lab-launch:hover { transform: none; }
 }
+
+/* NANO-MYO research launch card */
+.nano-myo-launch{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:26px 30px;margin:24px 0 0;border:1px solid rgba(189,137,102,.38);background:linear-gradient(110deg,rgba(189,137,102,.09),rgba(16,19,17,.94) 55%);position:relative;overflow:hidden}
+.nano-myo-launch:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(189,137,102,.16);border-radius:50%;right:17%;top:-145px;box-shadow:0 0 0 26px rgba(189,137,102,.035),0 0 0 52px rgba(189,137,102,.025);pointer-events:none}
+.nano-myo-launch-copy{max-width:760px;position:relative;z-index:1}
+.nano-myo-launch-copy .lab-eyebrow{margin:0 0 7px;color:var(--lab-copper-bright)}
+.nano-myo-launch h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.055em;line-height:1.05;margin:0 0 9px}
+.nano-myo-launch h2 em{font-family:var(--lab-serif);font-weight:500;color:var(--lab-copper-bright)}
+.nano-myo-launch-copy>p:last-child{max-width:700px;margin:0;color:var(--lab-muted);font-size:12px;line-height:1.75}
+.nano-myo-launch-link{position:relative;z-index:1;display:inline-flex;align-items:center;gap:20px;padding:14px 17px;background:var(--lab-copper);border:1px solid var(--lab-copper);color:#17110d;font:9px var(--lab-mono);letter-spacing:.1em;white-space:nowrap;transition:.2s}
+.nano-myo-launch-link:hover{background:var(--lab-copper-bright);border-color:var(--lab-copper-bright)}
+.nano-myo-launch-link span{font-size:14px}
+.nano-myo-launch-code{position:absolute;right:18px;top:10px;font:8px var(--lab-mono);letter-spacing:.1em;color:rgba(214,161,122,.65)}
+@media(max-width:700px){.nano-myo-launch{grid-template-columns:1fr;padding:22px;gap:18px}.nano-myo-launch-link{justify-content:space-between;width:fit-content}.nano-myo-launch-code{display:none}}
