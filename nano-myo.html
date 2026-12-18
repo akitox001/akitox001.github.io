@@ -47,9 +47,107 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#overview">01 / OVERVIEW</a><a href="#design">02 / STUDY DESIGN</a><a href="#model">03 / MODEL</a><a href="#data">04 / MEASUREMENTS</a><a href="#notebook">05 / NOTES</a><a href="#evidence">06 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#overview">03 / OVERVIEW</a><a href="#design">02 / STUDY DESIGN</a><a href="#model">03 / MODEL</a><a href="#data">04 / MEASUREMENTS</a><a href="#notebook">05 / NOTES</a><a href="#evidence">06 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
+
+
+  <section class="nm-molecule-section" id="mrna-structure">
+    <div class="nm-molecule-head">
+      <div><p class="nm-eyebrow">MOLECULAR WORKBENCH / 01</p><h2>mRNA <span>strand editor</span></h2><p class="nm-molecule-lede">Inspect the transcript as a 3D nucleotide chain. Rotate, zoom, select a base, then edit the sequence and rebuild the model.</p></div>
+      <div class="nm-molecule-index"><b>RNA / 3D</b><small>5′ → 3′ / SINGLE STRAND</small></div>
+    </div>
+    <div class="nm-molecule-grid">
+      <div class="nm-viewer-panel">
+        <div class="nm-viewer-top"><span>MOLECULAR VIEWPORT / RNA-01</span><span class="nm-live-indicator">● INTERACTIVE</span></div>
+        <div class="nm-3d-viewport" id="mrnaViewport"><div class="nm-3d-loading">INITIALISING 3D MOLECULE…</div></div>
+        <div class="nm-viewer-tools">
+          <button type="button" id="mrnaResetView">RESET VIEW</button><button type="button" id="mrnaFullscreen">FULLSCREEN</button><span>DRAG / ROTATE · SCROLL / ZOOM · CLICK / SELECT BASE</span>
+        </div>
+        <div class="nm-atom-legend"><span><i class="atom-p"></i>PHOSPHATE</span><span><i class="atom-s"></i>RIBOSE</span><span><i class="atom-a"></i>A</span><span><i class="atom-u"></i>U</span><span><i class="atom-g"></i>G</span><span><i class="atom-c"></i>C</span></div>
+      </div>
+      <aside class="nm-molecule-control">
+        <div class="nm-control-heading"><span>TRANSCRIPT EDITOR</span><b id="mrnaStatus">MOCK SEQUENCE</b></div>
+        <div class="nm-caution-mini">Illustrative sequence only. This model does not predict translation, folding, stability or expression.</div>
+        <label class="nm-field">RNA SEQUENCE / 5′ TO 3′<textarea id="mrnaSequence" rows="6" spellcheck="false" maxlength="360"></textarea></label>
+        <div class="nm-seq-actions"><button type="button" class="nm-button nm-button-primary" id="applySequence">REBUILD STRAND</button><button type="button" class="nm-button" id="resetSequence">RESTORE EXAMPLE</button></div>
+        <div class="nm-base-tools">
+          <label class="nm-field">SELECTED NUCLEOTIDE <strong id="selectedBase">#01 / A</strong></label>
+          <div class="nm-base-buttons"><button type="button" data-base="A">A</button><button type="button" data-base="U">U</button><button type="button" data-base="G">G</button><button type="button" data-base="C">C</button></div>
+          <div class="nm-seq-actions"><button type="button" class="nm-button" id="insertBase">＋ INSERT AFTER</button><button type="button" class="nm-button nm-button-danger" id="removeBase">− REMOVE SELECTED</button></div>
+        </div>
+        <div class="nm-metric-grid">
+          <div><small>LENGTH</small><strong id="rnaLength">—</strong></div>
+          <div><small>GC CONTENT</small><strong id="rnaGC">—</strong></div>
+          <div><small>SELECTED REGION</small><strong id="rnaRegion">—</strong></div>
+        </div>
+        <div class="nm-selected-info" id="mrnaSelectionInfo">Select one of the coloured nucleotide bases in the 3D view.</div>
+      </aside>
+    </div>
+    <div class="nm-molecule-note"><b>STRUCTURAL NOTE</b><p>The chain is a visual teaching model of phosphate–ribose–base connectivity and a 5′→3′ transcript. It is not an experimentally determined mRNA structure, a secondary-structure prediction, or atom-coordinate data. Real RNA folds into sequence-dependent structures.</p></div>
+  </section>
+
+  <section class="nm-molecule-section" id="lnp-structure">
+    <div class="nm-molecule-head">
+      <div><p class="nm-eyebrow">MOLECULAR WORKBENCH / 02</p><h2>LNP <span>assembly explorer</span></h2><p class="nm-molecule-lede">Inspect a conceptual RNA-loaded lipid nanoparticle. Change lipid classes, explore a DHA/EPA hypothesis and examine the displayed molecular motifs independently.</p></div>
+      <div class="nm-molecule-index"><b>PARTICLE / 3D</b><small>LIPIDS / RNA / CARGO</small></div>
+    </div>
+    <div class="nm-lnp-grid">
+      <div class="nm-viewer-panel">
+        <div class="nm-viewer-top"><span>PARTICLE VIEWPORT / LNP-01</span><span class="nm-live-indicator">● INTERACTIVE</span></div>
+        <div class="nm-3d-viewport nm-3d-viewport-large" id="lnpViewport"><div class="nm-3d-loading">ASSEMBLING MOLECULAR VIEW…</div></div>
+        <div class="nm-viewer-tools">
+          <button type="button" id="lnpResetView">RESET VIEW</button><button type="button" id="lnpFullscreen">FULLSCREEN</button><span>DRAG / ROTATE · SCROLL / ZOOM · CLICK / INSPECT MOLECULE</span>
+        </div>
+        <div class="nm-atom-legend"><span><i class="el-c"></i>CARBON</span><span><i class="el-o"></i>OXYGEN</span><span><i class="el-n"></i>NITROGEN</span><span><i class="el-p"></i>PHOSPHORUS</span><span><i class="el-rna"></i>RNA CORE</span></div>
+        <div class="nm-selected-info" id="lnpSelectionInfo">Select an atom or lipid motif to inspect its schematic role.</div>
+      </div>
+      <aside class="nm-molecule-control nm-lnp-controls">
+        <div class="nm-control-heading"><span>COMPOSITION SANDBOX</span><b>WHAT-IF / 01</b></div>
+        <div class="nm-caution-mini">Changes update the illustration and composition arithmetic only. No delivery, toxicity, stability or expression outcome is simulated.</div>
+        <div class="nm-composition-list">
+          <label class="nm-composition-row"><span><i class="lipid-dot dot-ion"></i>Ionizable lipid</span><input id="ionizableRatio" type="number" min="0" max="100" step="0.1" value="50"><small>mol %</small></label>
+          <label class="nm-composition-row"><span><i class="lipid-dot dot-helper"></i>Helper phospholipid</span><input id="helperRatio" type="number" min="0" max="100" step="0.1" value="10"><small>mol %</small></label>
+          <label class="nm-composition-row"><span><i class="lipid-dot dot-chol"></i>Cholesterol</span><input id="cholesterolRatio" type="number" min="0" max="100" step="0.1" value="38.5"><small>mol %</small></label>
+          <label class="nm-composition-row"><span><i class="lipid-dot dot-peg"></i>PEG-lipid</span><input id="pegRatio" type="number" min="0" max="100" step="0.1" value="1.5"><small>mol %</small></label>
+        </div>
+        <div class="nm-composition-total"><span>INPUT TOTAL</span><strong id="compositionTotal">100.0%</strong><button type="button" id="normalizeComposition">NORMALISE TO 100%</button></div>
+        <div class="nm-omega-panel">
+          <div class="nm-omega-title"><span>OMEGA-3 MODIFIER</span><b>EXPLORATORY</b></div>
+          <label class="nm-field">MOLECULAR PLACEMENT
+            <select id="omegaMode">
+              <option value="none">None / reference LNP</option>
+              <option value="dha-phospholipid">DHA-containing phospholipid / membrane component</option>
+              <option value="epa-phospholipid">EPA-containing phospholipid / membrane component</option>
+              <option value="dha-cargo">DHA / separate co-encapsulated cargo</option>
+              <option value="epa-cargo">EPA / separate co-encapsulated cargo</option>
+            </select>
+          </label>
+          <label class="nm-field" id="omegaShareLabel">OMEGA-3 PHOSPHOLIPID SHARE / REPLACES HELPER LIPID
+            <div class="nm-range-line"><input id="omegaShare" type="range" min="0" max="10" step="0.5" value="0"><strong id="omegaShareValue">0.0%</strong></div>
+          </label>
+          <div class="nm-omega-actions"><button type="button" class="nm-button" id="addOmega">＋ ADD OMEGA-3</button><button type="button" class="nm-button nm-button-danger" id="removeOmega">− REMOVE OMEGA-3</button></div>
+          <p id="omegaExplanation" class="nm-omega-explanation">No omega-3 component is included in this reference view.</p>
+        </div>
+        <button type="button" class="nm-button nm-button-primary nm-apply-lnp" id="applyLnpComposition">REBUILD PARTICLE</button>
+        <button type="button" class="nm-button nm-reset-lnp" id="resetLnpComposition">RESTORE REFERENCE COMPOSITION</button>
+        <div class="nm-metric-grid nm-lnp-readout">
+          <div><small>IONIZABLE</small><strong id="readIon">50.0%</strong></div>
+          <div><small>HELPER</small><strong id="readHelper">10.0%</strong></div>
+          <div><small>STEROL</small><strong id="readChol">38.5%</strong></div>
+          <div><small>PEG</small><strong id="readPeg">1.5%</strong></div>
+          <div><small>OMEGA-3</small><strong id="readOmega">0.0%</strong></div>
+          <div><small>DISPLAYED UNITS</small><strong id="readUnits">—</strong></div>
+        </div>
+      </aside>
+    </div>
+    <div class="nm-particle-disclaimer"><b>NOT AN ATOMISTIC MOLECULAR-DYNAMICS SIMULATION</b><p>The lipid motifs use simplified element-coloured atoms and bonds to explain molecular components. Their coordinates, stoichiometry and particle arrangement are illustrative, not validated force-field structures. A true atomistic model requires exact lipid chemical structures, validated parameters, protonation states, solvent/ion conditions and molecular-dynamics validation.</p></div>
+    <div class="nm-molecule-research-links">
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13756100/" target="_blank" rel="noopener">mRNA design and LNP composition review ↗</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/39145436/" target="_blank" rel="noopener">Coarse-grained mRNA-LNP self-assembly study ↗</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/41127005/" target="_blank" rel="noopener">LNP structure at acidic and neutral pH ↗</a>
+    </div>
+  </section>
 
   <section class="nm-section" id="overview">
     <div class="nm-section-head"><div><p class="nm-eyebrow">STUDY SUMMARY / 01</p><h2>Study <em>premise.</em></h2></div><span class="nm-code">NMY / BRIEF</span></div>
@@ -264,6 +362,8 @@
   <button id="backupButton" type="button">EXPORT BACKUP</button>
   <label class="nm-import-button">IMPORT BACKUP<input id="importBackup" type="file" accept="application/json,.json" hidden></label>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="nano-myo-structure.js?v=nano-myo-structure-20261218-v1"></script>
 <script src="nano-myo.js?v=nano-myo-research-engine-20261218-v2"></script>
 </body>
 </html>
