@@ -343,6 +343,8 @@ function computeComposition() {
   if (mode === "dha-phospholipid" || mode === "epa-phospholipid") {
     omega = Math.min(amount, raw.helper);
     raw.helper = Math.max(0, raw.helper - omega);
+  } else if (mode === "dha-fifth" || mode === "epa-fifth") {
+    omega = amount;
   }
   const sum = raw.ionizable + raw.helper + raw.cholesterol + raw.peg + omega;
   $("compositionTotal").textContent = sum.toFixed(1) + "%";
@@ -438,19 +440,27 @@ function updateOmegaDescription(c) {
   } else if (mode.endsWith("-phospholipid")) {
     label.firstChild.textContent = "OMEGA-3 PHOSPHOLIPID SHARE / REPLACES HELPER LIPID";
     $("omegaExplanation").textContent = mode.startsWith("dha")
-      ? "DHA-containing phospholipid is shown as a hypothetical helper-lipid replacement. DHA is represented in a phospholipid tail, not inserted into the mRNA sequence. Food/LNP compatibility and effects are unvalidated."
-      : "EPA-containing phospholipid is shown as a hypothetical helper-lipid replacement. EPA is represented in a phospholipid tail, not inserted into the mRNA sequence. Food/LNP compatibility and effects are unvalidated.";
+      ? "DHA-containing helper phospholipid is shown as a hypothetical replacement for part of the helper-lipid fraction. This is a model assumption; its behaviour in mRNA-LNPs and avian cells is unvalidated."
+      : "EPA-containing helper phospholipid is shown as a hypothetical replacement for part of the helper-lipid fraction. This is a model assumption; its behaviour in mRNA-LNPs and avian cells is unvalidated.";
+  } else if (mode.endsWith("-fifth")) {
+    label.firstChild.textContent = "FIFTH LIPID-ASSOCIATED COMPONENT / INPUT SHARE";
+    $("omegaExplanation").textContent = mode.startsWith("dha")
+      ? "DHA is represented as an additional fifth component. A published precedent exists in plasmid-DNA LNPs, but this is not evidence of equivalent performance in mRNA-LNPs or chicken cells."
+      : "EPA is represented as an additional fifth component. A published precedent exists in plasmid-DNA LNPs, but this is not evidence of equivalent performance in mRNA-LNPs or chicken cells.";
   } else {
-    label.firstChild.textContent = "OMEGA-3 PHOSPHOLIPID SHARE / REPLACES HELPER LIPID";
+    label.firstChild.textContent = "OMEGA-3 INPUT / SELECT A PLACEMENT";
     $("omegaExplanation").textContent = "No omega-3 component is included in this reference view.";
   }
 }
 function normalizeBaseComposition() {
   const ids = ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"];
   const vals = ids.map(id => Math.max(0, Number($(id).value) || 0));
+  const mode = $("omegaMode").value;
+  const amount = clamp(Number($("omegaShare").value) || 0, 0, 10);
+  const target = (mode === "dha-fifth" || mode === "epa-fifth") ? 100 - amount : 100;
   const sum = vals.reduce((a, b) => a + b, 0);
-  if (sum <= 0) return;
-  ids.forEach((id, i) => { $(id).value = (vals[i] * 100 / sum).toFixed(1); });
+  if (sum <= 0 || target < 0) return;
+  ids.forEach((id, i) => { $(id).value = (vals[i] * target / sum).toFixed(1); });
   drawLnp();
 }
 function setOmegaMode() {
@@ -460,7 +470,7 @@ function setOmegaMode() {
   updateOmegaDescription(computeComposition());
 }
 function addOmega(delta) {
-  if ($("omegaMode").value === "none" && delta > 0) $("omegaMode").value = "dha-phospholipid";
+  if ($("omegaMode").value === "none" && delta > 0) $("omegaMode").value = "dha-fifth";
   if ($("omegaMode").value === "none") return;
   $("omegaShare").value = clamp((Number($("omegaShare").value) || 0) + delta, 0, 10);
   updateOmegaDescription(computeComposition());
