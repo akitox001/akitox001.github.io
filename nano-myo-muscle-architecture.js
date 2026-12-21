@@ -223,7 +223,7 @@ $("maAbundance").addEventListener("input",()=>{abundance=Number($("maAbundance")
 $("maScale").addEventListener("input",()=>{scale=Number($("maScale").value);setText();rebuild()});
 $("maReset").addEventListener("click",()=>{theta=.72;phi=1.16;radius=6.4;cameraUpdate()});
 $("maAutoRotate").addEventListener("click",()=>{autoRotate=!autoRotate;$("maAutoRotate").setAttribute("aria-pressed",String(autoRotate));$("maAutoRotate").textContent="AUTO ROTATE: "+(autoRotate?"ON":"OFF")});
-$("maCutaway").addEventListener("click",()=>{cutaway=!cutaway;sectionOrientation=cutaway?"longitudinal":"whole";$("maCutOrientation").value=sectionOrientation;rebuild()});
+$("maCutaway").addEventListener("click",()=>{cutaway=!cutaway;if(!cutaway&&tissueLayer!=="all"){tissueLayer="all";$("maTissueLayer").value="all"}sectionOrientation=cutaway?"longitudinal":"whole";$("maCutOrientation").value=sectionOrientation;rebuild()});
 $("maCutOrientation").addEventListener("change",()=>{sectionOrientation=$("maCutOrientation").value;cutaway=sectionOrientation!=="whole"||tissueLayer!=="all";rebuild()});
 $("maTissueLayer").addEventListener("change",()=>{tissueLayer=$("maTissueLayer").value;cutaway=sectionOrientation!=="whole"||tissueLayer!=="all";if(tissueLayer!=="all"&&sectionOrientation==="whole"){sectionOrientation="longitudinal";$("maCutOrientation").value=sectionOrientation}rebuild()});
 $("maShowGrain").addEventListener("change",()=>{showGrain=$("maShowGrain").checked;rebuild()});
