@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-rna-intelligence-20261221-v2">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-research-notebook-20261221-v1">
 </head>
 <body class="nano-page">
 <header class="nm-header">
@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
 
@@ -247,6 +247,49 @@
       </div>
       <div class="nm-cultivated-caution"><b>INTERPRETATION BOUNDARY</b><p>MYOD1 or MYOG expression is not equivalent to mature muscle tissue. A marker-positive cell population does not establish a steak-like architecture, intramuscular fat, nutritional equivalence or sensory parity. Those are separate claims with separate measurements. The concept explorer above organises questions; it does not simulate cell growth or generate experimental outcomes.</p></div>
     </div>
+  </section>
+
+
+
+  <section class="nm-section nm-research-notebook" id="research-notebook">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">EXPERIMENTAL INTELLIGENCE / STAGE 05</p><h2>Research <em>notebook.</em></h2></div><span class="nm-code">NMY / RECORDS</span></div>
+    <div class="nm-research-intro">
+      <div><span class="nm-rn-kicker">ONE RECORD / ONE EVIDENCE CLASS</span><h3>Turn research thinking into traceable records.</h3><p>Capture the question, planned comparison, observations and interpretation in one structured entry. Records remain separate from raw measurement rows and never turn a hypothesis into a result.</p></div>
+      <div class="nm-rn-links"><a href="#rna-intelligence">RNA / SEQUENCE</a><a href="#lipid-library">LNP / MATERIALS</a><a href="#cell-intelligence">CELL / MARKERS</a><a href="#cultivated-intelligence">FOOD / TISSUE</a></div>
+    </div>
+    <div class="nm-rn-statusbar"><span><b id="rnRecordCount">00</b> RESEARCH RECORDS</span><span id="rnStorageStatus" aria-live="polite">LOCAL NOTEBOOK / READY</span><span>LOCAL TO THIS BROWSER</span></div>
+    <div class="nm-rn-layout">
+      <form id="rnForm" class="nm-panel nm-rn-form">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">STRUCTURED RESEARCH ENTRY</span><h3 id="rnFormHeading">Create a record</h3></div><span class="nm-panel-note">DRAFT / AUTOSAVED ON SUBMIT</span></div>
+        <label class="nm-field">RECORD TITLE<input id="rnTitle" maxlength="140" required placeholder="e.g. Lipid composition literature comparison"></label>
+        <div class="nm-rn-form-grid">
+          <label class="nm-field">RESEARCH MODULE<select id="rnModule"><option value="rna">RNA intelligence</option><option value="lnp">LNP / lipid library</option><option value="cell">Avian cellular intelligence</option><option value="cultivated">Cultivated meat systems</option><option value="integrated">Cross-module study</option><option value="general">General research</option></select></label>
+          <label class="nm-field">RECORD CLASS<select id="rnClass"><option>Research question</option><option>Study design</option><option>Literature review</option><option>Experimental observation</option><option>Computational result</option><option>Interpretation</option><option>Decision / next action</option></select></label>
+          <label class="nm-field">EVIDENCE STATUS<select id="rnEvidence"><option value="hypothesis">Hypothesis</option><option value="published">Published evidence</option><option value="observation">Experimental observation</option><option value="prediction">Computational prediction</option><option value="unverified">Unverified / pending validation</option></select></label>
+          <label class="nm-field">RECORD DATE<input id="rnDate" type="date" required></label>
+        </div>
+        <label class="nm-field">QUESTION / OBJECTIVE<textarea id="rnQuestion" rows="2" maxlength="1200" placeholder="What are you trying to establish?"></textarea></label>
+        <label class="nm-field">HYPOTHESIS / EXPECTATION<textarea id="rnHypothesis" rows="2" maxlength="1200" placeholder="State the proposed explanation, or leave blank if not applicable."></textarea></label>
+        <label class="nm-field">CONTROLS / COMPARATORS<textarea id="rnControls" rows="2" maxlength="1200" placeholder="Describe the control logic or literature comparator."></textarea></label>
+        <label class="nm-field">VARIABLES / CONTEXT<textarea id="rnVariables" rows="2" maxlength="1200" placeholder="Record variables, model, source, batch context or assumptions."></textarea></label>
+        <label class="nm-field">OBSERVATION / SOURCE FINDING<textarea id="rnObservation" rows="3" maxlength="2400" placeholder="Record only what was observed or what the cited source reports. Include source details where relevant."></textarea></label>
+        <label class="nm-field">INTERPRETATION / LIMITATIONS<textarea id="rnInterpretation" rows="3" maxlength="2400" placeholder="Separate interpretation from the observation. State limitations and alternative explanations."></textarea></label>
+        <label class="nm-field">NEXT ACTION<textarea id="rnNext" rows="2" maxlength="1200" placeholder="What evidence, review or decision is needed next?"></textarea></label>
+        <div class="nm-rn-form-actions"><button class="nm-button" id="rnCancelEdit" type="button" hidden>CANCEL EDIT</button><button class="nm-button nm-button-primary" id="rnSave" type="submit">SAVE RESEARCH RECORD</button></div>
+        <p class="nm-rn-privacy">Records are stored in this browser's local storage. Export a backup before clearing browser data or changing devices.</p>
+      </form>
+      <aside class="nm-panel nm-rn-library">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">RECORD ARCHIVE</span><h3>Browse the evidence trail</h3></div></div>
+        <label class="nm-field">SEARCH RECORDS<input id="rnSearch" type="search" placeholder="Search title, module, notes…"></label>
+        <div class="nm-rn-filter-row">
+          <label class="nm-field">MODULE<select id="rnFilterModule"><option value="all">All modules</option><option value="rna">RNA</option><option value="lnp">LNP</option><option value="cell">Cellular</option><option value="cultivated">Cultivated meat</option><option value="integrated">Cross-module</option><option value="general">General</option></select></label>
+          <label class="nm-field">EVIDENCE<select id="rnFilterEvidence"><option value="all">All evidence classes</option><option value="hypothesis">Hypothesis</option><option value="published">Published evidence</option><option value="observation">Experimental observation</option><option value="prediction">Computational prediction</option><option value="unverified">Unverified</option></select></label>
+        </div>
+        <div class="nm-rn-archive-actions"><button class="nm-button" id="rnExportJson" type="button">EXPORT NOTEBOOK JSON</button><button class="nm-button" id="rnExportCsv" type="button">EXPORT CSV</button><label class="nm-button nm-rn-import">IMPORT NOTEBOOK<input id="rnImport" type="file" accept="application/json,.json" hidden></label></div>
+        <div id="rnRecords" class="nm-rn-records" aria-live="polite"><p class="nm-muted">No research records yet. Start with a question or literature finding.</p></div>
+      </aside>
+    </div>
+    <div class="nm-rn-evidence-rule"><b>INTERPRETATION RULE</b><p>Published evidence describes what a cited study reported in its own model. Experimental observations belong to your own documented work. Computational predictions depend on their model and assumptions. Hypotheses remain untested until evidence supports or rejects them. These classes are not interchangeable.</p></div>
   </section>
 
   <section class="nm-section" id="overview">
@@ -467,6 +510,8 @@
 <script src="nano-myo.js?v=nano-myo-research-engine-20261218-v2"></script>
 <script src="nano-myo-rna.js?v=nano-myo-rna-intelligence-20261221-v2"></script>
 <script src="nano-myo-lipid-library.js?v=nano-myo-lipid-library-20261221-v1"></script>
-<script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"><script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
+<script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
+<script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
+<script src="nano-myo-research-notebook.js?v=nano-myo-research-notebook-20261221-v1"></script>
 </body>
 </html>
