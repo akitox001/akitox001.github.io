@@ -206,8 +206,8 @@
   </section>
 
   <section class="nm-section nm-muscle-lab" id="muscle-architecture">
-    <div class="nm-section-head"><div><p class="nm-eyebrow">TISSUE MORPHOLOGY / STAGE 06</p><h2>Muscle <em>architecture.</em></h2></div><span class="nm-code">360° / MOLECULAR INTERFACE</span></div>
-    <div class="nm-muscle-intro"><div><span class="nm-ma-kicker">SPECIES → TISSUE → MOLECULAR CONTEXT</span><h3>Explore the structure behind the cut.</h3><p>Choose an animal group and species, rotate a procedural muscle-tissue model, then change the selected molecular component to explore how a conceptual tissue representation responds.</p></div><div class="nm-ma-note"><b>MODEL STATUS / CONCEPTUAL</b><span>Species presets are qualitative morphology references. Molecular controls change visual parameters only; they are not validated biological predictions.</span></div></div>
+    <div class="nm-section-head"><div><p class="nm-eyebrow">TISSUE MORPHOLOGY / CUT & GRAIN / STAGE 06</p><h2>Muscle <em>architecture.</em></h2></div><span class="nm-code">360° / MOLECULAR INTERFACE</span></div>
+    <div class="nm-muscle-intro"><div><span class="nm-ma-kicker">SPECIES → TISSUE → MOLECULAR CONTEXT</span><h3>Explore the structure behind the cut.</h3><p>Choose a species, inspect its whole-muscle silhouette, then section across or along the grain. Isolate muscle fibres, connective tissue, adipose domains or fibre membranes before exploring the molecular controls.</p></div><div class="nm-ma-note"><b>MODEL STATUS / CONCEPTUAL</b><span>Species presets are qualitative morphology references. Molecular controls change visual parameters only; they are not validated biological predictions.</span></div></div>
     <div class="nm-ma-top-controls">
       <label class="nm-field">ANIMAL GROUP<select id="maGroup"><option value="fish">Fish</option><option value="poultry">Poultry</option><option value="red">Red meat</option><option value="game">Game meat</option><option value="reptile">Reptiles</option></select></label>
       <label class="nm-field">SPECIES / MODEL<select id="maSpecies"></select></label>
@@ -218,6 +218,7 @@
       <label class="nm-field">TISSUE LAYER<select id="maTissueLayer"><option value="all">All tissue layers</option><option value="muscle">Muscle fibres</option><option value="connective">Connective tissue</option><option value="fat">Adipose / lipid domains</option><option value="membrane">Fibre membranes</option></select></label>
       <label class="nm-ma-check"><input id="maShowGrain" type="checkbox" checked><span>SHOW GRAIN AXIS</span></label>
       <div class="nm-ma-grain-readout"><small>FIBRE ORIENTATION</small><b id="maGrainDirection">LONGITUDINAL / 0°</b></div>
+      <p class="nm-ma-section-description" id="maSectionDescription">Whole specimen view. Select a section plane to expose internal architecture; the grain axis indicates the dominant fibre direction.</p>
     </div>
     <div class="nm-ma-view-layout">
       <div class="nm-panel nm-ma-view-panel">
@@ -558,6 +559,6 @@ if (!window.THREE) {
 <script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
 <script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
 <script src="nano-myo-research-notebook.js?v=nano-myo-research-notebook-20261221-v1"></script>
-<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v4"></script>
+<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v5"></script>
 </body>
 </html>
