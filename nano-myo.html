@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#muscle-architecture">MUSCLE ARCHITECTURE</a><a href="#meat-science">MEAT SCIENCE</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#muscle-architecture">MUSCLE ARCHITECTURE</a><a href="#meat-science">MEAT SCIENCE</a><a href="#sensory-lab">SENSORY LAB</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
 
@@ -277,6 +277,41 @@
     </div>
     <div class="nm-ms-caution"><b>INTERPRETATION LIMIT</b><p>This explorer does not calculate internal temperature, lethality, collagen conversion percentage, cooking loss, water activity, yield, sensory tenderness or safe cooking time. Use validated food-safety guidance and measured process data for operational decisions. A myoglobin colour change is not a reliable doneness test.</p></div>
     <div class="nm-ms-sources"><b>FOUNDATIONAL READING</b><a href="https://meatscience.org/" target="_blank" rel="noopener">AMERICAN MEAT SCIENCE ASSOCIATION ↗</a><a href="https://www.ams.usda.gov/grades-standards" target="_blank" rel="noopener">USDA MEAT GRADES & STANDARDS ↗</a><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation" target="_blank" rel="noopener">USDA FSIS / FOOD SAFETY ↗</a></div>
+  </section>
+
+
+  <section class="nm-section nm-sensory-lab" id="sensory-lab">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">SENSORY SCIENCE / STAGE 08</p><h2>Sensory <em>& food functionality.</em></h2></div><span class="nm-code">TEXTURE / FLAVOUR / ACCEPTANCE</span></div>
+    <div class="nm-sl-intro">
+      <div><span class="nm-sl-kicker">FROM TISSUE PROPERTIES TO HUMAN PERCEPTION</span><h3>Measure the eating experience, not just the structure.</h3><p>Compare two coded samples across appearance, aroma, flavour, texture and overall liking. Record a preference and contextual notes, then review the accumulating sample means.</p></div>
+      <aside><b>METHOD / EXPLORATORY HEDONIC LOG</b><p>This is a structured tasting record, not a validated consumer study or trained descriptive panel. Keep samples coded, standardise serving conditions and avoid telling assessors which formulation they are tasting.</p></aside>
+    </div>
+    <div class="nm-sl-protocol">
+      <label class="nm-field">SESSION / STUDY LABEL<input id="slSession" type="text" maxlength="80" placeholder="e.g. Prototype comparison / Trial 01"></label>
+      <label class="nm-field">ASSESSMENT MODE<select id="slMode"><option value="blind-paired">Blind paired comparison</option><option value="sequential">Sequential sample evaluation</option><option value="internal">Internal kitchen screening</option></select></label>
+      <label class="nm-field">ASSESSOR CODE<input id="slAssessor" type="text" maxlength="30" placeholder="e.g. P01 (optional)"></label>
+    </div>
+    <div class="nm-sl-samples">
+      <article class="nm-sl-sample"><span>SAMPLE A / CODED</span><label class="nm-field">SAMPLE CODE<input id="slCodeA" type="text" maxlength="24" value="A-101"></label><label class="nm-field">PRODUCT / DESCRIPTION<input id="slNameA" type="text" maxlength="80" placeholder="Optional descriptor"></label></article>
+      <article class="nm-sl-sample"><span>SAMPLE B / CODED</span><label class="nm-field">SAMPLE CODE<input id="slCodeB" type="text" maxlength="24" value="B-204"></label><label class="nm-field">PRODUCT / DESCRIPTION<input id="slNameB" type="text" maxlength="80" placeholder="Optional descriptor"></label></article>
+    </div>
+    <div class="nm-sl-scale-note"><b>9-POINT HEDONIC SCALE</b><span>1 = Dislike extremely · 5 = Neither like nor dislike · 9 = Like extremely</span><small>Score liking for each attribute, not its intensity. Use the same serving temperature, portion size, holding time and palate-cleansing protocol across samples.</small></div>
+    <div class="nm-sl-score-grid">
+      <div class="nm-sl-score-head"><span>ATTRIBUTE</span><b id="slHeadA">A-101</b><b id="slHeadB">B-204</b></div>
+      <div class="nm-sl-score-row"><label for="slAppearanceA">Appearance</label><select id="slAppearanceA" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><select id="slAppearanceB" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+      <div class="nm-sl-score-row"><label for="slAromaA">Aroma</label><select id="slAromaA" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><select id="slAromaB" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+      <div class="nm-sl-score-row"><label for="slFlavourA">Flavour</label><select id="slFlavourA" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><select id="slFlavourB" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+      <div class="nm-sl-score-row"><label for="slTextureA">Texture</label><select id="slTextureA" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><select id="slTextureB" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+      <div class="nm-sl-score-row sl-overall"><label for="slOverallA">Overall liking</label><select id="slOverallA" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><select id="slOverallB" class="sl-score"><option value="">Score</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+    </div>
+    <div class="nm-sl-preference"><label class="nm-field">PREFERENCE<select id="slPreference"><option value="no-response">Choose preference</option><option value="A">Prefer sample A</option><option value="B">Prefer sample B</option><option value="no-preference">No preference</option></select></label><label class="nm-field">TASTING NOTES<textarea id="slNotes" rows="3" maxlength="1200" placeholder="Record specific observations separately from the numerical liking scores."></textarea></label></div>
+    <div class="nm-sl-actions"><button type="button" class="nm-button" id="slSave">SAVE TASTING RECORD</button><button type="button" class="nm-button" id="slExport">EXPORT CSV</button><button type="button" class="nm-button" id="slClear">CLEAR FORM</button><span id="slStatus" aria-live="polite">LOCAL SESSION / READY</span></div>
+    <div class="nm-sl-summary">
+      <div class="nm-sl-summary-head"><div><span>ACCUMULATED RECORDS</span><h3>Sample score summary.</h3></div><b id="slRecordCount">0 RECORDS</b></div>
+      <div class="nm-sl-summary-grid"><article><small>SAMPLE A / MEAN OVERALL LIKING</small><strong id="slMeanA">—</strong><p id="slCountA">No scored records</p></article><article><small>SAMPLE B / MEAN OVERALL LIKING</small><strong id="slMeanB">—</strong><p id="slCountB">No scored records</p></article><article><small>PAIRED PREFERENCE</small><strong id="slPreferenceSummary">—</strong><p>Preference counts from saved records</p></article></div>
+      <div class="nm-sl-records" id="slRecords"><p>No tasting records saved in this browser yet.</p></div>
+    </div>
+    <div class="nm-sl-caution"><b>DATA INTERPRETATION</b><p>Hedonic scores measure liking, not physical texture, flavour-compound concentration or descriptive intensity. Do not average scores across different attributes as though they were interchangeable. Small internal panels are useful for screening and iteration, but they cannot establish population acceptance. Formal studies need a defined objective, sample-size rationale, randomised serving order, controlled conditions, ethical considerations and an appropriate statistical plan.</p></div>
   </section>
 
   <section class="nm-section nm-cell-intelligence" id="cell-intelligence">
@@ -597,6 +632,8 @@ if (!window.THREE) {
 <script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
 <script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
 <script src="nano-myo-research-notebook.js?v=nano-myo-research-notebook-20261221-v1"></script>
-<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v5"><script src="nano-myo-meat-science.js?v=nano-myo-meat-science-20261221-v1"></script>
+<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v5"></script>
+<script src="nano-myo-meat-science.js?v=nano-myo-meat-science-20261221-v1"></script>
+<script src="nano-myo-sensory-lab.js?v=nano-myo-sensory-lab-20261221-v1"></script>
 </body>
 </html>
