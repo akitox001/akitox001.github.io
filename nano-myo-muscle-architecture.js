@@ -91,6 +91,12 @@ function applyExplorerView(){
  });
  const readout=document.getElementById("maGrainDirection");
  if(readout)readout.textContent=sectionOrientation==="transverse"?"FIBRES / PERPENDICULAR TO CUT":sectionOrientation==="oblique"?"OBLIQUE SECTION / ~45°":"LONGITUDINAL / 0°";
+ const desc=document.getElementById("maSectionDescription");
+ if(desc){
+  const sectionText=sectionOrientation==="whole"?"Whole specimen view.":sectionOrientation==="transverse"?"Transverse plane clips the specimen across its long axis, exposing a fibre cross-section.":sectionOrientation==="oblique"?"Oblique plane intersects the muscle at an angle, so fibre profiles appear diagonally sectioned.":"Longitudinal plane follows the specimen length and reveals the direction of the muscle fibres.";
+  const layerText=tissueLayer==="all"?"All displayed tissue layers are available.":tissueLayer==="muscle"?"Showing contractile muscle fibres and their illustrative striation bands.":tissueLayer==="connective"?"Showing connective partitions and perimysial / outer connective cues.":tissueLayer==="fat"?"Showing illustrative adipose and intramuscular lipid domains only.":"Showing fibre boundary membranes only.";
+  desc.textContent=sectionText+" "+layerText;
+ }
  const cutButton=document.getElementById("maCutaway");
  if(cutButton){cutButton.setAttribute("aria-pressed",String(cutaway));cutButton.textContent=cutaway?"RESTORE FULL VIEW":"TOGGLE CUTAWAY"}
 }
