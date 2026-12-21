@@ -455,3 +455,23 @@ body.nano-page{background:#05070b;color:#e8f0f7;font:16px/1.65 var(--nm-sans);ba
 .nm-rna-annotation p{margin-top:12px}
 @media(max-width:800px){.nm-rna-intro{grid-template-columns:1fr}.nm-rna-actions{justify-content:flex-start}.nm-rna-metrics{grid-template-columns:repeat(2,1fr)}.nm-rna-grid{grid-template-columns:1fr}.nm-rna-fold-content{grid-template-columns:1fr}}
 @media(max-width:540px){.nm-rna-metrics article{padding:11px}.nm-rna-metrics strong{font-size:19px}.nm-rna-card{padding:14px}.nm-rna-card-head{align-items:flex-start;flex-direction:column}.nm-rna-card-head b{text-align:left}}
+
+/* RNAfold import and base-pair visualisation */
+.nm-fold-import{margin-top:18px;padding-top:17px;border-top:1px solid var(--nm-line)}
+.nm-fold-import .nm-field{display:grid;gap:7px;font:8px var(--nm-mono);letter-spacing:.08em;color:#087f8c}
+.nm-fold-import textarea,.nm-fold-import input{width:100%;box-sizing:border-box;background:#f5f8fa;border:1px solid #dce5eb;border-radius:5px;padding:11px;color:#102a43;font:12px var(--nm-mono);letter-spacing:0}
+.nm-fold-import textarea{resize:vertical;min-height:66px}
+.nm-fold-import-row{display:grid;grid-template-columns:minmax(140px,1fr) auto auto;gap:9px;align-items:end;margin-top:10px}
+.nm-fold-result{margin-top:16px;padding:16px;border:1px solid #cbdce4;border-radius:6px;background:#f6fafb}
+.nm-fold-result-head,.nm-fold-result-stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nm-fold-result-head{font:9px var(--nm-mono);color:#087f8c;align-items:center}
+.nm-fold-result-head strong{font:700 20px var(--nm-sans);color:#102a43}
+.nm-fold-result-stats{padding:12px 0;font:9px var(--nm-mono);color:#536b7c}
+.nm-fold-arc-wrap{overflow-x:auto;border:1px solid #e0e9ee;border-radius:5px;background:#fff}
+.nm-fold-arc-wrap svg{display:block;width:100%;min-width:560px;height:auto}
+.nm-fold-arc-wrap .fold-backbone{stroke:#9aabb8;stroke-width:2}
+.nm-fold-arc-wrap .fold-pair{fill:none;stroke:#087f8c;stroke-width:2.2;opacity:.85}
+.nm-fold-arc-wrap .fold-base{fill:#526a7e}
+.nm-fold-arc-wrap .fold-base-paired{fill:#087f8c}
+.nm-fold-arc-wrap .fold-label{font:10px 'JetBrains Mono',monospace;fill:#526a7e}
+@media(max-width:680px){.nm-fold-import-row{grid-template-columns:1fr 1fr}.nm-fold-import-row .nm-field{grid-column:1/-1}}
