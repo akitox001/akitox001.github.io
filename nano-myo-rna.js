@@ -95,6 +95,71 @@ $("copyRnaFasta").addEventListener("click",async()=>{
  try { await copyText(">NANO-MYO_sequence\n"+seq); $("rnaIntelStatus").textContent="FASTA COPIED TO CLIPBOARD"; }
  catch(e){ $("rnaIntelStatus").textContent="COPY BLOCKED / SELECT SEQUENCE MANUALLY"; }
 });
+
+function parseDotBracket(structure) {
+ const s=String(structure||"").replace(/\s+/g,"");
+ if(!s || !/^[().]+$/.test(s)) throw new Error("Use standard dot-bracket notation containing only ., ( and ).");
+ const stack=[], pairs=[], paired=new Set();
+ for(let i=0;i<s.length;i++) {
+  if(s[i]==="(") stack.push(i+1);
+  else if(s[i]===")") {
+   if(!stack.length) throw new Error("Closing bracket at position "+(i+1)+" has no matching opening bracket.");
+   const left=stack.pop(), right=i+1;
+   pairs.push([left,right]); paired.add(left); paired.add(right);
+  }
+ }
+ if(stack.length) throw new Error("There are "+stack.length+" unmatched opening bracket(s).");
+ return {structure:s,pairs:pairs.sort((a,b)=>a[0]-b[0]),paired};
+}
+function renderFoldArc(parsed) {
+ const svg=$("rnaFoldArc"), n=parsed.structure.length, width=900, baseline=188, left=24, right=876, step=n>1?(right-left)/(n-1):0;
+ const x=i=>left+(i-1)*step;
+ const paired=parsed.paired;
+ let out='<line class="fold-backbone" x1="'+left+'" y1="'+baseline+'" x2="'+right+'" y2="'+baseline+'"/>';
+ const maxArc=Math.max(24,Math.min(130,baseline-45));
+ parsed.pairs.forEach(([a,b])=>{
+  const span=b-a, height=Math.min(maxArc,18+span*1.4);
+  const mid=(x(a)+x(b))/2;
+  out+='<path class="fold-pair" d="M '+x(a)+' '+baseline+' Q '+mid+' '+(baseline-height*2)+' '+x(b)+' '+baseline+'"/>';
+ });
+ const stride=Math.max(1,Math.ceil(n/80));
+ for(let i=1;i<=n;i+=stride) {
+  out+='<circle class="'+(paired.has(i)?"fold-base-paired":"fold-base")+'" cx="'+x(i)+'" cy="'+baseline+'" r="2.6"/>';
+  if(i===1 || i===n || i%Math.max(10,stride*10)===0) out+='<text class="fold-label" x="'+x(i)+'" y="211" text-anchor="middle">'+i+'</text>';
+ }
+ svg.innerHTML=out;
+}
+let importedFold=null;
+function importFoldResult() {
+ const seq=getSequence(), dot=$("rnaDotBracket").value;
+ if(!/^[AUGC]+$/.test(seq)) { $("rnaFoldImportStatus").textContent="Active transcript is not a valid A/U/G/C sequence."; return; }
+ try {
+  const parsed=parseDotBracket(dot);
+  if(parsed.structure.length!==seq.length) throw new Error("Structure length ("+parsed.structure.length+") must equal active sequence length ("+seq.length+").");
+  const mfe=Number($("rnaMfeInput").value);
+  if($("rnaMfeInput").value.trim()==="" || !Number.isFinite(mfe)) throw new Error("Enter the MFE value reported by RNAfold, in kcal/mol.");
+  importedFold={sequence:seq,structure:parsed.structure,pairs:parsed.pairs,mfe};
+  $("rnaFoldResult").hidden=false;
+  $("rnaFoldMfe").textContent=mfe.toFixed(2)+" kcal·mol⁻¹";
+  $("rnaFoldPairCount").textContent=parsed.pairs.length+" base pairs";
+  $("rnaFoldUnpaired").textContent=(seq.length-parsed.paired.size)+" unpaired nt";
+  $("rnaFoldLength").textContent=seq.length+" nt";
+  renderFoldArc(parsed);
+  if(window.NanoMyoRNA) window.NanoMyoRNA.applyFoldingPairs(parsed.pairs);
+  $("rnaFoldImportStatus").textContent="Imported structure validated against the current sequence. Source: user-pasted ViennaRNA RNAfold output. Confirm the copied sequence and selected folding settings at source.";
+ } catch(e) {
+  $("rnaFoldImportStatus").textContent="IMPORT REJECTED: "+e.message;
+ }
+}
+function clearFoldResult() {
+ importedFold=null;
+ $("rnaFoldResult").hidden=true;
+ $("rnaFoldImportStatus").textContent="Imported fold cleared. No folding result is currently displayed.";
+ if(window.NanoMyoRNA) window.NanoMyoRNA.clearFoldingPairs();
+}
+$("importRnaFold").addEventListener("click",importFoldResult);
+$("clearRnaFold").addEventListener("click",clearFoldResult);
+
 $("openViennaRnafold").addEventListener("click",async()=>{
  const seq=getSequence(); if(!/^[AUGC]+$/.test(seq)){ $("rnaIntelStatus").textContent="INVALID SEQUENCE / OPEN CANCELLED"; return; }
  const popup=window.open("https://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi","_blank"); if(popup) popup.opener=null;
