@@ -79,48 +79,103 @@ function mat(color,rough=.72,transparent=false,opacity=1){return new THREE.MeshS
 function cylinderBetween(group,a,b,r,color,material){const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),7,1),material||mat(color));mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(mesh);return mesh}
 function rebuild(){
  if(!renderer||!root)return;clearRoot();
- const p=profile,ab=abundance/100;
- const molScale=scale/100;
- const fiberRadius=(.105+p.fiber*.032)*(molecule==="myofibril"?( .82+ab*.38)*molScale:1);
+ const p=profile,ab=abundance/100,molScale=scale/100;
+ const fiberRadius=(.075+p.fiber*.018)*(molecule==="myofibril"?( .88+ab*.24)*molScale:1);
  const matrix=p.collagen*(molecule==="collagen"?.35+ab*1.3:1);
  const fat=p.fat*(molecule==="lipid"?.15+ab*1.8:1);
  const pigment=p.pigment*(molecule==="myoglobin"?( .2+ab*1.5)*molScale:1);
  const fiberColor=new THREE.Color(p.color).lerp(new THREE.Color(0x5e272c),clamp(pigment*.42,0,.48));
- const membrane=molecule==="membrane"?( .018+ab*.025)*molScale:.018;
+ const membrane=molecule==="membrane"?( .012+ab*.018)*molScale:.009;
  const sarco=molecule==="calcium"?( .84+ab*.34)*molScale:1;
- const xLength=4.5;
- // Four-by-four fascicle field; each fascicle contains one central and six peripheral muscle fibres.
- const rows=4,cols=4;
- const fibers=[];
- for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-  const bundle=new THREE.Group(),cx=(col-(cols-1)/2)*.88,cz=(row-(rows-1)/2)*.88;
-  const bundleRadius=.39*(1+matrix*.12)*(molecule==="collagen"?molScale:1);
-  const sheath=new THREE.Mesh(new THREE.CylinderGeometry(bundleRadius,bundleRadius,xLength+0.08,10,1,true),mat(0xd4b995,.8,true,cutaway?.22:.5));
-  sheath.rotation.z=Math.PI/2;sheath.position.set(cx,0,cz);bundle.add(sheath);
-  for(let fi=0;fi<7;fi++){
-   const ang=(fi-1)*Math.PI*2/6,off=fi===0?0:.165;
-   const fy=fi===0?0:Math.cos(ang)*off,fz=fi===0?0:Math.sin(ang)*off;
-   const radiusF=fiberRadius*(.82+((fi+col+row)%3)*.07);
-   const fiber=new THREE.Mesh(new THREE.CylinderGeometry(radiusF,radiusF,xLength*(p.segmented?.72:1),9,1),mat(fiberColor));
-   fiber.rotation.z=Math.PI/2;fiber.position.set(cx,fy+Math.sin(col*.6)*.07,cz+fz);bundle.add(fiber);
-   const boundary=new THREE.Mesh(new THREE.CylinderGeometry(radiusF+membrane,radiusF+membrane,xLength*(p.segmented?.72:1)+.015,8,1,true),mat(0xd5b68b,.8,true,cutaway?.1:.25));boundary.rotation.z=Math.PI/2;boundary.position.copy(fiber.position);bundle.add(boundary);
-   const bands=molecule==="myofibril"?Math.max(2,Math.round(3+ab*6)):3;
-   for(let k=0;k<bands;k++){const xx=-xLength*.42+(k/(Math.max(1,bands-1)))*xLength*.84;const band=new THREE.Mesh(new THREE.CylinderGeometry(radiusF*1.015,radiusF*1.015,.025*sarco,8),mat(0xf0b29a,.65,true,.48));band.rotation.z=Math.PI/2;band.position.set(cx+xx,fy+Math.sin(col*.6)*.07,cz+fz);bundle.add(band)}
-   fibers.push({x:cx,y:fy,z:cz+fz,r:radiusF});
+ const xLength=4.55;
+ // The specimen is an irregular, tapered muscle section rather than a rectangular bundle tray.
+ // Build an organic breast-shaped envelope around densely packed fascicles.
+ const envelopeGeo=new THREE.BufferGeometry(),verts=[],indices=[];
+ const rings=22,sides=40;
+ for(let i=0;i<=rings;i++){
+  const t=i/rings,phase=Math.PI*t;
+  const taper=Math.pow(Math.sin(phase),.62);
+  const ry=1.08*taper*(.94+.06*Math.sin(phase*3));
+  const rz=1.58*taper*(.93+.07*Math.sin(phase*2+.5));
+  const x=(t-.5)*xLength;
+  const centerY=.10*Math.sin(phase)-.04*Math.cos(phase*2);
+  for(let j=0;j<=sides;j++){
+   const a=j/sides*Math.PI*2;
+   const ripple=1+.018*Math.sin(a*5+phase*4)+.012*Math.cos(a*3-phase*5);
+   verts.push(x,centerY+Math.cos(a)*ry*ripple,Math.sin(a)*rz*ripple);
+  }
+ }
+ for(let i=0;i<rings;i++)for(let j=0;j<sides;j++){
+  const a=i*(sides+1)+j,b=a+sides+1;
+  indices.push(a,b,a+1,b,b+1,a+1);
+ }
+ envelopeGeo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));
+ envelopeGeo.setIndex(indices);envelopeGeo.computeVertexNormals();
+ const envelopeMat=new THREE.MeshStandardMaterial({color:new THREE.Color(p.color).lerp(new THREE.Color(0xe0b9a5),.24),roughness:.88,transparent:true,opacity:cutaway?.055:.20,side:THREE.DoubleSide,depthWrite:false});
+ const envelope=new THREE.Mesh(envelopeGeo,envelopeMat);root.add(envelope);
+ // A fine outer connective-tissue rim gives the specimen a recognisable cut-meat silhouette.
+ const rimMat=mat(0xe0c9ad,.9,true,cutaway?.12:.34);
+ const rimGeo=new THREE.BufferGeometry(),rimPts=[];
+ for(let j=0;j<=64;j++){const a=j/64*Math.PI*2;rimPts.push(new THREE.Vector3(0,.98*Math.cos(a),1.43*Math.sin(a)))}
+ const rimLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rimPts),new THREE.LineBasicMaterial({color:0xd8c4a7,transparent:true,opacity:cutaway?.18:.48}));
+ rimLine.position.x=-xLength*.47;root.add(rimLine);
+ // Fascicles are packed in a rounded cross-section, with ten separately visible fibres per fascicle.
+ const centers=[];
+ for(let row=-2;row<=2;row++)for(let col=-2;col<=2;col++){
+  const y=row*.405+(Math.abs(col)%2)*.10,z=col*.59;
+  if((y/1.03)**2+(z/1.48)**2<.94)centers.push({y,z});
+ }
+ const fibreMat=mat(fiberColor,.78),sheathMat=mat(0xe0c9a6,.85,true,cutaway?.16:.30);
+ centers.forEach((c,bi)=>{
+  const bundle=new THREE.Group();
+  const bundleR=.285*(1+matrix*.10)*(molecule==="collagen"?molScale:1);
+  const bundleLen=xLength*(.86+((bi*7)%5)*.025);
+  const sheath=new THREE.Mesh(new THREE.CylinderGeometry(bundleR*.98,bundleR,bundleLen,12,1,true),sheathMat);
+  sheath.rotation.z=Math.PI/2;sheath.position.set(0,c.y,c.z);bundle.add(sheath);
+  for(let fi=0;fi<10;fi++){
+   const angle=fi*Math.PI*2/9,off=fi===0?0:.155;
+   const fy=c.y+(fi===0?0:Math.cos(angle)*off);
+   const fz=c.z+(fi===0?0:Math.sin(angle)*off);
+   const r=fiberRadius*(.88+((fi+bi)%4)*.045);
+   const len=bundleLen*(.91+((fi*3+bi)%5)*.018);
+   const leanY=Math.sin(bi*.8+fi)*.035,leanZ=Math.cos(bi*.65+fi)*.035;
+   const fibre=new THREE.Mesh(new THREE.CylinderGeometry(r*.94,r,len,8,1),fibreMat);
+   fibre.position.set(leanY*.5,fy,fz+leanZ*.5);
+   fibre.rotation.z=Math.PI/2+leanY*.10;fibre.rotation.y=leanZ*.10;bundle.add(fibre);
+   const boundary=new THREE.Mesh(new THREE.CylinderGeometry(r+membrane,r+membrane,len+.012,7,1,true),mat(0xe3c9a5,.85,true,cutaway?.07:.16));
+   boundary.position.copy(fibre.position);boundary.rotation.copy(fibre.rotation);bundle.add(boundary);
+   const bands=molecule==="myofibril"?Math.max(2,Math.round(3+ab*5)):2;
+   for(let k=0;k<bands;k++){
+    const xx=-len*.42+(k/Math.max(1,bands-1))*len*.84;
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(r*1.015,r*1.015,.018*sarco,7),mat(0xf1c0a5,.7,true,.38));
+    band.rotation.z=Math.PI/2+leanY*.10;band.rotation.y=leanZ*.10;band.position.set(fibre.position.x+xx,fy,fz+leanZ*.5);bundle.add(band);
+   }
   }
   root.add(bundle);
+ });
+ // Perimysial connective seams run between fascicles; these are intentionally subtle.
+ const seamMat=mat(0xe3d0b2,.9,true,clamp(.10+matrix*.22,.10,.42));
+ for(let i=0;i<centers.length;i++){
+  const c=centers[i];
+  const strand=new THREE.Mesh(new THREE.CylinderGeometry(.012+matrix*.012,.018+matrix*.014,xLength*.78,5,1),seamMat);
+  strand.rotation.z=Math.PI/2;strand.position.set(0,c.y+.25,c.z+.25);root.add(strand);
  }
- // Connective partitions between fascicles: stylised endomysial / perimysial sheets.
- const connectiveMat=mat(0xd6c09a,.85,true,clamp(.12+matrix*.35,.12,.72));
- for(let i=0;i<5;i++){const z=(i-2)*.72;const sheet=new THREE.Mesh(new THREE.BoxGeometry(xLength+.15,.018+matrix*.07, .025+matrix*.05),connectiveMat);sheet.position.set(0,.34,z);root.add(sheet)}
- // Lipid domains sit between bundles; they are not attached to contractile filaments.
- const lipidCount=Math.round(4+fat*38);
- for(let i=0;i<lipidCount;i++){const x=((i*37)%100)/100*3.3-1.65,y=((i*19)%100)/100*.85-.42,z=((i*53)%100)/100*2.3-1.15;const r=(.035+fat*.07+((i%4)*.008))*(molecule==="lipid"?molScale:1);const droplet=new THREE.Mesh(new THREE.SphereGeometry(r,7,5),mat(0xe0b96b,.38));droplet.position.set(x,y,z);root.add(droplet)}
- // Species-dependent myotome segmentation shown as faint transverse partitions.
- if(p.segmented){for(let i=-2;i<=2;i++){const plate=new THREE.Mesh(new THREE.BoxGeometry(.025,1.35,2.7),mat(0xcbb89a,.9,true,.22));plate.position.x=i*.78;root.add(plate)}}
- // A neutral base plate anchors the tissue volume.
- const base=new THREE.Mesh(new THREE.BoxGeometry(5.15,.035,4.15),mat(0x233435));base.position.y=-.66;root.add(base);
- if(cutaway){root.children.forEach((o,i)=>{if(i%2===0&&o.material){o.material.transparent=true;o.material.opacity=.3}})}
+ // Intramuscular lipid domains sit in the connective spaces between fascicles.
+ const lipidCount=Math.round(10+fat*54);
+ for(let i=0;i<lipidCount;i++){
+  const x=((i*37)%101)/101*3.5-1.75,y=((i*19)%97)/97*1.75-.875,z=((i*53)%103)/103*2.6-1.3;
+  if((y/1.02)**2+(z/1.48)**2>1)continue;
+  const r=(.025+fat*.045+((i%4)*.006))*(molecule==="lipid"?molScale:1);
+  const droplet=new THREE.Mesh(new THREE.SphereGeometry(r,7,5),mat(0xe0b96b,.42));
+  droplet.position.set(x,y,z);root.add(droplet);
+ }
+ // Fish and snake presets retain a subtle myotomal partition cue.
+ if(p.segmented){for(let i=-2;i<=2;i++){
+  const plate=new THREE.Mesh(new THREE.BoxGeometry(.018,1.35,2.35),mat(0xcbb89a,.9,true,.12));
+  plate.position.x=i*.78;root.add(plate);
+ }}
+ // No display plinth: the specimen floats as a cut of muscle tissue.
+ if(cutaway){root.children.forEach((o,i)=>{if(i%3===0&&o.material){o.material.transparent=true;o.material.opacity=Math.min(o.material.opacity||.25,.16)}})}
  renderer.render(scene,camera);
 }
 function loadGroup(){const group=$("maGroup").value;const list=profiles[group];$("maSpecies").innerHTML=list.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join("");profile=list[0];setText();rebuild()}
