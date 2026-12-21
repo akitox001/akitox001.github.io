@@ -67,19 +67,20 @@ function cylinderBetween(group,a,b,r,color,material){const d=new THREE.Vector3()
 function rebuild(){
  if(!renderer||!root)return;clearRoot();
  const p=profile,ab=abundance/100,sc=scale/100;
- const fiberRadius=(.12+p.fiber*.055)*sc*(molecule==="myofibril"?.82+ab*.38:1);
+ const molScale=scale/100;
+ const fiberRadius=(.12+p.fiber*.055)*(molecule==="myofibril"?( .82+ab*.38)*molScale:1);
  const matrix=p.collagen*(molecule==="collagen"?.35+ab*1.3:1);
  const fat=p.fat*(molecule==="lipid"?.15+ab*1.8:1);
- const pigment=p.pigment*(molecule==="myoglobin"?.2+ab*1.5:1);
+ const pigment=p.pigment*(molecule==="myoglobin"?( .2+ab*1.5)*molScale:1);
  const fiberColor=new THREE.Color(p.color).lerp(new THREE.Color(0x5e272c),clamp(pigment*.42,0,.48));
- const membrane=molecule==="membrane"?.018+ab*.025:.018;
- const sarco=molecule==="calcium"?.84+ab*.34:1;
+ const membrane=molecule==="membrane"?( .018+ab*.025)*molScale:.018;
+ const sarco=molecule==="calcium"?( .84+ab*.34)*molScale:1;
  const xLength=4.25;
  const rows=3,cols=4;
  const fibers=[];
  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
   const bundle=new THREE.Group(),cx=(col-(cols-1)/2)*.72,cz=(row-(rows-1)/2)*.72;
-  const bundleRadius=.31*sc*(1+matrix*.12);
+  const bundleRadius=.31*(1+matrix*.12)*(molecule==="collagen"?molScale:1);
   const sheath=new THREE.Mesh(new THREE.CylinderGeometry(bundleRadius,bundleRadius,xLength+0.08,10,1,true),mat(0xd4b995,.8,true,cutaway?.22:.5));
   sheath.rotation.z=Math.PI/2;sheath.position.set(cx,0,cz);bundle.add(sheath);
   for(let fi=0;fi<5;fi++){
@@ -90,7 +91,7 @@ function rebuild(){
    fiber.rotation.z=Math.PI/2;fiber.position.set(cx,fy+Math.sin(col*.6)*.07,cz+fz);bundle.add(fiber);
    const boundary=new THREE.Mesh(new THREE.CylinderGeometry(radiusF+membrane,radiusF+membrane,xLength*(p.segmented?.72:1)+.015,8,1,true),mat(0xd5b68b,.8,true,cutaway?.1:.25));boundary.rotation.z=Math.PI/2;boundary.position.copy(fiber.position);bundle.add(boundary);
    const bands=molecule==="myofibril"?Math.max(2,Math.round(3+ab*6)):3;
-   for(let k=0;k<bands;k++){const xx=-xLength*.42+(k/(Math.max(1,bands-1)))*xLength*.84;const band=new THREE.Mesh(new THREE.CylinderGeometry(radiusF*1.015,radiusF*1.015,.025*sc*sarco,8),mat(0xf0b29a,.65,true,.48));band.rotation.z=Math.PI/2;band.position.set(cx+xx,fy+Math.sin(col*.6)*.07,cz+fz);bundle.add(band)}
+   for(let k=0;k<bands;k++){const xx=-xLength*.42+(k/(Math.max(1,bands-1)))*xLength*.84;const band=new THREE.Mesh(new THREE.CylinderGeometry(radiusF*1.015,radiusF*1.015,.025*sarco,8),mat(0xf0b29a,.65,true,.48));band.rotation.z=Math.PI/2;band.position.set(cx+xx,fy+Math.sin(col*.6)*.07,cz+fz);bundle.add(band)}
    fibers.push({x:cx,y:fy,z:cz+fz,r:radiusF});
   }
   root.add(bundle);
@@ -100,7 +101,7 @@ function rebuild(){
  for(let i=0;i<5;i++){const z=(i-2)*.72;const sheet=new THREE.Mesh(new THREE.BoxGeometry(xLength+.15,.018+matrix*.07, .025+matrix*.05),connectiveMat);sheet.position.set(0,.34,z);root.add(sheet)}
  // Lipid domains sit between bundles; they are not attached to contractile filaments.
  const lipidCount=Math.round(4+fat*38);
- for(let i=0;i<lipidCount;i++){const x=((i*37)%100)/100*3.3-1.65,y=((i*19)%100)/100*.85-.42,z=((i*53)%100)/100*2.3-1.15;const r=.035+fat*.07+((i%4)*.008);const droplet=new THREE.Mesh(new THREE.SphereGeometry(r,7,5),mat(0xe0b96b,.38));droplet.position.set(x,y,z);root.add(droplet)}
+ for(let i=0;i<lipidCount;i++){const x=((i*37)%100)/100*3.3-1.65,y=((i*19)%100)/100*.85-.42,z=((i*53)%100)/100*2.3-1.15;const r=(.035+fat*.07+((i%4)*.008))*(molecule==="lipid"?molScale:1);const droplet=new THREE.Mesh(new THREE.SphereGeometry(r,7,5),mat(0xe0b96b,.38));droplet.position.set(x,y,z);root.add(droplet)}
  // Species-dependent myotome segmentation shown as faint transverse partitions.
  if(p.segmented){for(let i=-2;i<=2;i++){const plate=new THREE.Mesh(new THREE.BoxGeometry(.025,1.35,2.7),mat(0xcbb89a,.9,true,.22));plate.position.x=i*.78;root.add(plate)}}
  // A neutral base plate anchors the tissue volume.
