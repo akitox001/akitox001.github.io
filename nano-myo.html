@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-black-molecular-20261218-v5">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-rna-intelligence-20261221-v1">
 </head>
 <body class="nano-page">
 <header class="nm-header">
@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
 
@@ -85,6 +85,42 @@
       </aside>
     </div>
     <div class="nm-molecule-note"><b>STRUCTURAL NOTE</b><p>The chain is a visual teaching model of phosphate–ribose–base connectivity and a 5′→3′ transcript. Region labels are illustrative, not sequence annotation. DHA and EPA are fatty acids, not RNA nucleotides: they cannot be inserted into an A/U/G/C sequence. Explore them in the separate LNP membrane or cargo workbench instead. This is not an experimentally determined mRNA structure, a secondary-structure prediction, or atom-coordinate data. Real RNA folds into sequence-dependent structures.</p></div>
+  </section>
+
+  <section class="nm-section nm-rna-intelligence" id="rna-intelligence">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">SEQUENCE ANALYSIS / STAGE 01</p><h2>RNA <em>intelligence.</em></h2></div><span class="nm-code">RNA / COMPUTATIONAL LAYER</span></div>
+    <div class="nm-rna-intro">
+      <div><span class="nm-rna-label">INPUT SOURCE</span><h3>Analyse the active transcript</h3><p>This module reads the sequence in the mRNA editor above. Edit that sequence, then run the analysis here. The built-in checks are sequence arithmetic and candidate ORF scanning—not a prediction of expression, translation efficiency or biological activity.</p></div>
+      <div class="nm-rna-actions"><button class="nm-button nm-button-primary" type="button" id="runRnaAnalysis">ANALYSE CURRENT SEQUENCE</button><button class="nm-button" type="button" id="copyRnaFasta">COPY FASTA</button><button class="nm-button" type="button" id="openViennaRnafold">OPEN VIENNA RNAFOLD ↗</button></div>
+    </div>
+    <div class="nm-rna-metrics" aria-live="polite">
+      <article><small>NUCLEOTIDE COUNT</small><strong id="rnaIntelLength">—</strong></article>
+      <article><small>GC CONTENT</small><strong id="rnaIntelGc">—</strong></article>
+      <article><small>AU CONTENT</small><strong id="rnaIntelAu">—</strong></article>
+      <article><small>CpG DINUCLEOTIDES</small><strong id="rnaIntelCpg">—</strong></article>
+      <article><small>LONGEST HOMOPOLYMER</small><strong id="rnaIntelRun">—</strong></article>
+    </div>
+    <div class="nm-rna-grid">
+      <article class="nm-rna-card">
+        <div class="nm-rna-card-head"><span>01 / BASE COMPOSITION</span><b id="rnaIntelStatus">WAITING FOR INPUT</b></div>
+        <div class="nm-base-composition" id="rnaBaseComposition"><p>Run analysis to inspect nucleotide composition.</p></div>
+        <div class="nm-rna-footnote">Percentages are calculated from the entered sequence only. They do not indicate transcript quality or expression.</div>
+      </article>
+      <article class="nm-rna-card">
+        <div class="nm-rna-card-head"><span>02 / CANDIDATE CODING REGIONS</span><b>THREE FORWARD FRAMES</b></div>
+        <div id="rnaOrfResults" class="nm-orf-results"><p>Candidate AUG-to-stop open reading frames will appear here.</p></div>
+        <div class="nm-rna-footnote">ORF scanning is a sequence annotation aid. A start-to-stop ORF is not proof that the transcript is translated, correctly processed or biologically functional.</div>
+      </article>
+    </div>
+    <div class="nm-rna-card nm-rna-fold-card">
+      <div class="nm-rna-card-head"><span>03 / SECONDARY STRUCTURE ENGINE</span><b>VIENNA RNAFOLD</b></div>
+      <div class="nm-rna-fold-content"><div><h3>Thermodynamic folding is a separate computation.</h3><p>Use ViennaRNA RNAfold to calculate a minimum-free-energy (MFE) secondary structure and, optionally, partition-function/base-pair probability information. The button above copies the active sequence and opens the official service; paste the sequence into its input field and submit it there.</p><p class="nm-rna-caution">This website does not currently submit sequences to ViennaRNA automatically. No folding structure or ΔG value is fabricated or inferred by this browser module.</p></div><a href="https://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi" target="_blank" rel="noopener">OPEN OFFICIAL RNAFOLD SERVICE ↗</a></div>
+    </div>
+    <div class="nm-rna-card nm-rna-annotation">
+      <div class="nm-rna-card-head"><span>04 / ANNOTATION LIMITS</span><b>READ BEFORE INTERPRETATION</b></div>
+      <p id="rnaRegionAnnotation">Candidate 5′ UTR, coding region and 3′ UTR boundaries will be shown only when a complete AUG-to-stop ORF is detected. These are computational candidates, not experimentally verified transcript annotations.</p>
+      <p>Modified nucleotides such as m⁶A or pseudouridine, cap structure, poly(A) tail, sequence context, ionic conditions and RNA-binding proteins can alter real-world behaviour. This simple sequence analyser does not model those features.</p>
+    </div>
   </section>
 
   <section class="nm-molecule-section" id="lnp-structure">
@@ -373,5 +409,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="nano-myo-structure.js?v=nano-myo-structure-20261218-v4"></script>
 <script src="nano-myo.js?v=nano-myo-research-engine-20261218-v2"></script>
+<script src="nano-myo-rna.js?v=nano-myo-rna-intelligence-20261221-v1"></script>
 </body>
 </html>
