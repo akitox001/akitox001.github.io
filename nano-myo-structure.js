@@ -10,6 +10,7 @@ let selectedIndex = 0;
 let mrnaView = null;
 let lnpView = null;
 let currentComposition = null;
+let activeFoldingPairs = [];
 
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 function cleanSequence(v) { return String(v || "").toUpperCase().replace(/T/g, "U").replace(/[^ACGU]/g, ""); }
@@ -190,6 +191,16 @@ function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
     view.addBond(group, phosphate, sugar, 0xb6c6d6, 0.022 * scale, info);
     view.addBond(group, sugar, base, 0x6a7c8f, 0.018 * scale, info);
     if (i > 0) view.addBond(group, positions[i - 1].sugar, phosphate, 0x758aa0, 0.021 * scale, info);
+  }
+  if (clickable && activeFoldingPairs.length) {
+    activeFoldingPairs.forEach(pair => {
+      const a = positions[pair[0] - 1], b = positions[pair[1] - 1];
+      if (!a || !b) return;
+      const p1 = a.base.clone(), p2 = b.base.clone();
+      view.addBond(group, p1, p2, 0x36d6c4, 0.026 * scale, {
+        kind: "basePair", pair: [pair[0], pair[1]], label: "RNA base pair"
+      });
+    });
   }
   const capPosition = positions[0].phosphate.clone().add(new THREE.Vector3(-0.22 * scale, 0.28 * scale, 0));
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.19 * scale, 14, 10), view.addMaterial(0xffc857));
@@ -558,6 +569,16 @@ function initialize() {
   setOmegaMode();
   drawLnp();
 }
+window.NanoMyoRNA = {
+  applyFoldingPairs(pairs) {
+    activeFoldingPairs = Array.isArray(pairs) ? pairs.slice() : [];
+    renderRna();
+  },
+  clearFoldingPairs() {
+    activeFoldingPairs = [];
+    renderRna();
+  }
+};
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
 else initialize();
 })();
