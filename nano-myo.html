@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-rna-intelligence-20261221-v1">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-rna-intelligence-20261221-v2">
 </head>
 <body class="nano-page">
 <header class="nm-header">
@@ -114,7 +114,18 @@
     </div>
     <div class="nm-rna-card nm-rna-fold-card">
       <div class="nm-rna-card-head"><span>03 / SECONDARY STRUCTURE ENGINE</span><b>VIENNA RNAFOLD</b></div>
-      <div class="nm-rna-fold-content"><div><h3>Thermodynamic folding is a separate computation.</h3><p>Use ViennaRNA RNAfold to calculate a minimum-free-energy (MFE) secondary structure and, optionally, partition-function/base-pair probability information. The button above copies the active sequence and opens the official service; paste the sequence into its input field and submit it there.</p><p class="nm-rna-caution">This website does not currently submit sequences to ViennaRNA automatically. No folding structure or ΔG value is fabricated or inferred by this browser module.</p></div><a href="https://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi" target="_blank" rel="noopener">OPEN OFFICIAL RNAFOLD SERVICE ↗</a></div>
+      <div class="nm-rna-fold-content"><div><h3>Import a real thermodynamic fold.</h3><p>Run the active transcript through ViennaRNA RNAfold, then paste its dot-bracket structure and MFE value below. The importer checks sequence identity, structure length and balanced base-pair brackets before displaying the result.</p><p class="nm-rna-caution">The fold and energy remain ViennaRNA-reported inputs. NANO-MYO does not calculate them or infer experimental stability.</p></div><a href="https://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi" target="_blank" rel="noopener">OPEN OFFICIAL RNAFOLD SERVICE ↗</a></div>
+      <div class="nm-fold-import">
+        <label class="nm-field">RNAFOLD DOT-BRACKET STRUCTURE<textarea id="rnaDotBracket" rows="3" spellcheck="false" placeholder="Paste structure, e.g. (((...)))..."></textarea></label>
+        <div class="nm-fold-import-row"><label class="nm-field">MFE / kcal·mol⁻¹<input id="rnaMfeInput" type="number" step="any" placeholder="e.g. -12.40"></label><button class="nm-button nm-button-primary" id="importRnaFold" type="button">IMPORT FOLD RESULT</button><button class="nm-button" id="clearRnaFold" type="button">CLEAR</button></div>
+        <p id="rnaFoldImportStatus" class="nm-rna-footnote" aria-live="polite">No fold result imported. Results will be labelled with the supplied source and current sequence.</p>
+      </div>
+      <div id="rnaFoldResult" class="nm-fold-result" hidden>
+        <div class="nm-fold-result-head"><span>IMPORTED VIENNARNA RESULT</span><strong id="rnaFoldMfe">—</strong></div>
+        <div class="nm-fold-result-stats"><span id="rnaFoldPairCount">—</span><span id="rnaFoldUnpaired">—</span><span id="rnaFoldLength">—</span></div>
+        <div class="nm-fold-arc-wrap"><svg id="rnaFoldArc" viewBox="0 0 900 230" role="img" aria-label="RNA secondary structure base-pair arc diagram"></svg></div>
+        <p class="nm-rna-footnote">Arc diagram is a 2D representation of the imported dot-bracket pairs. Corresponding pair links are also overlaid on the illustrative 3D nucleotide strand. Neither display represents experimentally determined atomic coordinates.</p>
+      </div>
     </div>
     <div class="nm-rna-card nm-rna-annotation">
       <div class="nm-rna-card-head"><span>04 / ANNOTATION LIMITS</span><b>READ BEFORE INTERPRETATION</b></div>
