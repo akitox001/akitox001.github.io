@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#muscle-architecture">MUSCLE ARCHITECTURE</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
 
@@ -250,6 +250,35 @@
   </section>
 
 
+
+
+  <section class="nm-section nm-muscle-lab" id="muscle-architecture">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">TISSUE MORPHOLOGY / STAGE 06</p><h2>Muscle <em>architecture.</em></h2></div><span class="nm-code">360° / MOLECULAR INTERFACE</span></div>
+    <div class="nm-muscle-intro"><div><span class="nm-ma-kicker">SPECIES → TISSUE → MOLECULAR CONTEXT</span><h3>Explore the structure behind the cut.</h3><p>Choose an animal group and species, rotate a procedural muscle-tissue model, then change the selected molecular component to explore how a conceptual tissue representation responds.</p></div><div class="nm-ma-note"><b>MODEL STATUS / CONCEPTUAL</b><span>Species presets are qualitative morphology references. Molecular controls change visual parameters only; they are not validated biological predictions.</span></div></div>
+    <div class="nm-ma-top-controls">
+      <label class="nm-field">ANIMAL GROUP<select id="maGroup"><option value="fish">Fish</option><option value="poultry">Poultry</option><option value="red">Red meat</option><option value="game">Game meat</option><option value="reptile">Reptiles</option></select></label>
+      <label class="nm-field">SPECIES / MODEL<select id="maSpecies"></select></label>
+      <div class="nm-ma-species-note"><span id="maSpeciesLatin">SPECIES PROFILE</span><p id="maSpeciesDesc">Select a species to load its representative muscle architecture.</p></div>
+    </div>
+    <div class="nm-ma-view-layout">
+      <div class="nm-panel nm-ma-view-panel">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">INTERACTIVE TISSUE MODEL / 360°</span><h3 id="maViewTitle">Chicken skeletal muscle</h3></div><span class="nm-live-indicator">● WEBGL / ACTIVE</span></div>
+        <div id="maViewport" class="nm-ma-viewport"><div class="nm-3d-loading">INITIALISING MUSCLE MODEL…</div></div>
+        <div class="nm-ma-view-tools"><button id="maReset" type="button" class="nm-button">RESET 360°</button><button id="maCutaway" type="button" class="nm-button" aria-pressed="false">TOGGLE CUTAWAY</button><span>DRAG / ORBIT · SCROLL / ZOOM · TOUCH / ROTATE</span></div>
+        <div class="nm-ma-legend"><span><i class="ma-legend-fibre"></i>Muscle fibres</span><span><i class="ma-legend-sheath"></i>Connective tissue</span><span><i class="ma-legend-fat"></i>Adipose / lipid domains</span><span><i class="ma-legend-stripe"></i>Sarcomere bands</span></div>
+      </div>
+      <aside class="nm-panel nm-ma-control">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">MOLECULAR INTERFACE</span><h3>Change the component</h3></div></div>
+        <label class="nm-field">MOLECULAR COMPONENT<select id="maMolecule"><option value="myofibril">Actin + myosin / myofibrils</option><option value="collagen">Collagen I / III</option><option value="myoglobin">Myoglobin</option><option value="lipid">Intramuscular triglyceride</option><option value="membrane">Phospholipid membrane</option><option value="calcium">Calcium / contraction state</option></select></label>
+        <div class="nm-ma-molecule-card"><span id="maMolClass">CONTRACTILE PROTEINS</span><h4 id="maMolTitle">Actin + myosin</h4><p id="maMolDesc">Myofibrillar proteins form the contractile apparatus and contribute to the repeating sarcomere organisation.</p><small id="maMolEffect">VISUAL EFFECT / MYOFIBRIL DENSITY + STRIATION</small></div>
+        <label class="nm-field nm-ma-slider-label"><span>RELATIVE VISUAL ABUNDANCE</span><output id="maAbundanceValue">50 / 100</output><input id="maAbundance" type="range" min="0" max="100" value="50"></label>
+        <label class="nm-field nm-ma-slider-label"><span>DISPLAY SCALE / SIZE</span><output id="maScaleValue">100%</output><input id="maScale" type="range" min="60" max="150" value="100"></label>
+        <div class="nm-ma-readouts"><div><span>FIBRE DIAMETER INDEX</span><b id="maFibreReadout">—</b></div><div><span>CONNECTIVE MATRIX</span><b id="maMatrixReadout">—</b></div><div><span>LIPID DOMAIN INDEX</span><b id="maLipidReadout">—</b></div></div>
+        <p class="nm-ma-warning">The abundance and scale sliders are dimensionless display controls. They do not represent measured concentrations, molecular weights, physiological ranges or predicted changes in real tissue.</p>
+      </aside>
+    </div>
+    <div class="nm-ma-interpretation"><div><b>WHAT CHANGES IN THE MODEL</b><p id="maInterpretation">Select a molecular component to see which visual feature it influences and what that does—and does not—mean biologically.</p></div><div><b>SCIENTIFIC BOUNDARY</b><p>Real muscle structure depends on species, muscle type, fibre type, age, activity, post-mortem state and processing. Molecular dimensions are not directly interchangeable with whole-fibre dimensions. This is a multiscale teaching model, not molecular dynamics, histology reconstruction or a meat-quality predictor.</p></div></div>
+  </section>
 
   <section class="nm-section nm-research-notebook" id="research-notebook">
     <div class="nm-section-head"><div><p class="nm-eyebrow">EXPERIMENTAL INTELLIGENCE / STAGE 05</p><h2>Research <em>notebook.</em></h2></div><span class="nm-code">NMY / RECORDS</span></div>
@@ -513,5 +542,6 @@
 <script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
 <script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
 <script src="nano-myo-research-notebook.js?v=nano-myo-research-notebook-20261221-v1"></script>
+<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v1"></script>
 </body>
 </html>
