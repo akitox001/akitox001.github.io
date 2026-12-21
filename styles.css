@@ -3255,3 +3255,25 @@ html.cover-open .site-shell {
     font-size: 9px !important;
   }
 }
+
+
+/* HOMEPAGE HERO — precision plating photograph / 21 Dec 2026 */
+.visual-hero .hero-scene {
+  left: auto;
+  right: 0;
+  width: 64%;
+  background-image: url("assets/akito-hero-plating.webp?v=akito-hero-plating-20261221-v1");
+  background-size: cover;
+  background-position: 20% calc(50% + var(--hero-parallax, 0px));
+  background-repeat: no-repeat;
+  background-color: #080808;
+}
+.visual-hero .hero-scene img { display: none; }
+@media (max-width: 680px) {
+  .visual-hero .hero-scene {
+    width: 100%;
+    background-image: url("assets/akito-hero-plating.webp?v=akito-hero-plating-20261221-v1");
+    background-size: cover;
+    background-position: 10% calc(50% + var(--parallax-y, 0px));
+  }
+}
