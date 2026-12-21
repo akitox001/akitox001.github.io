@@ -592,3 +592,48 @@ body.nano-page{background:#05070b;color:#e8f0f7;font:16px/1.65 var(--nm-sans);ba
 .nm-rn-empty{padding:20px;border:1px dashed var(--nm-line2);font-size:10px;color:var(--nm-muted);text-align:center}
 @media(max-width:900px){.nm-rn-layout{grid-template-columns:1fr}}
 @media(max-width:620px){.nm-research-intro{grid-template-columns:1fr}.nm-rn-links{justify-content:flex-start}.nm-rn-form-grid,.nm-rn-filter-row{grid-template-columns:1fr}.nm-rn-record-head{display:block}.nm-rn-evidence-tag{margin-top:6px}.nm-rn-statusbar{display:grid;grid-template-columns:1fr 1fr}}
+
+/* Stage 06 — 360-degree species-aware muscle architecture explorer */
+.nm-muscle-lab{scroll-margin-top:90px}
+.nm-muscle-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:end;padding:22px;border:1px solid var(--nm-line);background:var(--nm-panel)}
+.nm-ma-kicker{font:8px var(--nm-mono);letter-spacing:.12em;color:var(--nm-copper)}
+.nm-muscle-intro h3{font:500 clamp(24px,3vw,35px)/1.1 var(--nm-serif);margin:9px 0;color:var(--nm-paper)}
+.nm-muscle-intro p,.nm-ma-note span{font-size:11px;line-height:1.8;color:var(--nm-muted);margin:0}
+.nm-ma-note{padding:12px;border-left:2px solid var(--nm-copper);display:grid;gap:7px}
+.nm-ma-note b,.nm-ma-interpretation b{font:8px var(--nm-mono);letter-spacing:.1em;color:var(--nm-copper2)}
+.nm-ma-top-controls{display:grid;grid-template-columns:.7fr 1fr 1.3fr;gap:12px;align-items:end;padding:16px 0}
+.nm-ma-top-controls .nm-field{margin:0}
+.nm-ma-top-controls select,.nm-ma-control select{width:100%;padding:11px;background:var(--nm-panel);border:1px solid var(--nm-line2);color:var(--nm-paper);margin-top:7px;font:11px var(--nm-sans)}
+.nm-ma-species-note{padding:8px 12px;border-left:1px solid var(--nm-line2)}
+.nm-ma-species-note span{font:8px var(--nm-mono);letter-spacing:.08em;color:var(--nm-copper2)}
+.nm-ma-species-note p{font-size:10px;line-height:1.6;color:var(--nm-muted);margin:5px 0 0}
+.nm-ma-view-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:stretch}
+.nm-ma-view-panel,.nm-ma-control{min-width:0}
+.nm-ma-viewport{height:500px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1a2828 0%,#0a1113 48%,#05090c 100%);border:1px solid var(--nm-line);touch-action:none}
+.nm-ma-viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.nm-ma-viewport canvas:active{cursor:grabbing}
+.nm-ma-view-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px}
+.nm-ma-view-tools span{font:7px var(--nm-mono);letter-spacing:.07em;color:var(--nm-dim);margin-left:auto}
+.nm-ma-legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 0 2px;font:8px var(--nm-mono);color:var(--nm-muted)}
+.nm-ma-legend span{display:flex;align-items:center;gap:6px}
+.nm-ma-legend i{width:9px;height:9px;display:inline-block;border-radius:50%}
+.ma-legend-fibre{background:#a95e51}.ma-legend-sheath{background:#d3b78e}.ma-legend-fat{background:#e0b96b}.ma-legend-stripe{background:#e7a08a}
+.nm-ma-molecule-card{padding:16px;border:1px solid var(--nm-line);background:var(--nm-bg);margin:14px 0}
+.nm-ma-molecule-card>span,.nm-ma-molecule-card small{font:8px var(--nm-mono);letter-spacing:.1em;color:var(--nm-copper2)}
+.nm-ma-molecule-card h4{font:500 22px var(--nm-serif);margin:7px 0;color:var(--nm-paper)}
+.nm-ma-molecule-card p{font-size:10px;line-height:1.7;color:var(--nm-muted);margin:0 0 12px}
+.nm-ma-molecule-card small{font-size:7px;color:var(--nm-dim)}
+.nm-ma-slider-label{display:block;margin:17px 0}
+.nm-ma-slider-label>span{font:8px var(--nm-mono);letter-spacing:.08em;color:var(--nm-muted)}
+.nm-ma-slider-label output{float:right;color:var(--nm-copper2);font:9px var(--nm-mono)}
+.nm-ma-slider-label input{display:block;width:100%;accent-color:var(--nm-copper);margin-top:11px}
+.nm-ma-readouts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:18px}
+.nm-ma-readouts div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--nm-line)}
+.nm-ma-readouts span{font:7px var(--nm-mono);letter-spacing:.08em;color:var(--nm-dim)}
+.nm-ma-readouts b{font:10px var(--nm-mono);color:var(--nm-paper)}
+.nm-ma-warning{font-size:9px;line-height:1.7;color:var(--nm-dim);margin:16px 0 0}
+.nm-ma-interpretation{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.nm-ma-interpretation>div{padding:16px;border:1px solid var(--nm-line);background:var(--nm-panel)}
+.nm-ma-interpretation p{font-size:10px;line-height:1.75;color:var(--nm-muted);margin:7px 0 0}
+@media(max-width:960px){.nm-ma-view-layout{grid-template-columns:1fr}.nm-ma-viewport{height:440px}}
+@media(max-width:640px){.nm-muscle-intro{grid-template-columns:1fr}.nm-ma-top-controls{grid-template-columns:1fr}.nm-ma-viewport{height:340px}.nm-ma-interpretation{grid-template-columns:1fr}.nm-ma-view-tools span{width:100%;margin:4px 0 0}}
