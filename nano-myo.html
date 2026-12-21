@@ -217,7 +217,7 @@
       <div class="nm-panel nm-ma-view-panel">
         <div class="nm-panel-top"><div><span class="nm-panel-label">INTERACTIVE TISSUE MODEL / 360°</span><h3 id="maViewTitle">Chicken skeletal muscle</h3></div><span class="nm-live-indicator">● WEBGL / ACTIVE</span></div>
         <div id="maViewport" class="nm-ma-viewport"><div class="nm-3d-loading">INITIALISING MUSCLE MODEL…</div></div>
-        <div class="nm-ma-view-tools"><button id="maReset" type="button" class="nm-button">RESET 360°</button><button id="maCutaway" type="button" class="nm-button" aria-pressed="false">TOGGLE CUTAWAY</button><span>DRAG / ORBIT · SCROLL / ZOOM · TOUCH / ROTATE</span></div>
+        <div class="nm-ma-view-tools"><button id="maReset" type="button" class="nm-button">RESET 360°</button><button id="maAutoRotate" type="button" class="nm-button" aria-pressed="true">AUTO ROTATE: ON</button><button id="maCutaway" type="button" class="nm-button" aria-pressed="false">TOGGLE CUTAWAY</button><span>DRAG / ORBIT · SCROLL / ZOOM · TOUCH / ROTATE</span></div>
         <div class="nm-ma-legend"><span><i class="ma-legend-fibre"></i>Muscle fibres</span><span><i class="ma-legend-sheath"></i>Connective tissue</span><span><i class="ma-legend-fat"></i>Adipose / lipid domains</span><span><i class="ma-legend-stripe"></i>Sarcomere bands</span></div>
       </div>
       <aside class="nm-panel nm-ma-control">
@@ -536,6 +536,15 @@
   <label class="nm-import-button">IMPORT BACKUP<input id="importBackup" type="file" accept="application/json,.json" hidden></label>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+if (!window.THREE) {
+  const fallback = document.createElement("script");
+  fallback.src = "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js";
+  fallback.onload = () => window.dispatchEvent(new Event("nano-myo-three-ready"));
+  fallback.onerror = () => window.dispatchEvent(new Event("nano-myo-three-failed"));
+  document.head.appendChild(fallback);
+}
+</script>
 <script src="nano-myo-structure.js?v=nano-myo-structure-20261221-v5"></script>
 <script src="nano-myo.js?v=nano-myo-research-engine-20261218-v2"></script>
 <script src="nano-myo-rna.js?v=nano-myo-rna-intelligence-20261221-v2"></script>
@@ -543,6 +552,6 @@
 <script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
 <script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
 <script src="nano-myo-research-notebook.js?v=nano-myo-research-notebook-20261221-v1"></script>
-<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v2"></script>
+<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v3"></script>
 </body>
 </html>
