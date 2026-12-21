@@ -37,7 +37,7 @@ const molecules={
  membrane:{class:"CELLULAR BOUNDARY",title:"Phospholipid membrane",desc:"The sarcolemma is a lipid-bilayer membrane around each muscle fibre. The control emphasises the fibre boundary; it is not an atomistic bilayer model.",effect:"VISUAL EFFECT / FIBRE BOUNDARY"},
  calcium:{class:"CONTRACTION REGULATION",title:"Calcium ions",desc:"Calcium regulates actin–myosin interaction through excitation–contraction coupling. The control changes a conceptual sarcomere-spacing display, not a force prediction.",effect:"VISUAL EFFECT / SARCOMERE SPACING"}
 };
-let profile=profiles.poultry[0], abundance=50, scale=100, molecule="myofibril", cutaway=false;
+let profile=profiles.poultry[0], abundance=50, scale=100, molecule="myofibril", cutaway=false, sectionOrientation="whole", tissueLayer="all", showGrain=true;
 let scene,camera,renderer,root,theta=.72,phi=1.16,radius=6.4,drag=false,autoRotate=true,lastX=0,lastY=0,downX=0,downY=0;
 const viewport=$("maViewport");
 function setText(){const p=profile,m=molecules[molecule];$("maSpeciesLatin").textContent=p.latin.toUpperCase();$("maSpeciesDesc").textContent=p.note;$("maViewTitle").textContent=p.name+" / skeletal muscle";$("maMolClass").textContent=m.class;$("maMolTitle").textContent=m.title;$("maMolDesc").textContent=m.desc;$("maMolEffect").textContent=m.effect;$("maAbundanceValue").textContent=abundance+" / 100";$("maScaleValue").textContent=scale+"%";$("maFibreReadout").textContent=Math.round(p.fiber*100)+" / 100";$("maMatrixReadout").textContent=Math.round(p.collagen*100)+" / 100";$("maLipidReadout").textContent=Math.round(p.fat*100)+" / 100";
@@ -50,6 +50,7 @@ function init(){
   camera=new THREE.PerspectiveCamera(38,1,.1,80);
   renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
+  renderer.localClippingEnabled=true;
   viewport.innerHTML="";viewport.appendChild(renderer.domElement);
   scene.add(new THREE.HemisphereLight(0xc6d6cf,0x30201c,1.5));
   const key=new THREE.DirectionalLight(0xffdfc2,2.1);key.position.set(4,7,8);scene.add(key);
@@ -74,6 +75,26 @@ function init(){
  }
 }
 function cameraUpdate(){if(!camera)return;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0)}
+function applyExplorerView(){
+ if(!root)return;
+ const planes=sectionOrientation==="transverse"?[new THREE.Plane(new THREE.Vector3(1,0,0),0)]:sectionOrientation==="longitudinal"?[new THREE.Plane(new THREE.Vector3(0,0,1),0)]:sectionOrientation==="oblique"?[new THREE.Plane(new THREE.Vector3(.707,0,.707).normalize(),0)]:[];
+ root.traverse(obj=>{
+  const t=obj.userData&&obj.userData.tissue;
+  if(t==="grain"){obj.visible=showGrain;return}
+  if(!t)return;
+  if(t==="muscle-envelope"){obj.visible=tissueLayer==="all";return}
+  obj.visible=tissueLayer==="all"||t===tissueLayer;
+  if(obj.material){
+   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+   mats.forEach(m=>{m.clippingPlanes=planes;m.clipShadows=true;m.needsUpdate=true});
+  }
+ });
+ const readout=document.getElementById("maGrainDirection");
+ if(readout)readout.textContent=sectionOrientation==="transverse"?"FIBRES / PERPENDICULAR TO CUT":sectionOrientation==="oblique"?"OBLIQUE SECTION / ~45°":"LONGITUDINAL / 0°";
+ const cutButton=document.getElementById("maCutaway");
+ if(cutButton){cutButton.setAttribute("aria-pressed",String(cutaway));cutButton.textContent=cutaway?"RESTORE FULL VIEW":"TOGGLE CUTAWAY"}
+}
+
 function clearRoot(){while(root.children.length){const o=root.children[0];root.remove(o);o.traverse?.(x=>{if(x.geometry)x.geometry.dispose();if(x.material){(Array.isArray(x.material)?x.material:[x.material]).forEach(m=>m.dispose())}})}}
 function mat(color,rough=.72,transparent=false,opacity=1){return new THREE.MeshStandardMaterial({color,roughness:rough,transparent,opacity,side:THREE.DoubleSide})}
 function cylinderBetween(group,a,b,r,color,material){const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),7,1),material||mat(color));mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(mesh);return mesh}
@@ -118,13 +139,13 @@ function rebuild(){
  envelopeGeo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));
  envelopeGeo.setIndex(indices);envelopeGeo.computeVertexNormals();
  const envelopeMat=new THREE.MeshStandardMaterial({color:new THREE.Color(p.color).lerp(new THREE.Color(0xe0b9a5),.34),roughness:.96,metalness:0,transparent:cutaway,opacity:cutaway?.10:1,side:THREE.DoubleSide,depthWrite:!cutaway});
- const envelope=new THREE.Mesh(envelopeGeo,envelopeMat);root.add(envelope);
+ const envelope=new THREE.Mesh(envelopeGeo,envelopeMat);envelope.userData.tissue="muscle-envelope";root.add(envelope);
  // A fine outer connective-tissue rim gives the specimen a recognisable cut-meat silhouette.
  const rimMat=mat(0xe0c9ad,.9,true,cutaway?.12:.34);
  const rimGeo=new THREE.BufferGeometry(),rimPts=[];
  for(let j=0;j<=64;j++){const a=j/64*Math.PI*2;rimPts.push(new THREE.Vector3(0,.98*Math.cos(a),1.43*Math.sin(a)))}
  const rimLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rimPts),new THREE.LineBasicMaterial({color:0xd8c4a7,transparent:true,opacity:cutaway?.18:.48}));
- rimLine.position.x=-xLength*.47;root.add(rimLine);
+ rimLine.position.x=-xLength*.47;rimLine.userData.tissue="connective";root.add(rimLine);
  // Keep the default specimen as one continuous piece of muscle. Internal fascicles,
  // fibre cylinders and lipid domains are only rendered in the deliberate cutaway view.
  if(cutaway){
@@ -140,7 +161,7 @@ function rebuild(){
    const bundleR=.285*crossScale*(1+matrix*.10)*(molecule==="collagen"?molScale:1);
    const bundleLen=xLength*(.86+((bi*7)%5)*.025);
    const sheath=new THREE.Mesh(new THREE.CylinderGeometry(bundleR*.98,bundleR,bundleLen,12,1,true),sheathMat);
-   sheath.rotation.z=Math.PI/2;sheath.position.set(0,c.y,c.z);bundle.add(sheath);
+   sheath.rotation.z=Math.PI/2;sheath.position.set(0,c.y,c.z);sheath.userData.tissue="connective";bundle.add(sheath);
    for(let fi=0;fi<10;fi++){
     const angle=fi*Math.PI*2/9,off=fi===0?0:.155;
     const fy=c.y+(fi===0?0:Math.cos(angle)*off);
@@ -150,14 +171,14 @@ function rebuild(){
     const leanY=Math.sin(bi*.8+fi)*.035,leanZ=Math.cos(bi*.65+fi)*.035;
     const fibre=new THREE.Mesh(new THREE.CylinderGeometry(r*.94,r,len,8,1),fibreMat);
     fibre.position.set(leanY*.5,fy,fz+leanZ*.5);
-    fibre.rotation.z=Math.PI/2+leanY*.10;fibre.rotation.y=leanZ*.10;bundle.add(fibre);
+    fibre.rotation.z=Math.PI/2+leanY*.10;fibre.rotation.y=leanZ*.10;fibre.userData.tissue="muscle";bundle.add(fibre);
     const boundary=new THREE.Mesh(new THREE.CylinderGeometry(r+membrane,r+membrane,len+.012,7,1,true),mat(0xe3c9a5,.85,true,cutaway?.07:.16));
-    boundary.position.copy(fibre.position);boundary.rotation.copy(fibre.rotation);bundle.add(boundary);
+    boundary.position.copy(fibre.position);boundary.rotation.copy(fibre.rotation);boundary.userData.tissue="membrane";bundle.add(boundary);
     const bands=molecule==="myofibril"?Math.max(2,Math.round(3+ab*5)):2;
     for(let k=0;k<bands;k++){
      const xx=-len*.42+(k/Math.max(1,bands-1))*len*.84;
      const band=new THREE.Mesh(new THREE.CylinderGeometry(r*1.015,r*1.015,.018*sarco,7),mat(0xf1c0a5,.7,true,.38));
-     band.rotation.z=Math.PI/2+leanY*.10;band.rotation.y=leanZ*.10;band.position.set(fibre.position.x+xx,fy,fz+leanZ*.5);bundle.add(band);
+     band.rotation.z=Math.PI/2+leanY*.10;band.rotation.y=leanZ*.10;band.position.set(fibre.position.x+xx,fy,fz+leanZ*.5);band.userData.tissue="muscle";bundle.add(band);
     }
    }
    root.add(bundle);
@@ -167,7 +188,7 @@ function rebuild(){
   for(let i=0;i<centers.length;i++){
    const c=centers[i];
    const strand=new THREE.Mesh(new THREE.CylinderGeometry(.012+matrix*.012,.018+matrix*.014,xLength*.78,5,1),seamMat);
-   strand.rotation.z=Math.PI/2;strand.position.set(0,c.y+.25,c.z+.25);root.add(strand);
+   strand.rotation.z=Math.PI/2;strand.position.set(0,c.y+.25,c.z+.25);strand.userData.tissue="connective";root.add(strand);
   }
   // Intramuscular lipid domains sit in the connective spaces between fascicles.
   const lipidCount=Math.round(10+fat*54);
@@ -176,17 +197,22 @@ function rebuild(){
    if((y/1.02)**2+(z/1.48)**2>1)continue;
    const r=(.025+fat*.045+((i%4)*.006))*(molecule==="lipid"?molScale:1);
    const droplet=new THREE.Mesh(new THREE.SphereGeometry(r,7,5),mat(0xe0b96b,.42));
-   droplet.position.set(x,y,z);root.add(droplet);
+   droplet.position.set(x,y,z);droplet.userData.tissue="fat";root.add(droplet);
   }
   // Fish and snake presets retain a subtle myotomal partition cue.
   if(p.segmented){for(let i=-2;i<=2;i++){
    const plate=new THREE.Mesh(new THREE.BoxGeometry(.018,1.35,2.35),mat(0xcbb89a,.9,true,.12));
-   plate.position.x=i*.78;root.add(plate);
+   plate.position.x=i*.78;plate.userData.tissue="connective";root.add(plate);
   }}
  
  }
+ // Grain axis is a directional reference, not an anatomical fibre count.
+ if(showGrain){
+  const axis=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(0,shape.height*1.22,0),xLength*.42,0xe0b96b,.18,.10);
+  axis.userData.tissue="grain";root.add(axis);
+ }
  // No display plinth: the specimen floats as a cut of muscle tissue.
- if(cutaway){root.children.forEach((o,i)=>{if(i%3===0&&o.material){o.material.transparent=true;o.material.opacity=Math.min(o.material.opacity||.25,.16)}})}
+ applyExplorerView();
  renderer.render(scene,camera);
 }
 function loadGroup(){const group=$("maGroup").value;const list=profiles[group];$("maSpecies").innerHTML=list.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join("");profile=list[0];setText();rebuild()}
@@ -197,7 +223,10 @@ $("maAbundance").addEventListener("input",()=>{abundance=Number($("maAbundance")
 $("maScale").addEventListener("input",()=>{scale=Number($("maScale").value);setText();rebuild()});
 $("maReset").addEventListener("click",()=>{theta=.72;phi=1.16;radius=6.4;cameraUpdate()});
 $("maAutoRotate").addEventListener("click",()=>{autoRotate=!autoRotate;$("maAutoRotate").setAttribute("aria-pressed",String(autoRotate));$("maAutoRotate").textContent="AUTO ROTATE: "+(autoRotate?"ON":"OFF")});
-$("maCutaway").addEventListener("click",()=>{cutaway=!cutaway;$("maCutaway").setAttribute("aria-pressed",String(cutaway));$("maCutaway").textContent=cutaway?"RESTORE FULL VIEW":"TOGGLE CUTAWAY";rebuild()});
+$("maCutaway").addEventListener("click",()=>{cutaway=!cutaway;sectionOrientation=cutaway?"longitudinal":"whole";$("maCutOrientation").value=sectionOrientation;rebuild()});
+$("maCutOrientation").addEventListener("change",()=>{sectionOrientation=$("maCutOrientation").value;cutaway=sectionOrientation!=="whole"||tissueLayer!=="all";rebuild()});
+$("maTissueLayer").addEventListener("change",()=>{tissueLayer=$("maTissueLayer").value;cutaway=sectionOrientation!=="whole"||tissueLayer!=="all";if(tissueLayer!=="all"&&sectionOrientation==="whole"){sectionOrientation="longitudinal";$("maCutOrientation").value=sectionOrientation}rebuild()});
+$("maShowGrain").addEventListener("change",()=>{showGrain=$("maShowGrain").checked;rebuild()});
 loadGroup();setText();
 if(window.THREE){init()}
 else{
