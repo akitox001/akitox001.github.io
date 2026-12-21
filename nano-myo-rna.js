@@ -89,7 +89,7 @@ function copyText(text) {
  return Promise.resolve();
 }
 $("runRnaAnalysis").addEventListener("click",render);
-$("mrnaSequence").addEventListener("input",()=>{ $("rnaIntelStatus").textContent="SEQUENCE CHANGED / RE-RUN ANALYSIS"; });
+$("mrnaSequence").addEventListener("input",()=>{ $("rnaIntelStatus").textContent="SEQUENCE CHANGED / RE-RUN ANALYSIS"; if(importedFold) clearFoldResult(); });
 $("copyRnaFasta").addEventListener("click",async()=>{
  const seq=getSequence(); if(!/^[AUGC]+$/.test(seq)){ $("rnaIntelStatus").textContent="INVALID SEQUENCE / COPY CANCELLED"; return; }
  try { await copyText(">NANO-MYO_sequence\n"+seq); $("rnaIntelStatus").textContent="FASTA COPIED TO CLIPBOARD"; }
@@ -132,6 +132,7 @@ function renderFoldArc(parsed) {
 let importedFold=null;
 function importFoldResult() {
  const seq=getSequence(), dot=$("rnaDotBracket").value;
+ if(seq.length<12 || seq.length>300) { $("rnaFoldImportStatus").textContent="Active sequence must contain 12–300 nucleotides. Rebuild the strand after editing."; return; }
  if(!/^[AUGC]+$/.test(seq)) { $("rnaFoldImportStatus").textContent="Active transcript is not a valid A/U/G/C sequence."; return; }
  try {
   const parsed=parseDotBracket(dot);
@@ -145,7 +146,7 @@ function importFoldResult() {
   $("rnaFoldUnpaired").textContent=(seq.length-parsed.paired.size)+" unpaired nt";
   $("rnaFoldLength").textContent=seq.length+" nt";
   renderFoldArc(parsed);
-  if(window.NanoMyoRNA) window.NanoMyoRNA.applyFoldingPairs(parsed.pairs);
+  if(window.NanoMyoRNA) window.NanoMyoRNA.applyFoldingPairs(parsed.pairs, seq);
   $("rnaFoldImportStatus").textContent="Imported structure validated against the current sequence. Source: user-pasted ViennaRNA RNAfold output. Confirm the copied sequence and selected folding settings at source.";
  } catch(e) {
   $("rnaFoldImportStatus").textContent="IMPORT REJECTED: "+e.message;
