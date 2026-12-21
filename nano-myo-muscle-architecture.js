@@ -4,29 +4,29 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const profiles={
  fish:[
-  {id:"salmon",name:"Atlantic salmon",latin:"Salmo salar",note:"Segmented myotomal musculature with pale connective partitions; fibre dimensions and lipid distribution vary by muscle region and production history.",fiber:0.72,angle:0.08,collagen:0.38,fat:0.48,pigment:0.72,segmented:true,color:0xb96d61},
-  {id:"tuna",name:"Yellowfin tuna",latin:"Thunnus albacares",note:"A strongly swimming pelagic fish with substantial red and white muscle specialisation; this simplified preset represents white axial muscle.",fiber:0.82,angle:0.06,collagen:0.42,fat:0.2,pigment:0.86,segmented:true,color:0x9e514b},
-  {id:"cod",name:"Atlantic cod",latin:"Gadus morhua",note:"White muscle is organised into myotomes separated by connective tissue sheets; the drawing is a generic axial-muscle abstraction.",fiber:0.66,angle:0.12,collagen:0.3,fat:0.12,pigment:0.24,segmented:true,color:0xc18a80}
+  {id:"salmon",name:"Atlantic salmon",latin:"Salmo salar",note:"Segmented myotomal musculature with pale connective partitions; fibre dimensions and lipid distribution vary by muscle region and production history.",fiber:0.72,angle:0.08,collagen:0.38,fat:0.48,pigment:0.72,segmented:true,color:0xb96d61,shape:{kind:"fish",length:4.85,height:0.78,width:1.22,taper:0.82,fullness:1,curve:0.03}},
+  {id:"tuna",name:"Yellowfin tuna",latin:"Thunnus albacares",note:"A strongly swimming pelagic fish with substantial red and white muscle specialisation; this simplified preset represents white axial muscle.",fiber:0.82,angle:0.06,collagen:0.42,fat:0.2,pigment:0.86,segmented:true,color:0x9e514b,shape:{kind:"fish",length:5.05,height:0.72,width:1.15,taper:0.88,fullness:0.96,curve:0.02}},
+  {id:"cod",name:"Atlantic cod",latin:"Gadus morhua",note:"White muscle is organised into myotomes separated by connective tissue sheets; the drawing is a generic axial-muscle abstraction.",fiber:0.66,angle:0.12,collagen:0.3,fat:0.12,pigment:0.24,segmented:true,color:0xc18a80,shape:{kind:"fish",length:4.55,height:0.76,width:1.25,taper:0.78,fullness:1.02,curve:0.03}}
  ],
  poultry:[
-  {id:"chicken",name:"Chicken",latin:"Gallus gallus domesticus",note:"Skeletal muscle with fascicles and fibres; breast and leg muscles differ in fibre-type composition and myoglobin content.",fiber:0.62,angle:0.13,collagen:0.28,fat:0.2,pigment:0.28,segmented:false,color:0xc18b7b},
-  {id:"turkey",name:"Turkey",latin:"Meleagris gallopavo",note:"Skeletal muscle organisation varies between breast and leg; this profile represents a generic breast-muscle view.",fiber:0.7,angle:0.1,collagen:0.3,fat:0.18,pigment:0.25,segmented:false,color:0xc18b7b},
-  {id:"duck",name:"Duck",latin:"Anas platyrhynchos domesticus",note:"Locomotor muscle often has greater oxidative character than poultry breast muscle; intramuscular lipid varies by muscle and husbandry.",fiber:0.7,angle:0.15,collagen:0.36,fat:0.38,pigment:0.56,segmented:false,color:0xa85c50}
+  {id:"chicken",name:"Chicken",latin:"Gallus gallus domesticus",note:"Skeletal muscle with fascicles and fibres; breast and leg muscles differ in fibre-type composition and myoglobin content.",fiber:0.62,angle:0.13,collagen:0.28,fat:0.2,pigment:0.28,segmented:false,color:0xc18b7b,shape:{kind:"breast",length:3.85,height:0.88,width:1.12,taper:0.72,fullness:0.96,curve:0.1}},
+  {id:"turkey",name:"Turkey",latin:"Meleagris gallopavo",note:"Skeletal muscle organisation varies between breast and leg; this profile represents a generic breast-muscle view.",fiber:0.7,angle:0.1,collagen:0.3,fat:0.18,pigment:0.25,segmented:false,color:0xc18b7b,shape:{kind:"breast",length:4.15,height:0.94,width:1.22,taper:0.74,fullness:0.98,curve:0.08}},
+  {id:"duck",name:"Duck",latin:"Anas platyrhynchos domesticus",note:"Locomotor muscle often has greater oxidative character than poultry breast muscle; intramuscular lipid varies by muscle and husbandry.",fiber:0.7,angle:0.15,collagen:0.36,fat:0.38,pigment:0.56,segmented:false,color:0xa85c50,shape:{kind:"oval",length:3.9,height:0.98,width:1.28,taper:0.68,fullness:1.02,curve:0.06}}
  ],
  red:[
-  {id:"beef",name:"Beef / cattle",latin:"Bos taurus",note:"Skeletal muscle fascicles embedded in endomysial and perimysial connective tissue; fibre type and collagen crosslinking vary with muscle and age.",fiber:0.82,angle:0.18,collagen:0.52,fat:0.55,pigment:0.72,segmented:false,color:0x9c5148},
-  {id:"lamb",name:"Lamb / sheep",latin:"Ovis aries",note:"Fascicular skeletal muscle with muscle-specific fibre and connective-tissue variation; intramuscular fat is not uniform across cuts.",fiber:0.76,angle:0.16,collagen:0.48,fat:0.42,pigment:0.66,segmented:false,color:0xa85c50},
-  {id:"pork",name:"Pork / domestic pig",latin:"Sus scrofa domesticus",note:"Porcine skeletal muscle has mixed fibre populations; colour and lipid distribution depend strongly on muscle and production conditions.",fiber:0.74,angle:0.14,collagen:0.4,fat:0.48,pigment:0.48,segmented:false,color:0xb66d62}
+  {id:"beef",name:"Beef / cattle",latin:"Bos taurus",note:"Skeletal muscle fascicles embedded in endomysial and perimysial connective tissue; fibre type and collagen crosslinking vary with muscle and age.",fiber:0.82,angle:0.18,collagen:0.52,fat:0.55,pigment:0.72,segmented:false,color:0x9c5148,shape:{kind:"cylindrical",length:4.35,height:1.08,width:1.36,taper:0.52,fullness:1.04,curve:0.025}},
+  {id:"lamb",name:"Lamb / sheep",latin:"Ovis aries",note:"Fascicular skeletal muscle with muscle-specific fibre and connective-tissue variation; intramuscular fat is not uniform across cuts.",fiber:0.76,angle:0.16,collagen:0.48,fat:0.42,pigment:0.66,segmented:false,color:0xa85c50,shape:{kind:"oval",length:3.95,height:0.96,width:1.2,taper:0.62,fullness:1,curve:0.05}},
+  {id:"pork",name:"Pork / domestic pig",latin:"Sus scrofa domesticus",note:"Porcine skeletal muscle has mixed fibre populations; colour and lipid distribution depend strongly on muscle and production conditions.",fiber:0.74,angle:0.14,collagen:0.4,fat:0.48,pigment:0.48,segmented:false,color:0xb66d62,shape:{kind:"oval",length:4.12,height:0.98,width:1.27,taper:0.58,fullness:1.02,curve:0.04}}
  ],
  game:[
-  {id:"venison",name:"Venison / deer",latin:"Cervidae (representative)",note:"Wild and farmed deer muscles vary by species, locomotor use and age; this is a generalised skeletal-muscle layout, not a species-specific histology.",fiber:0.78,angle:0.22,collagen:0.46,fat:0.22,pigment:0.78,segmented:false,color:0x88453e},
-  {id:"wildboar",name:"Wild boar",latin:"Sus scrofa",note:"Wild boar skeletal muscle is represented as a generalised suid fascicular architecture; activity and age influence fibre and connective-tissue traits.",fiber:0.78,angle:0.2,collagen:0.5,fat:0.24,pigment:0.68,segmented:false,color:0x985047},
-  {id:"rabbit",name:"Rabbit",latin:"Oryctolagus cuniculus",note:"Rabbit muscles show muscle-dependent fibre-type differences; this profile is a teaching reference for mammalian fascicular organisation.",fiber:0.58,angle:0.14,collagen:0.34,fat:0.14,pigment:0.34,segmented:false,color:0xb87970}
+  {id:"venison",name:"Venison / deer",latin:"Cervidae (representative)",note:"Wild and farmed deer muscles vary by species, locomotor use and age; this is a generalised skeletal-muscle layout, not a species-specific histology.",fiber:0.78,angle:0.22,collagen:0.46,fat:0.22,pigment:0.78,segmented:false,color:0x88453e,shape:{kind:"lean",length:4.55,height:0.84,width:1.12,taper:0.78,fullness:0.94,curve:0.035}},
+  {id:"wildboar",name:"Wild boar",latin:"Sus scrofa",note:"Wild boar skeletal muscle is represented as a generalised suid fascicular architecture; activity and age influence fibre and connective-tissue traits.",fiber:0.78,angle:0.2,collagen:0.5,fat:0.24,pigment:0.68,segmented:false,color:0x985047,shape:{kind:"lean",length:4.2,height:0.92,width:1.18,taper:0.68,fullness:0.98,curve:0.04}},
+  {id:"rabbit",name:"Rabbit",latin:"Oryctolagus cuniculus",note:"Rabbit muscles show muscle-dependent fibre-type differences; this profile is a teaching reference for mammalian fascicular organisation.",fiber:0.58,angle:0.14,collagen:0.34,fat:0.14,pigment:0.34,segmented:false,color:0xb87970,shape:{kind:"lean",length:3.55,height:0.7,width:0.94,taper:0.78,fullness:0.9,curve:0.045}}
  ],
  reptile:[
-  {id:"crocodile",name:"Saltwater crocodile",latin:"Crocodylus porosus",note:"Reptilian skeletal muscle organisation is not identical to mammalian meat muscle; this is a generic fibre-bundle visual, not a crocodilian histology reconstruction.",fiber:0.9,angle:0.24,collagen:0.46,fat:0.18,pigment:0.34,segmented:false,color:0x9b7660},
-  {id:"iguana",name:"Green iguana",latin:"Iguana iguana",note:"A reptilian reference profile. Muscle architecture, fibre composition and thermal physiology differ from endothermic livestock.",fiber:0.72,angle:0.2,collagen:0.4,fat:0.12,pigment:0.3,segmented:false,color:0x8b986b},
-  {id:"python",name:"Python",latin:"Pythonidae (representative)",note:"A representative reptile profile only. Axial locomotor muscle is arranged for trunk movement; the model does not resolve snake-specific myomere geometry.",fiber:0.68,angle:0.3,collagen:0.42,fat:0.1,pigment:0.26,segmented:true,color:0x9a9162}
+  {id:"crocodile",name:"Saltwater crocodile",latin:"Crocodylus porosus",note:"Reptilian skeletal muscle organisation is not identical to mammalian meat muscle; this is a generic fibre-bundle visual, not a crocodilian histology reconstruction.",fiber:0.9,angle:0.24,collagen:0.46,fat:0.18,pigment:0.34,segmented:false,color:0x9b7660,shape:{kind:"elongated",length:4.9,height:0.78,width:1.06,taper:0.86,fullness:0.94,curve:0.025}},
+  {id:"iguana",name:"Green iguana",latin:"Iguana iguana",note:"A reptilian reference profile. Muscle architecture, fibre composition and thermal physiology differ from endothermic livestock.",fiber:0.72,angle:0.2,collagen:0.4,fat:0.12,pigment:0.3,segmented:false,color:0x8b986b,shape:{kind:"elongated",length:4.05,height:0.72,width:0.98,taper:0.78,fullness:0.9,curve:0.035}},
+  {id:"python",name:"Python",latin:"Pythonidae (representative)",note:"A representative reptile profile only. Axial locomotor muscle is arranged for trunk movement; the model does not resolve snake-specific myomere geometry.",fiber:0.68,angle:0.3,collagen:0.42,fat:0.1,pigment:0.26,segmented:true,color:0x9a9162,shape:{kind:"elongated",length:5.2,height:0.62,width:0.76,taper:0.9,fullness:0.88,curve:0.02}}
  ]
 };
 const molecules={
@@ -87,22 +87,27 @@ function rebuild(){
  const fiberColor=new THREE.Color(p.color).lerp(new THREE.Color(0x5e272c),clamp(pigment*.42,0,.48));
  const membrane=molecule==="membrane"?( .012+ab*.018)*molScale:.009;
  const sarco=molecule==="calcium"?( .84+ab*.34)*molScale:1;
- const xLength=4.55;
+ const shape=p.shape||{kind:"oval",length:4.2,height:1,width:1.2,taper:.72,fullness:1,curve:.04};
+ const xLength=shape.length;
  // The specimen is an irregular, tapered muscle section rather than a rectangular bundle tray.
  // Build an organic breast-shaped envelope around densely packed fascicles.
  const envelopeGeo=new THREE.BufferGeometry(),verts=[],indices=[];
- const rings=32,sides=48;
+ const rings=36,sides=56;
  for(let i=0;i<=rings;i++){
   const t=i/rings,phase=Math.PI*t;
-  const taper=Math.pow(Math.sin(phase),.78);
-  const ry=1.08*taper*(.94+.06*Math.sin(phase*3));
-  const rz=1.58*taper*(.93+.07*Math.sin(phase*2+.5));
+  const endTaper=Math.pow(Math.sin(phase),shape.taper);
+  const shoulder=1+shape.curve*Math.sin(phase*2);
+  const fullness=shape.fullness*(.94+.06*Math.sin(phase*2));
+  const ry=shape.height*endTaper*shoulder*fullness;
+  const rz=shape.width*endTaper*(.96+.04*Math.cos(phase*2))*fullness;
   const x=(t-.5)*xLength;
-  const centerY=.10*Math.sin(phase)-.04*Math.cos(phase*2);
+  const breastBias=shape.kind==="breast"?.12*Math.sin(phase*1.2):0;
+  const centerY=breastBias+shape.curve*Math.sin(phase*2);
   for(let j=0;j<=sides;j++){
    const a=j/sides*Math.PI*2;
-   const ripple=1+.018*Math.sin(a*5+phase*4)+.012*Math.cos(a*3-phase*5);
-   verts.push(x,centerY+Math.cos(a)*ry*ripple,Math.sin(a)*rz*ripple);
+   const organic=1+.012*Math.sin(a*4+phase*3)+.009*Math.cos(a*3-phase*4);
+   const crossSection=shape.kind==="breast"?1-.12*Math.max(0,Math.cos(a)):shape.kind==="fish"?.96+.04*Math.cos(a):1;
+   verts.push(x,centerY+Math.cos(a)*ry*organic*crossSection,Math.sin(a)*rz*organic);
   }
  }
  for(let i=0;i<rings;i++)for(let j=0;j<sides;j++){
