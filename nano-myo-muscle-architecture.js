@@ -38,30 +38,43 @@ const molecules={
  calcium:{class:"CONTRACTION REGULATION",title:"Calcium ions",desc:"Calcium regulates actin–myosin interaction through excitation–contraction coupling. The control changes a conceptual sarcomere-spacing display, not a force prediction.",effect:"VISUAL EFFECT / SARCOMERE SPACING"}
 };
 let profile=profiles.poultry[0], abundance=50, scale=100, molecule="myofibril", cutaway=false;
-let scene,camera,renderer,root,theta=.72,phi=1.16,radius=8,drag=false,lastX=0,lastY=0,downX=0,downY=0;
+let scene,camera,renderer,root,theta=.72,phi=1.16,radius=8,drag=false,autoRotate=true,lastX=0,lastY=0,downX=0,downY=0;
 const viewport=$("maViewport");
 function setText(){const p=profile,m=molecules[molecule];$("maSpeciesLatin").textContent=p.latin.toUpperCase();$("maSpeciesDesc").textContent=p.note;$("maViewTitle").textContent=p.name+" / skeletal muscle";$("maMolClass").textContent=m.class;$("maMolTitle").textContent=m.title;$("maMolDesc").textContent=m.desc;$("maMolEffect").textContent=m.effect;$("maAbundanceValue").textContent=abundance+" / 100";$("maScaleValue").textContent=scale+"%";$("maFibreReadout").textContent=Math.round(p.fiber*100)+" / 100";$("maMatrixReadout").textContent=Math.round(p.collagen*100)+" / 100";$("maLipidReadout").textContent=Math.round(p.fat*100)+" / 100";
 const effects={myofibril:"Increasing the illustrative myofibril setting makes fibres appear more densely striated. This is a visual cue for contractile organisation, not a measurement of actin or myosin concentration.",collagen:"Increasing the collagen setting thickens and multiplies connective partitions around fascicles. Real connective-tissue mechanics depend on collagen type, crosslinks, orientation and post-mortem changes.",myoglobin:"The model changes muscle pigment intensity. Myoglobin concentration influences colour, but does not directly determine muscle-fibre diameter or fascicle shape.",lipid:"The model adds or enlarges lipid-domain droplets between bundles. This is not a validated prediction of marbling, adipocyte biology or intramuscular fat percentage.",membrane:"The model changes the visible boundary around fibres. It does not depict phospholipid headgroups, tails, membrane proteins or molecular packing.",calcium:"The model adjusts the displayed sarcomere spacing as a teaching metaphor for contraction state. It does not simulate calcium binding, cross-bridge cycling or muscle force."};
 $("maInterpretation").textContent=effects[molecule]}
 function init(){
- if(!window.THREE){viewport.innerHTML='<div class="nm-3d-loading">3D RENDERER UNAVAILABLE — CHECK WEBGL / NETWORK ACCESS</div>';return}
- scene=new THREE.Scene();scene.background=new THREE.Color(0x071012);scene.fog=new THREE.Fog(0x071012,12,24);
- camera=new THREE.PerspectiveCamera(38,1,.1,80);
- try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"})}catch(e){viewport.innerHTML='<div class="nm-3d-loading">WEBGL UNAVAILABLE ON THIS DEVICE</div>';return}
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);viewport.innerHTML="";viewport.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xc6d6cf,0x30201c,1.5));
- const key=new THREE.DirectionalLight(0xffdfc2,2.1);key.position.set(4,7,8);scene.add(key);
- const rim=new THREE.DirectionalLight(0x6eaaa5,1.3);rim.position.set(-6,2,-5);scene.add(rim);
- root=new THREE.Group();scene.add(root);
- renderer.domElement.addEventListener("pointerdown",e=>{drag=true;lastX=downX=e.clientX;lastY=downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
- renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;theta-=dx*.008;phi=clamp(phi+dy*.008,.18,Math.PI-.18);lastX=e.clientX;lastY=e.clientY;cameraUpdate()});
- renderer.domElement.addEventListener("pointerup",()=>drag=false);renderer.domElement.addEventListener("pointercancel",()=>drag=false);
- renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();radius=clamp(radius+e.deltaY*.006,4,14);cameraUpdate()},{passive:false});
- const resize=()=>{if(!renderer)return;const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};window.addEventListener("resize",resize);
- cameraUpdate();rebuild();(function loop(){if(!renderer)return;renderer.render(scene,camera);requestAnimationFrame(loop)})();
+ if(!window.THREE){viewport.innerHTML='<div class="nm-3d-loading">LOADING 3D ENGINE…</div>';return}
+ try{
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x071012);scene.fog=new THREE.Fog(0x071012,12,24);
+  camera=new THREE.PerspectiveCamera(38,1,.1,80);
+  renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
+  viewport.innerHTML="";viewport.appendChild(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xc6d6cf,0x30201c,1.5));
+  const key=new THREE.DirectionalLight(0xffdfc2,2.1);key.position.set(4,7,8);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x6eaaa5,1.3);rim.position.set(-6,2,-5);scene.add(rim);
+  root=new THREE.Group();scene.add(root);
+  renderer.domElement.addEventListener("pointerdown",e=>{drag=true;lastX=downX=e.clientX;lastY=downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+  renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;theta-=dx*.008;phi=clamp(phi+dy*.008,.18,Math.PI-.18);lastX=e.clientX;lastY=e.clientY;cameraUpdate()});
+  renderer.domElement.addEventListener("pointerup",()=>drag=false);renderer.domElement.addEventListener("pointercancel",()=>drag=false);
+  renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();radius=clamp(radius+e.deltaY*.006,4,14);cameraUpdate()},{passive:false});
+  const resize=()=>{if(!renderer)return;const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  if(window.ResizeObserver){const ro=new ResizeObserver(resize);ro.observe(viewport)}
+  window.addEventListener("resize",resize);resize();
+  cameraUpdate();rebuild();
+  (function loop(){if(!renderer)return;if(autoRotate&&!drag){theta+=.0014;cameraUpdate()}renderer.render(scene,camera);requestAnimationFrame(loop)})();
+ }catch(error){
+  console.error("NANO-MYO muscle 3D initialisation failed:",error);
+  if(renderer){renderer.dispose();renderer=null}
+  viewport.innerHTML="";
+  const message=document.createElement("div");message.className="nm-3d-loading";
+  message.textContent="3D MODEL COULD NOT START — "+(error&&error.message?error.message:"WEBGL INITIALISATION ERROR");
+  viewport.appendChild(message);
+ }
 }
 function cameraUpdate(){if(!camera)return;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0)}
-function clearRoot(){while(root.children.length){const o=root.children.pop();o.traverse?.(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&!Array.isArray(x.material))x.material.dispose()})}}
+function clearRoot(){while(root.children.length){const o=root.children[0];root.remove(o);o.traverse?.(x=>{if(x.geometry)x.geometry.dispose();if(x.material){(Array.isArray(x.material)?x.material:[x.material]).forEach(m=>m.dispose())}})}}
 function mat(color,rough=.72,transparent=false,opacity=1){return new THREE.MeshStandardMaterial({color,roughness:rough,transparent,opacity,side:THREE.DoubleSide})}
 function cylinderBetween(group,a,b,r,color,material){const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),7,1),material||mat(color));mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(mesh);return mesh}
 function rebuild(){
@@ -116,6 +129,13 @@ $("maMolecule").addEventListener("change",()=>{molecule=$("maMolecule").value;se
 $("maAbundance").addEventListener("input",()=>{abundance=Number($("maAbundance").value);setText();rebuild()});
 $("maScale").addEventListener("input",()=>{scale=Number($("maScale").value);setText();rebuild()});
 $("maReset").addEventListener("click",()=>{theta=.72;phi=1.16;radius=8;cameraUpdate()});
+$("maAutoRotate").addEventListener("click",()=>{autoRotate=!autoRotate;$("maAutoRotate").setAttribute("aria-pressed",String(autoRotate));$("maAutoRotate").textContent="AUTO ROTATE: "+(autoRotate?"ON":"OFF")});
 $("maCutaway").addEventListener("click",()=>{cutaway=!cutaway;$("maCutaway").setAttribute("aria-pressed",String(cutaway));$("maCutaway").textContent=cutaway?"RESTORE FULL VIEW":"TOGGLE CUTAWAY";rebuild()});
-loadGroup();init();setText();
+loadGroup();setText();
+if(window.THREE){init()}
+else{
+ viewport.innerHTML='<div class="nm-3d-loading">LOADING 3D ENGINE / FALLBACK…</div>';
+ window.addEventListener("nano-myo-three-ready",()=>{if(window.THREE&&!renderer)init()},{once:true});
+ window.addEventListener("nano-myo-three-failed",()=>{viewport.innerHTML='<div class="nm-3d-loading">3D ENGINE COULD NOT LOAD. CHECK NETWORK ACCESS AND WEBGL SUPPORT.</div>'},{once:true});
+}
 })();
