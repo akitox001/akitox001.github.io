@@ -79,15 +79,15 @@ function applyExplorerView(){
  if(!root)return;
  const planes=sectionOrientation==="transverse"?[new THREE.Plane(new THREE.Vector3(1,0,0),0)]:sectionOrientation==="longitudinal"?[new THREE.Plane(new THREE.Vector3(0,0,1),0)]:sectionOrientation==="oblique"?[new THREE.Plane(new THREE.Vector3(.707,0,.707).normalize(),0)]:[];
  root.traverse(obj=>{
+  if(obj.material){
+   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+   mats.forEach(m=>{m.clippingPlanes=planes;m.clipShadows=true;m.needsUpdate=true});
+  }
   const t=obj.userData&&obj.userData.tissue;
   if(t==="grain"){obj.visible=showGrain;return}
   if(!t)return;
   if(t==="muscle-envelope"){obj.visible=tissueLayer==="all";return}
   obj.visible=tissueLayer==="all"||t===tissueLayer;
-  if(obj.material){
-   const mats=Array.isArray(obj.material)?obj.material:[obj.material];
-   mats.forEach(m=>{m.clippingPlanes=planes;m.clipShadows=true;m.needsUpdate=true});
-  }
  });
  const readout=document.getElementById("maGrainDirection");
  if(readout)readout.textContent=sectionOrientation==="transverse"?"FIBRES / PERPENDICULAR TO CUT":sectionOrientation==="oblique"?"OBLIQUE SECTION / ~45°":"LONGITUDINAL / 0°";
