@@ -111,7 +111,7 @@ function rebuild(){
  }
  envelopeGeo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));
  envelopeGeo.setIndex(indices);envelopeGeo.computeVertexNormals();
- const envelopeMat=new THREE.MeshStandardMaterial({color:new THREE.Color(p.color).lerp(new THREE.Color(0xe0b9a5),.24),roughness:.88,transparent:true,opacity:cutaway?.055:.20,side:THREE.DoubleSide,depthWrite:false});
+ const envelopeMat=new THREE.MeshStandardMaterial({color:new THREE.Color(p.color).lerp(new THREE.Color(0xe0b9a5),.34),roughness:.96,metalness:0,transparent:cutaway,opacity:cutaway?.10:.98,side:THREE.DoubleSide,depthWrite:!cutaway});
  const envelope=new THREE.Mesh(envelopeGeo,envelopeMat);root.add(envelope);
  // A fine outer connective-tissue rim gives the specimen a recognisable cut-meat silhouette.
  const rimMat=mat(0xe0c9ad,.9,true,cutaway?.12:.34);
