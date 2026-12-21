@@ -66,7 +66,7 @@ function mat(color,rough=.72,transparent=false,opacity=1){return new THREE.MeshS
 function cylinderBetween(group,a,b,r,color,material){const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),7,1),material||mat(color));mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(mesh);return mesh}
 function rebuild(){
  if(!renderer||!root)return;clearRoot();
- const p=profile,ab=abundance/100,sc=scale/100;
+ const p=profile,ab=abundance/100;
  const molScale=scale/100;
  const fiberRadius=(.12+p.fiber*.055)*(molecule==="myofibril"?( .82+ab*.38)*molScale:1);
  const matrix=p.collagen*(molecule==="collagen"?.35+ab*1.3:1);
