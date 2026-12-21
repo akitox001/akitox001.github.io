@@ -13,11 +13,11 @@ function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");records=
 function save(){try{localStorage.setItem(KEY,JSON.stringify(records));return true}catch(e){status("SAVE FAILED / EXPORT DATA");return false}}
 function mean(list){const xs=list.filter(Number.isFinite);return xs.length?(xs.reduce((a,b)=>a+b,0)/xs.length).toFixed(2):"—"}
 function render(){
- const codesA=records.map(r=>r.codeA),codesB=records.map(r=>r.codeB);
- const uniqueA=[...new Set(codesA)],uniqueB=[...new Set(codesB)];
- const sampleA=uniqueA[0],sampleB=uniqueB[0];
- const a=records.filter(r=>r.codeA===sampleA&&r.a["Overall liking"]!==null);
- const b=records.filter(r=>r.codeB===sampleB&&r.b["Overall liking"]!==null);
+ const latest=records[records.length-1];
+ const sampleA=latest?.codeA,sampleB=latest?.codeB;
+ const pair=records.filter(r=>r.codeA===sampleA&&r.codeB===sampleB);
+ const a=pair.filter(r=>r.a["Overall liking"]!==null);
+ const b=pair.filter(r=>r.b["Overall liking"]!==null);
  $("slRecordCount").textContent=records.length+" RECORD"+(records.length===1?"":"S");
  $("slMeanA").textContent=mean(a.map(r=>r.a["Overall liking"]));
  $("slMeanB").textContent=mean(b.map(r=>r.b["Overall liking"]));
