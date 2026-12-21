@@ -38,7 +38,7 @@ const molecules={
  calcium:{class:"CONTRACTION REGULATION",title:"Calcium ions",desc:"Calcium regulates actin–myosin interaction through excitation–contraction coupling. The control changes a conceptual sarcomere-spacing display, not a force prediction.",effect:"VISUAL EFFECT / SARCOMERE SPACING"}
 };
 let profile=profiles.poultry[0], abundance=50, scale=100, molecule="myofibril", cutaway=false;
-let scene,camera,renderer,root,theta=.72,phi=1.16,radius=8,drag=false,autoRotate=true,lastX=0,lastY=0,downX=0,downY=0;
+let scene,camera,renderer,root,theta=.72,phi=1.16,radius=6.4,drag=false,autoRotate=true,lastX=0,lastY=0,downX=0,downY=0;
 const viewport=$("maViewport");
 function setText(){const p=profile,m=molecules[molecule];$("maSpeciesLatin").textContent=p.latin.toUpperCase();$("maSpeciesDesc").textContent=p.note;$("maViewTitle").textContent=p.name+" / skeletal muscle";$("maMolClass").textContent=m.class;$("maMolTitle").textContent=m.title;$("maMolDesc").textContent=m.desc;$("maMolEffect").textContent=m.effect;$("maAbundanceValue").textContent=abundance+" / 100";$("maScaleValue").textContent=scale+"%";$("maFibreReadout").textContent=Math.round(p.fiber*100)+" / 100";$("maMatrixReadout").textContent=Math.round(p.collagen*100)+" / 100";$("maLipidReadout").textContent=Math.round(p.fat*100)+" / 100";
 const effects={myofibril:"Increasing the illustrative myofibril setting makes fibres appear more densely striated. This is a visual cue for contractile organisation, not a measurement of actin or myosin concentration.",collagen:"Increasing the collagen setting thickens and multiplies connective partitions around fascicles. Real connective-tissue mechanics depend on collagen type, crosslinks, orientation and post-mortem changes.",myoglobin:"The model changes muscle pigment intensity. Myoglobin concentration influences colour, but does not directly determine muscle-fibre diameter or fascicle shape.",lipid:"The model adds or enlarges lipid-domain droplets between bundles. This is not a validated prediction of marbling, adipocyte biology or intramuscular fat percentage.",membrane:"The model changes the visible boundary around fibres. It does not depict phospholipid headgroups, tails, membrane proteins or molecular packing.",calcium:"The model adjusts the displayed sarcomere spacing as a teaching metaphor for contraction state. It does not simulate calcium binding, cross-bridge cycling or muscle force."};
@@ -58,7 +58,7 @@ function init(){
   renderer.domElement.addEventListener("pointerdown",e=>{drag=true;lastX=downX=e.clientX;lastY=downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
   renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;theta-=dx*.008;phi=clamp(phi+dy*.008,.18,Math.PI-.18);lastX=e.clientX;lastY=e.clientY;cameraUpdate()});
   renderer.domElement.addEventListener("pointerup",()=>drag=false);renderer.domElement.addEventListener("pointercancel",()=>drag=false);
-  renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();radius=clamp(radius+e.deltaY*.006,4,14);cameraUpdate()},{passive:false});
+  renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();radius=clamp(radius+e.deltaY*.006,3.6,11);cameraUpdate()},{passive:false});
   const resize=()=>{if(!renderer)return;const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
   if(window.ResizeObserver){const ro=new ResizeObserver(resize);ro.observe(viewport)}
   window.addEventListener("resize",resize);resize();
@@ -81,24 +81,25 @@ function rebuild(){
  if(!renderer||!root)return;clearRoot();
  const p=profile,ab=abundance/100;
  const molScale=scale/100;
- const fiberRadius=(.12+p.fiber*.055)*(molecule==="myofibril"?( .82+ab*.38)*molScale:1);
+ const fiberRadius=(.105+p.fiber*.032)*(molecule==="myofibril"?( .82+ab*.38)*molScale:1);
  const matrix=p.collagen*(molecule==="collagen"?.35+ab*1.3:1);
  const fat=p.fat*(molecule==="lipid"?.15+ab*1.8:1);
  const pigment=p.pigment*(molecule==="myoglobin"?( .2+ab*1.5)*molScale:1);
  const fiberColor=new THREE.Color(p.color).lerp(new THREE.Color(0x5e272c),clamp(pigment*.42,0,.48));
  const membrane=molecule==="membrane"?( .018+ab*.025)*molScale:.018;
  const sarco=molecule==="calcium"?( .84+ab*.34)*molScale:1;
- const xLength=4.25;
- const rows=3,cols=4;
+ const xLength=4.5;
+ // Four-by-four fascicle field; each fascicle contains one central and six peripheral muscle fibres.
+ const rows=4,cols=4;
  const fibers=[];
  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-  const bundle=new THREE.Group(),cx=(col-(cols-1)/2)*.72,cz=(row-(rows-1)/2)*.72;
-  const bundleRadius=.31*(1+matrix*.12)*(molecule==="collagen"?molScale:1);
+  const bundle=new THREE.Group(),cx=(col-(cols-1)/2)*.88,cz=(row-(rows-1)/2)*.88;
+  const bundleRadius=.39*(1+matrix*.12)*(molecule==="collagen"?molScale:1);
   const sheath=new THREE.Mesh(new THREE.CylinderGeometry(bundleRadius,bundleRadius,xLength+0.08,10,1,true),mat(0xd4b995,.8,true,cutaway?.22:.5));
   sheath.rotation.z=Math.PI/2;sheath.position.set(cx,0,cz);bundle.add(sheath);
-  for(let fi=0;fi<5;fi++){
-   const ang=fi*Math.PI*2/5,off=.15;
-   const fy=Math.cos(ang)*off,fz=Math.sin(ang)*off;
+  for(let fi=0;fi<7;fi++){
+   const ang=(fi-1)*Math.PI*2/6,off=fi===0?0:.165;
+   const fy=fi===0?0:Math.cos(ang)*off,fz=fi===0?0:Math.sin(ang)*off;
    const radiusF=fiberRadius*(.82+((fi+col+row)%3)*.07);
    const fiber=new THREE.Mesh(new THREE.CylinderGeometry(radiusF,radiusF,xLength*(p.segmented?.72:1),9,1),mat(fiberColor));
    fiber.rotation.z=Math.PI/2;fiber.position.set(cx,fy+Math.sin(col*.6)*.07,cz+fz);bundle.add(fiber);
@@ -118,7 +119,7 @@ function rebuild(){
  // Species-dependent myotome segmentation shown as faint transverse partitions.
  if(p.segmented){for(let i=-2;i<=2;i++){const plate=new THREE.Mesh(new THREE.BoxGeometry(.025,1.35,2.7),mat(0xcbb89a,.9,true,.22));plate.position.x=i*.78;root.add(plate)}}
  // A neutral base plate anchors the tissue volume.
- const base=new THREE.Mesh(new THREE.BoxGeometry(4.8,.035,3.2),mat(0x233435));base.position.y=-.66;root.add(base);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(5.15,.035,4.15),mat(0x233435));base.position.y=-.66;root.add(base);
  if(cutaway){root.children.forEach((o,i)=>{if(i%2===0&&o.material){o.material.transparent=true;o.material.opacity=.3}})}
  renderer.render(scene,camera);
 }
@@ -128,7 +129,7 @@ $("maSpecies").addEventListener("change",()=>{profile=profiles[$("maGroup").valu
 $("maMolecule").addEventListener("change",()=>{molecule=$("maMolecule").value;setText();rebuild()});
 $("maAbundance").addEventListener("input",()=>{abundance=Number($("maAbundance").value);setText();rebuild()});
 $("maScale").addEventListener("input",()=>{scale=Number($("maScale").value);setText();rebuild()});
-$("maReset").addEventListener("click",()=>{theta=.72;phi=1.16;radius=8;cameraUpdate()});
+$("maReset").addEventListener("click",()=>{theta=.72;phi=1.16;radius=6.4;cameraUpdate()});
 $("maAutoRotate").addEventListener("click",()=>{autoRotate=!autoRotate;$("maAutoRotate").setAttribute("aria-pressed",String(autoRotate));$("maAutoRotate").textContent="AUTO ROTATE: "+(autoRotate?"ON":"OFF")});
 $("maCutaway").addEventListener("click",()=>{cutaway=!cutaway;$("maCutaway").setAttribute("aria-pressed",String(cutaway));$("maCutaway").textContent=cutaway?"RESTORE FULL VIEW":"TOGGLE CUTAWAY";rebuild()});
 loadGroup();setText();
