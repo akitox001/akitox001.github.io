@@ -80,15 +80,16 @@ function cylinderBetween(group,a,b,r,color,material){const d=new THREE.Vector3()
 function rebuild(){
  if(!renderer||!root)return;clearRoot();
  const p=profile,ab=abundance/100,molScale=scale/100;
- const fiberRadius=(.075+p.fiber*.018)*(molecule==="myofibril"?( .88+ab*.24)*molScale:1);
+ const shape=p.shape||{kind:"oval",length:4.2,height:1,width:1.2,taper:.72,fullness:1,curve:.04};
+ const xLength=shape.length;
+ const crossScale=Math.min(shape.height/1.08,shape.width/1.58);
+ const fiberRadius=(.075+p.fiber*.018)*crossScale*(molecule==="myofibril"?( .88+ab*.24)*molScale:1);
  const matrix=p.collagen*(molecule==="collagen"?.35+ab*1.3:1);
  const fat=p.fat*(molecule==="lipid"?.15+ab*1.8:1);
  const pigment=p.pigment*(molecule==="myoglobin"?( .2+ab*1.5)*molScale:1);
  const fiberColor=new THREE.Color(p.color).lerp(new THREE.Color(0x5e272c),clamp(pigment*.42,0,.48));
  const membrane=molecule==="membrane"?( .012+ab*.018)*molScale:.009;
  const sarco=molecule==="calcium"?( .84+ab*.34)*molScale:1;
- const shape=p.shape||{kind:"oval",length:4.2,height:1,width:1.2,taper:.72,fullness:1,curve:.04};
- const xLength=shape.length;
  // The specimen is an irregular, tapered muscle section rather than a rectangular bundle tray.
  // Build an organic breast-shaped envelope around densely packed fascicles.
  const envelopeGeo=new THREE.BufferGeometry(),verts=[],indices=[];
@@ -130,13 +131,13 @@ function rebuild(){
   // Fascicles are packed in a rounded cross-section, with ten separately visible fibres per fascicle.
   const centers=[];
   for(let row=-2;row<=2;row++)for(let col=-2;col<=2;col++){
-   const y=row*.405+(Math.abs(col)%2)*.10,z=col*.59;
+   const y=(row*.405+(Math.abs(col)%2)*.10)*(shape.height/1.08),z=col*.59*(shape.width/1.58);
    if((y/1.03)**2+(z/1.48)**2<.94)centers.push({y,z});
   }
   const fibreMat=mat(fiberColor,.78),sheathMat=mat(0xe0c9a6,.85,true,cutaway?.16:.30);
   centers.forEach((c,bi)=>{
    const bundle=new THREE.Group();
-   const bundleR=.285*(1+matrix*.10)*(molecule==="collagen"?molScale:1);
+   const bundleR=.285*crossScale*(1+matrix*.10)*(molecule==="collagen"?molScale:1);
    const bundleLen=xLength*(.86+((bi*7)%5)*.025);
    const sheath=new THREE.Mesh(new THREE.CylinderGeometry(bundleR*.98,bundleR,bundleLen,12,1,true),sheathMat);
    sheath.rotation.z=Math.PI/2;sheath.position.set(0,c.y,c.z);bundle.add(sheath);
