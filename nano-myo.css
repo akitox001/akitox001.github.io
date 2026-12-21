@@ -650,3 +650,5 @@ body.nano-page{background:#05070b;color:#e8f0f7;font:16px/1.65 var(--nm-sans);ba
 .nm-ma-grain-readout b{margin-top:6px;color:var(--nm-paper);font:9px var(--nm-mono)}
 @media(max-width:760px){.nm-ma-section-tools{grid-template-columns:1fr 1fr}.nm-ma-grain-readout{border-left:0;padding-left:0}}
 @media(max-width:480px){.nm-ma-section-tools{grid-template-columns:1fr}}
+
+.nm-ma-section-description{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--nm-line);font-size:9px;line-height:1.65;color:var(--nm-muted)}
