@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#muscle-architecture">MUSCLE ARCHITECTURE</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#muscle-architecture">MUSCLE ARCHITECTURE</a><a href="#meat-science">MEAT SCIENCE</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#research-notebook">RESEARCH NOTEBOOK</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
 
@@ -240,6 +240,44 @@
     <div class="nm-ma-interpretation"><div><b>WHAT CHANGES IN THE MODEL</b><p id="maInterpretation">Select a molecular component to see which visual feature it influences and what that does—and does not—mean biologically.</p></div><div><b>SCIENTIFIC BOUNDARY</b><p>Real muscle structure depends on species, muscle type, fibre type, age, activity, post-mortem state and processing. Molecular dimensions are not directly interchangeable with whole-fibre dimensions. This is a multiscale teaching model, not molecular dynamics, histology reconstruction or a meat-quality predictor.</p></div></div>
   </section>
 
+
+
+  <section class="nm-section nm-meat-science" id="meat-science">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">FOOD MATERIAL SCIENCE / STAGE 07</p><h2>Meat science <em>& thermal response.</em></h2></div><span class="nm-code">STRUCTURE / HEAT / TEXTURE</span></div>
+    <div class="nm-ms-intro">
+      <div><span class="nm-ms-kicker">FROM MUSCLE ARCHITECTURE TO THE PLATE</span><h3>What heat changes — and what it cannot tell you.</h3><p>Explore how connective tissue, myofibrillar proteins, intramuscular fat and fibre direction influence cooking behaviour. Compare process tendencies across methods without pretending a browser model can predict tenderness or doneness.</p></div>
+      <aside><b>MODEL STATUS / QUALITATIVE</b><p>Directional food-science guidance only. Outcomes depend on the specific muscle, animal, ageing, pH, geometry, time–temperature history and handling.</p></aside>
+    </div>
+    <div class="nm-ms-controls">
+      <label class="nm-field">CUT STRUCTURE<select id="msCut"><option value="lean">Lean / low connective tissue</option><option value="collagen">Collagen-rich / working muscle</option><option value="fatty">Higher intramuscular fat</option><option value="mixed">Mixed structure / uncertain</option></select></label>
+      <label class="nm-field">COOKING METHOD<select id="msMethod"><option value="braise">Braise / moist heat</option><option value="grill">Grill / direct high heat</option><option value="roast">Roast / dry heat</option><option value="sousvide">Sous vide / controlled bath</option></select></label>
+      <div class="nm-ms-status"><small>COMPARISON BASIS</small><b id="msBasis">LOWER CONNECTIVE LOAD</b></div>
+    </div>
+    <div class="nm-ms-result" aria-live="polite">
+      <div class="nm-ms-result-head"><div><span>SELECTED INTERACTION</span><h3 id="msResultTitle">Lean / low connective tissue × braise</h3></div><b id="msResultTag">TIME-DEPENDENT</b></div>
+      <p id="msResultSummary">Moist heat changes connective tissue and myofibrillar proteins at different rates.</p>
+      <div class="nm-ms-factors">
+        <article><small>CONNECTIVE TISSUE</small><strong id="msCollagen">Potential softening over time</strong><p id="msCollagenNote">Collagen conversion is time–temperature dependent; crosslink maturity and muscle identity matter.</p></article>
+        <article><small>MYOFIBRILLAR PROTEINS</small><strong id="msProtein">Denaturation / shrinkage</strong><p id="msProteinNote">Heating changes protein structure and water-holding capacity; the response is not a single threshold.</p></article>
+        <article><small>FAT / JUICINESS</small><strong id="msFat">Cut-dependent contribution</strong><p id="msFatNote">Intramuscular fat can contribute lubrication and flavour, but does not guarantee tenderness or moisture retention.</p></article>
+      </div>
+    </div>
+    <div class="nm-ms-compare">
+      <div class="nm-ms-subhead"><div><span>METHOD MATRIX</span><h3>Compare the same structure across processes.</h3></div><p>These are broad tendencies, not ranked outcomes or recipes.</p></div>
+      <div class="nm-ms-method-grid" id="msMethodGrid">
+        <article><b>BRAISE</b><strong>Moist / prolonged</strong><p>Often useful for collagen-rich cuts when adequate time is available.</p></article>
+        <article><b>GRILL</b><strong>Direct / intense</strong><p>Rapid surface browning; lean cuts can dry if overexposed.</p></article>
+        <article><b>ROAST</b><strong>Dry / surrounding heat</strong><p>Heating rate and geometry shape gradients from surface to centre.</p></article>
+        <article><b>SOUS VIDE</b><strong>Controlled / extended</strong><p>Precise bath control; texture still depends on time, temperature and cut.</p></article>
+      </div>
+    </div>
+    <div class="nm-ms-grain">
+      <div><span>KNIFE / FIBRE ORIENTATION</span><h3>Cut across the grain.</h3><p>Shortening the apparent length of muscle fibres can reduce the force needed to bite through a slice. It does not remove collagen or reverse heat-induced protein changes.</p></div>
+      <div class="nm-ms-grain-diagram" role="img" aria-label="Schematic comparison of slicing parallel and perpendicular to muscle fibres"><div class="nm-ms-fibres"></div><div class="nm-ms-slice ms-parallel">PARALLEL CUT</div><div class="nm-ms-slice ms-cross">ACROSS GRAIN</div></div>
+    </div>
+    <div class="nm-ms-caution"><b>INTERPRETATION LIMIT</b><p>This explorer does not calculate internal temperature, lethality, collagen conversion percentage, cooking loss, water activity, yield, sensory tenderness or safe cooking time. Use validated food-safety guidance and measured process data for operational decisions. A myoglobin colour change is not a reliable doneness test.</p></div>
+    <div class="nm-ms-sources"><b>FOUNDATIONAL READING</b><a href="https://meatscience.org/" target="_blank" rel="noopener">AMERICAN MEAT SCIENCE ASSOCIATION ↗</a><a href="https://www.ams.usda.gov/grades-standards" target="_blank" rel="noopener">USDA MEAT GRADES & STANDARDS ↗</a><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation" target="_blank" rel="noopener">USDA FSIS / FOOD SAFETY ↗</a></div>
+  </section>
 
   <section class="nm-section nm-cell-intelligence" id="cell-intelligence">
     <div class="nm-section-head"><div><p class="nm-eyebrow">AVIAN CELL BIOLOGY / STAGE 03</p><h2>Cellular <em>intelligence.</em></h2></div><span class="nm-code">CELL / PHENOTYPE MAP</span></div>
@@ -559,6 +597,6 @@ if (!window.THREE) {
 <script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
 <script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
 <script src="nano-myo-research-notebook.js?v=nano-myo-research-notebook-20261221-v1"></script>
-<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v5"></script>
+<script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v5"><script src="nano-myo-meat-science.js?v=nano-myo-meat-science-20261221-v1"></script>
 </body>
 </html>
