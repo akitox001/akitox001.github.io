@@ -213,6 +213,12 @@
       <label class="nm-field">SPECIES / MODEL<select id="maSpecies"></select></label>
       <div class="nm-ma-species-note"><span id="maSpeciesLatin">SPECIES PROFILE</span><p id="maSpeciesDesc">Select a species to load its representative muscle architecture.</p></div>
     </div>
+    <div class="nm-ma-section-tools" aria-label="Cut and grain explorer controls">
+      <label class="nm-field">CUT ORIENTATION<select id="maCutOrientation"><option value="whole">Whole specimen</option><option value="transverse">Transverse section</option><option value="longitudinal">Longitudinal section</option><option value="oblique">Oblique section</option></select></label>
+      <label class="nm-field">TISSUE LAYER<select id="maTissueLayer"><option value="all">All tissue layers</option><option value="muscle">Muscle fibres</option><option value="connective">Connective tissue</option><option value="fat">Adipose / lipid domains</option><option value="membrane">Fibre membranes</option></select></label>
+      <label class="nm-ma-check"><input id="maShowGrain" type="checkbox" checked><span>SHOW GRAIN AXIS</span></label>
+      <div class="nm-ma-grain-readout"><small>FIBRE ORIENTATION</small><b id="maGrainDirection">LONGITUDINAL / 0°</b></div>
+    </div>
     <div class="nm-ma-view-layout">
       <div class="nm-panel nm-ma-view-panel">
         <div class="nm-panel-top"><div><span class="nm-panel-label">INTERACTIVE TISSUE MODEL / 360°</span><h3 id="maViewTitle">Chicken skeletal muscle</h3></div><span class="nm-live-indicator">● WEBGL / ACTIVE</span></div>
