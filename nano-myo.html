@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
+    <a href="#mrna-structure">01 / mRNA 3D</a><a href="#rna-intelligence">RNA INTELLIGENCE</a><a href="#lnp-structure">02 / LNP 3D</a><a href="#lipid-library">LNP LIBRARY</a><a href="#cell-intelligence">CELL INTELLIGENCE</a><a href="#cultivated-intelligence">CULTIVATED MEAT</a><a href="#overview">03 / OVERVIEW</a><a href="#design">04 / STUDY DESIGN</a><a href="#model">05 / MODEL</a><a href="#data">06 / MEASUREMENTS</a><a href="#notebook">07 / NOTES</a><a href="#evidence">08 / SOURCES</a>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
 
@@ -208,6 +208,45 @@
   <section class="nm-section nm-cell-intelligence" id="cell-intelligence">
     <div class="nm-section-head"><div><p class="nm-eyebrow">AVIAN CELL BIOLOGY / STAGE 03</p><h2>Cellular <em>intelligence.</em></h2></div><span class="nm-code">CELL / PHENOTYPE MAP</span></div>
     <div id="cellIntelligenceRoot"></div>
+  </section>
+
+
+  <section class="nm-section nm-cultivated-intelligence" id="cultivated-intelligence">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">TISSUE ENGINEERING / STAGE 04</p><h2>Cultivated meat <em>intelligence.</em></h2></div><span class="nm-code">CELL → TISSUE → FOOD</span></div>
+    <div class="nm-cultivated-shell" id="cultivatedIntelligenceRoot">
+      <div class="nm-cultivated-intro"><div><span class="nm-cell-tag">SYSTEMS VIEW / NOT A PROTOCOL</span><h3>A muscle-cell phenotype is not yet a cut of meat.</h3><p>Explore how myogenic differentiation, tissue organisation, adipose contribution and scaffold architecture combine to shape a cultivated-meat concept. This workspace is a qualitative design aid; it does not predict yield, nutrition, sensory performance or commercial readiness.</p></div><div class="nm-cultivated-index"><b>04 / 05</b><small>FOOD SYSTEMS LAYER</small></div></div>
+      <div class="nm-cultivated-path" aria-label="Cultivated meat development concept">
+        <article><span>01</span><b>Cell identity</b><small>Provenance and lineage</small></article><i>→</i><article><span>02</span><b>Myogenic state</b><small>Differentiation evidence</small></article><i>→</i><article><span>03</span><b>Tissue structure</b><small>Alignment and organisation</small></article><i>→</i><article><span>04</span><b>Food matrix</b><small>Fat, scaffold and formulation</small></article>
+      </div>
+      <div class="nm-cultivated-explorer">
+        <div class="nm-cultivated-controls">
+          <div class="nm-cultivated-control-group"><label>PRODUCT FORMAT</label><div class="nm-choice-row"><button type="button" data-cult-format="fibrous" class="is-active" aria-pressed="true">Fibrous cut</button><button type="button" data-cult-format="minced" aria-pressed="false">Minced</button><button type="button" data-cult-format="hybrid" aria-pressed="false">Hybrid</button></div></div>
+          <div class="nm-cultivated-control-group"><label>STRUCTURAL SUPPORT CONCEPT</label><div class="nm-choice-row"><button type="button" data-cult-scaffold="edible" class="is-active" aria-pressed="true">Edible scaffold</button><button type="button" data-cult-scaffold="microcarrier" aria-pressed="false">Microcarrier</button><button type="button" data-cult-scaffold="self" aria-pressed="false">Self-organised</button></div></div>
+          <div class="nm-cultivated-control-group"><label>ADIPOSE CONTRIBUTION CONCEPT</label><div class="nm-choice-row"><button type="button" data-cult-fat="integrated" class="is-active" aria-pressed="true">Integrated</button><button type="button" data-cult-fat="separate" aria-pressed="false">Separate phase</button><button type="button" data-cult-fat="none" aria-pressed="false">Not included</button></div></div>
+        </div>
+        <article class="nm-cultivated-readout" aria-live="polite"><div class="nm-cultivated-readout-top"><span>LIVE CONCEPT INTERPRETATION</span><b id="cultivatedConceptTag">FIBROUS / EDIBLE / INTEGRATED</b></div><h3 id="cultivatedConceptTitle">Structured muscle with an integrated fat phase</h3><p id="cultivatedConceptText">A fibrous format places emphasis on aligned muscle tissue and a coherent supporting matrix. An edible scaffold is considered part of the final food architecture, while an integrated adipose contribution aims to distribute fat within or between muscle regions. Each feature requires independent validation.</p><div class="nm-cultivated-readout-grid"><div><small>PRIMARY DESIGN QUESTION</small><strong id="cultivatedQuestion">Can aligned tissue organisation be achieved?</strong></div><div><small>KEY FOOD-SCIENCE LENS</small><strong id="cultivatedLens">Fibre direction, bite and water retention</strong></div><div><small>MAJOR UNCERTAINTY</small><strong id="cultivatedRisk">Whether the matrix remains edible and structurally coherent</strong></div></div></article>
+      </div>
+      <div class="nm-cultivated-compare">
+        <div class="nm-cultivated-subhead"><div><span class="nm-cell-tag">COMPARISON FRAMEWORK</span><h3>Conventional meat vs cultivated meat</h3></div><p>Compare the biological starting point and the evidence needed. No universal superiority is implied.</p></div>
+        <div class="nm-cultivated-table-wrap"><table class="nm-cultivated-table"><thead><tr><th>DIMENSION</th><th>CONVENTIONAL MEAT</th><th>CULTIVATED MEAT</th><th>WHAT MUST BE MEASURED</th></tr></thead><tbody>
+          <tr><th>Muscle architecture</th><td>Developed in vivo through tissue growth and maturation.</td><td>Must be generated and organised in a controlled production system.</td><td>Fibre alignment, maturation, tissue density and histology.</td></tr>
+          <tr><th>Intramuscular fat</th><td>Adipocytes develop within native tissue compartments.</td><td>Adipose cells or fat phases must be incorporated deliberately.</td><td>Fat distribution, lipid profile and phase stability.</td></tr>
+          <tr><th>Connective structure</th><td>Native extracellular matrix and connective tissues contribute to texture.</td><td>Scaffold or cell-produced matrix may provide structural support.</td><td>Matrix composition, mechanics, edibility and digestibility.</td></tr>
+          <tr><th>Food functionality</th><td>Established through species, cut, animal history and processing.</td><td>Depends on cell composition, tissue organisation and downstream processing.</td><td>Water/fat retention, cooking loss, texture and sensory analysis.</td></tr>
+          <tr><th>Nutrition</th><td>Composition varies by species, cut, feed and processing.</td><td>Composition depends on cell types, media, maturation and formulation.</td><td>Proximate composition, amino acids, fatty acids and micronutrients.</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="nm-cultivated-evidence">
+        <div class="nm-cultivated-subhead"><div><span class="nm-cell-tag">EVIDENCE GATES</span><h3>What counts as progress?</h3></div><p>Move from cellular claims to food claims only when the relevant evidence exists.</p></div>
+        <div class="nm-cultivated-gates">
+          <article><b>GATE 01 / IDENTITY</b><strong>Cell provenance</strong><small>Species, source, cell identity and passage history are documented.</small></article>
+          <article><b>GATE 02 / PHENOTYPE</b><strong>Myogenic maturation</strong><small>Marker panels, morphology and appropriate functional evidence support the claim.</small></article>
+          <article><b>GATE 03 / TISSUE</b><strong>Organisation</strong><small>Alignment, fusion, matrix and spatial structure are characterised.</small></article>
+          <article><b>GATE 04 / FOOD</b><strong>Food performance</strong><small>Composition, cooking behaviour, texture, sensory quality and safety are assessed.</small></article>
+        </div>
+      </div>
+      <div class="nm-cultivated-caution"><b>INTERPRETATION BOUNDARY</b><p>MYOD1 or MYOG expression is not equivalent to mature muscle tissue. A marker-positive cell population does not establish a steak-like architecture, intramuscular fat, nutritional equivalence or sensory parity. Those are separate claims with separate measurements. The concept explorer above organises questions; it does not simulate cell growth or generate experimental outcomes.</p></div>
+    </div>
   </section>
 
   <section class="nm-section" id="overview">
@@ -428,6 +467,6 @@
 <script src="nano-myo.js?v=nano-myo-research-engine-20261218-v2"></script>
 <script src="nano-myo-rna.js?v=nano-myo-rna-intelligence-20261221-v2"></script>
 <script src="nano-myo-lipid-library.js?v=nano-myo-lipid-library-20261221-v1"></script>
-<script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"></script>
+<script src="nano-myo-cell-intelligence.js?v=nano-myo-cell-intelligence-20261221-v1"><script src="nano-myo-cultivated-intelligence.js?v=nano-myo-cultivated-intelligence-20261221-v1"></script>
 </body>
 </html>
