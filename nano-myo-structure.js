@@ -570,9 +570,18 @@ function initialize() {
   drawLnp();
 }
 window.NanoMyoRNA = {
-  applyFoldingPairs(pairs) {
+  applyFoldingPairs(pairs, importedSequence) {
+    if (typeof importedSequence === "string") {
+      const next = cleanSequence(importedSequence);
+      if (next.length < 12 || next.length > 300 || next !== importedSequence) throw new Error("Sequence must contain 12–300 valid RNA bases.");
+      sequence = next;
+      $("mrnaSequence").value = sequence;
+      selectedIndex = clamp(selectedIndex, 0, sequence.length - 1);
+    }
     activeFoldingPairs = Array.isArray(pairs) ? pairs.slice() : [];
     renderRna();
+    saveState();
+    drawLnp();
   },
   clearFoldingPairs() {
     activeFoldingPairs = [];
