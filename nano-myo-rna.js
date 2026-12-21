@@ -97,9 +97,10 @@ $("copyRnaFasta").addEventListener("click",async()=>{
 });
 $("openViennaRnafold").addEventListener("click",async()=>{
  const seq=getSequence(); if(!/^[AUGC]+$/.test(seq)){ $("rnaIntelStatus").textContent="INVALID SEQUENCE / OPEN CANCELLED"; return; }
+ const popup=window.open("https://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi","_blank","noopener,noreferrer");
  try { await copyText(seq); $("rnaIntelStatus").textContent="SEQUENCE COPIED / PASTE INTO RNAFOLD"; }
- catch(e){ $("rnaIntelStatus").textContent="OPEN RNAFOLD / COPY SEQUENCE MANUALLY"; }
- window.open("https://rna.tbi.univie.ac.at/cgi-bin/RNAWebSuite/RNAfold.cgi","_blank","noopener,noreferrer");
+ catch(e){ $("rnaIntelStatus").textContent="RNAFOLD OPENED / COPY SEQUENCE MANUALLY"; }
+ if(!popup) $("rnaIntelStatus").textContent="POP-UP BLOCKED / USE THE OFFICIAL RNAFOLD LINK BELOW";
 });
 render();
 })();
