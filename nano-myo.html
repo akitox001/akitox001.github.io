@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-control-room-v2-20261222">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-command-centre-v1-20261222">
 </head>
 <body class="nano-page">
 <header class="nm-header">
@@ -47,13 +47,52 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <div class="nm-nav-group"><span>01 / FOUNDATION</span><a href="#overview">OVERVIEW</a><a href="#design">STUDY DESIGN</a><a href="#model">EVIDENCE BASE</a></div>
+    <div class="nm-nav-group"><span>01 / FOUNDATION</span><a href="#command-centre">COMMAND CENTRE</a><a href="#overview">OVERVIEW</a><a href="#design">STUDY DESIGN</a><a href="#model">EVIDENCE BASE</a></div>
     <div class="nm-nav-group"><span>02 / MOLECULAR</span><a href="#mrna-structure">mRNA WORKBENCH</a><a href="#rna-intelligence">RNA ANALYSIS</a><a href="#lnp-structure">LNP WORKBENCH</a></div>
     <div class="nm-nav-group"><span>03 / BIOLOGY</span><a href="#cell-intelligence">CELL BIOLOGY</a><a href="#cultivated-intelligence">TISSUE SYSTEMS</a></div>
     <div class="nm-nav-group"><span>04 / FOOD SCIENCE</span><a href="#muscle-architecture">MUSCLE</a><a href="#meat-science">THERMAL SCIENCE</a><a href="#sensory-lab">SENSORY</a></div>
     <div class="nm-nav-group"><span>05 / RECORDS</span><a href="#data">MEASUREMENTS</a><a href="#research-notebook">RESEARCH LOG</a><a href="#notebook">NOTES</a><a href="#evidence">SOURCES</a></div>
     <span class="nm-storage" id="saveState" aria-live="polite">LOCAL WORKSPACE / READY</span>
   </nav>
+
+  <section class="nm-section nm-command-centre" id="command-centre">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">RESEARCH INTELLIGENCE / STAGE 09</p><h2>Research <em>command centre.</em></h2></div><div class="nm-cc-head-actions"><span class="nm-code">NMY / CONTROL</span><button class="nm-button" id="ccRefresh" type="button">REFRESH DATA ↻</button></div></div>
+    <div class="nm-cc-intro"><div><span class="nm-feature-label">LIVE WORKSPACE SUMMARY</span><p>One operational view across study design, measurements, research records and sensory sessions. Counts are read from this browser's existing NANO-MYO records; empty states remain empty rather than being inferred.</p></div><span class="nm-cc-updated" id="ccUpdated" aria-live="polite">LOCAL DATA / CHECKING</span></div>
+    <div class="nm-cc-metrics" aria-live="polite">
+      <article><small>ACTIVE STUDY</small><strong id="ccStudyStage">—</strong><span id="ccStudyTitle">Study metadata unavailable</span></article>
+      <article><small>MEASUREMENTS</small><strong id="ccMeasurements">0</strong><span id="ccMeasurementGroups">No observations logged</span></article>
+      <article><small>RESEARCH RECORDS</small><strong id="ccRecords">0</strong><span id="ccEvidenceMix">No evidence entries</span></article>
+      <article><small>SENSORY SESSIONS</small><strong id="ccSensory">0</strong><span id="ccSensoryPair">No sessions recorded</span></article>
+    </div>
+    <div class="nm-cc-grid">
+      <article class="nm-panel nm-cc-readiness">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">STUDY READINESS</span><h3>Design checkpoints</h3></div><span class="nm-panel-note" id="ccReadinessCount">0 / 5 COMPLETE</span></div>
+        <div class="nm-cc-progress"><span id="ccProgressBar"></span></div>
+        <div id="ccCheckpointList" class="nm-cc-checkpoints"></div>
+        <a class="nm-cc-text-link" href="#design">OPEN STUDY DESIGN ↗</a>
+      </article>
+      <article class="nm-panel nm-cc-evidence">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">EVIDENCE REGISTER</span><h3>Evidence classification</h3></div><span class="nm-panel-note">NOTEBOOK RECORDS</span></div>
+        <div id="ccEvidenceList" class="nm-cc-evidence-list"></div>
+        <p class="nm-cc-footnote">Classification reflects the selected record status, not independent verification of its contents.</p>
+        <a class="nm-cc-text-link" href="#research-notebook">OPEN RESEARCH NOTEBOOK ↗</a>
+      </article>
+      <article class="nm-panel nm-cc-activity">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">RESEARCH TRACE</span><h3>Recent activity</h3></div><span class="nm-panel-note">LATEST LOCAL ENTRIES</span></div>
+        <div id="ccActivity" class="nm-cc-activity-list"></div>
+        <a class="nm-cc-text-link" href="#data">OPEN MEASUREMENT REGISTER ↗</a>
+      </article>
+      <article class="nm-panel nm-cc-alerts">
+        <div class="nm-panel-top"><div><span class="nm-panel-label">VALIDATION QUEUE</span><h3>Attention required</h3></div><span class="nm-panel-note" id="ccAlertCount">0 ITEMS</span></div>
+        <div id="ccAlerts" class="nm-cc-alert-list"></div>
+      </article>
+    </div>
+    <div class="nm-cc-timeline-panel nm-panel">
+      <div class="nm-panel-top"><div><span class="nm-panel-label">PROGRAMME HISTORY</span><h3>Experiment timeline</h3></div><span class="nm-panel-note">CHRONOLOGICAL / RECORDED EVENTS</span></div>
+      <div id="ccTimeline" class="nm-cc-timeline"></div>
+    </div>
+    <p class="nm-cc-disclaimer">LOCAL WORKSPACE VIEW — data is read from browser storage on this device. It is not synchronised across devices, does not verify source documents or experimental quality, and does not infer completion from missing records.</p>
+  </section>
 
   <section class="nm-section" id="overview">
     <div class="nm-section-head"><div><p class="nm-eyebrow">STUDY SUMMARY / 01</p><h2>Study <em>premise.</em></h2></div><span class="nm-code">NMY / BRIEF</span></div>
@@ -628,5 +667,6 @@ if (!window.THREE) {
 <script src="nano-myo-muscle-architecture.js?v=nano-myo-muscle-architecture-20261221-v5"></script>
 <script src="nano-myo-meat-science.js?v=nano-myo-meat-science-20261221-v1"></script>
 <script src="nano-myo-sensory-lab.js?v=nano-myo-sensory-lab-20261221-v1"></script>
+<script src="nano-myo-command-centre.js?v=nano-myo-command-centre-v1-20261222"></script>
 </body>
 </html>
