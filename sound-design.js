@@ -12,7 +12,7 @@
   let noiseBuffer = null;
   let scrollCueStarted = false;
 
-  music.volume = 0.38;
+  music.volume = 0.46;
   music.loop = true;
   music.preload = "none";
 
@@ -42,7 +42,7 @@
   const startMusic = () => {
     enabled = true;
     updateControl();
-    music.volume = 0.38;
+    music.volume = 0.46;
     const playback = music.play();
     if (playback && typeof playback.catch === "function") {
       playback.catch(error => {
