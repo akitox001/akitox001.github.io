@@ -78,3 +78,209 @@ a{color:inherit}
  .case-footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* =========================================================
+   AKITO PROJECT DOSSIER SYSTEM / DARK EDITORIAL EDITION
+   Shared by the SWAH parent dossier and its four case files.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --paper:#090b0a;
+  --ink:#eee9df;
+  --red:#dca979;
+  --muted:#a9a398;
+  --line:rgba(238,233,223,.16);
+  --dark:#111512;
+  --ivory:#eee9df;
+  --copper:#dca979;
+}
+html{background:#090b0a;scroll-padding-top:90px}
+body{background:
+  radial-gradient(ellipse at 80% 0%,rgba(160,95,62,.12),transparent 32rem),
+  linear-gradient(180deg,#090b0a 0%,#0d100e 58%,#090b0a 100%);
+  color:var(--ivory)}
+.case-nav{min-height:72px;padding-inline:clamp(20px,5vw,76px);background:rgba(8,10,9,.88);border-bottom:1px solid rgba(220,169,121,.2);color:var(--ivory)}
+.case-brand span{color:#d9d1c5;font-size:9px;letter-spacing:.16em}
+.case-brand img{filter:brightness(0) invert(.88);opacity:.9}
+.case-back{color:#d9d1c5;border-color:rgba(220,169,121,.7);font-size:9px}
+.case-back:hover{color:var(--copper)}
+.case-main{width:min(1280px,90vw)}
+.case-breadcrumb{color:#8f8b81;font-size:9px;letter-spacing:.18em}
+.case-breadcrumb a{color:#d7cfc3}
+.case-hero{gap:clamp(28px,5vw,72px);padding:40px 0 54px}
+.case-kicker,.case-index{color:var(--copper)}
+.case-hero h1{color:var(--ivory);font-size:clamp(46px,7.6vw,96px);letter-spacing:-.075em}
+.case-hero h1 em{color:var(--copper)}
+.case-deck{color:#c4bdb2;font-size:clamp(17px,1.6vw,21px);line-height:1.7}
+.case-status{background:rgba(238,233,223,.035);border:1px solid rgba(220,169,121,.24)}
+.case-status span{color:#a8a094}
+.case-status strong{color:var(--copper)}
+.case-status p{color:#beb7ac}
+.case-rule{background:var(--line)}
+.case-section{border-color:var(--line)}
+.case-section h2,.case-panel h2{color:var(--ivory)}
+.case-section h2 em,.case-panel h2 em{color:var(--copper)}
+.case-section p,.case-panel p{color:#c2bbb0}
+.case-fact{background:rgba(238,233,223,.035);border-color:var(--line)}
+.case-fact span{color:#9e988d}
+.case-fact strong{color:var(--ivory)}
+.case-panel{background:linear-gradient(145deg,#151a16,#0f1210);border:1px solid rgba(220,169,121,.19)}
+.case-table th,.case-table td{border-color:rgba(238,233,223,.13)}
+.case-table th{color:var(--copper)}
+.case-table td{color:#ded8ce}
+.case-callout{border-left-color:var(--copper);background:rgba(220,169,121,.07)}
+.case-callout strong{color:var(--copper)}
+.case-callout p{color:#d8d0c5}
+.case-next article{border-color:var(--line);background:rgba(238,233,223,.025)}
+.case-next span{color:var(--copper)}
+.case-next strong{color:var(--ivory)}
+.case-next p{color:#bdb6ab}
+.case-footer{border-color:var(--line)}
+.case-footer a{color:var(--ivory)}
+.case-footer small{color:#8e897f}
+.case-footer a:hover{color:var(--copper)}
+
+/* SWAH parent dossier */
+.swah-main{width:min(1340px,90vw)}
+.swah-hero{grid-template-columns:minmax(0,1fr) minmax(340px,.8fr);align-items:center;gap:clamp(36px,6vw,90px);padding:38px 0 62px}
+.swah-hero-copy h1{max-width:760px;font-size:clamp(55px,8.5vw,112px);line-height:.86;letter-spacing:-.09em}
+.swah-hero-copy h1 em{color:var(--copper);font-family:var(--serif);font-weight:500;font-size:.72em;letter-spacing:-.06em}
+.swah-hero-copy .case-deck{max-width:650px;margin-top:26px}
+.swah-hero-meta{display:flex;flex-wrap:wrap;gap:11px 22px;margin-top:28px;color:#9e988d;font:9px/1.5 var(--mono);letter-spacing:.12em}
+.swah-hero-meta b{color:var(--copper);font-weight:500}
+.swah-hero-visual{position:relative;min-height:420px;overflow:hidden;border:1px solid rgba(220,169,121,.22);background:#111512}
+.swah-hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.76) saturate(.72) contrast(1.07)}
+.swah-hero-visual:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(5,7,6,.84))}
+.swah-hero-visual__caption{position:absolute;z-index:2;left:17px;right:17px;bottom:15px;display:flex;justify-content:space-between;gap:15px;color:#ded5c8;font:8px/1.5 var(--mono);letter-spacing:.12em}
+.swah-hero-visual__stamp{position:absolute;z-index:2;right:18px;top:18px;display:grid;place-content:center;width:86px;height:86px;border:1px solid rgba(220,169,121,.65);border-radius:50%;color:var(--copper);text-align:center;font:10px/1.18 var(--mono);letter-spacing:.11em;transform:rotate(9deg)}
+.swah-meta-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid rgba(220,169,121,.25);margin-bottom:12px}
+.swah-meta-strip>div{padding:18px 16px 19px;border-right:1px solid var(--line)}
+.swah-meta-strip>div:first-child{padding-left:0}
+.swah-meta-strip>div:last-child{border:0}
+.swah-meta-strip span{display:block;margin-bottom:8px;color:#928c81;font:8px var(--mono);letter-spacing:.15em}
+.swah-meta-strip strong{display:block;color:#e2dbd0;font:500 13px/1.45 var(--sans)}
+.swah-overview{padding-top:54px;padding-bottom:54px}
+.swah-overview h2{font-size:clamp(34px,4.6vw,58px)}
+.swah-overview p{max-width:780px}
+.swah-method-section,.swah-files-section,.swah-evidence-section{padding:56px 0;border-bottom:1px solid var(--line)}
+.swah-section-heading{display:grid;grid-template-columns:minmax(0,.9fr) minmax(250px,.5fr);gap:30px;align-items:end;margin-bottom:28px}
+.swah-section-heading .case-index{grid-column:1/-1;margin-bottom:-14px}
+.swah-section-heading h2{margin:0;color:var(--ivory);font:500 clamp(35px,4.5vw,57px)/1.02 var(--serif);letter-spacing:-.04em}
+.swah-section-heading h2 em{color:var(--copper)}
+.swah-section-intro{max-width:440px;margin:0;color:#bdb6aa;font:13px/1.8 var(--sans)}
+.swah-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swah-method-grid article{min-height:205px;padding:21px;border:1px solid var(--line);background:rgba(238,233,223,.025)}
+.swah-method-grid article span,.swah-file-number{display:block;margin-bottom:17px;color:var(--copper);font:9px/1.5 var(--mono);letter-spacing:.13em}
+.swah-method-grid article b{display:block;margin-bottom:9px;color:var(--ivory);font:500 21px/1.2 var(--serif)}
+.swah-method-grid article p{margin:0;color:#b4ada2;font:13px/1.75 var(--sans)}
+.swah-section-heading--files{grid-template-columns:minmax(0,1fr) minmax(260px,.55fr)}
+.swah-files-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.swah-file-card{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);min-height:270px;border:1px solid var(--line);background:rgba(238,233,223,.025);color:inherit;text-decoration:none;overflow:hidden;transition:border-color .25s ease,transform .25s ease,background .25s ease}
+.swah-file-card:hover{border-color:rgba(220,169,121,.6);transform:translateY(-3px);background:rgba(220,169,121,.045)}
+.swah-file-card__image{position:relative;min-height:100%;overflow:hidden;background:#121713}
+.swah-file-card__image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.72);transition:transform .6s ease}
+.swah-file-card:hover .swah-file-card__image img{transform:scale(1.04)}
+.swah-file-card__image span{position:absolute;left:13px;bottom:13px;color:#f0e8dc;font:8px var(--mono);letter-spacing:.1em}
+.swah-file-card__body{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
+.swah-file-status{display:block;margin-bottom:12px;color:#b8c69a;font:8px/1.4 var(--mono);letter-spacing:.12em}
+.swah-file-card__body h3{margin:0 0 12px;color:var(--ivory);font:600 clamp(22px,2.4vw,29px)/1.05 var(--sans);letter-spacing:-.06em}
+.swah-file-card__body h3 em{color:var(--copper);font-family:var(--serif);font-weight:500}
+.swah-file-card__body p{margin:0 0 18px;color:#bdb6aa;font:13px/1.7 var(--sans)}
+.swah-file-card__meta{display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:#a9a195;font:8px/1.5 var(--mono);letter-spacing:.09em}
+.swah-file-card__meta span:last-child{color:var(--copper);white-space:nowrap}
+.swah-file-number{margin-bottom:18px}
+.swah-conventions{margin:36px 0;padding:clamp(23px,4vw,42px)}
+.swah-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.swah-evidence-grid>div{padding:23px;border:1px solid var(--line);background:rgba(238,233,223,.025)}
+.swah-evidence-state{display:inline-block;margin-bottom:13px;color:#b8c69a;font:8px/1.5 var(--mono);letter-spacing:.14em}
+.swah-evidence-state--pending{color:var(--copper)}
+.swah-evidence-grid h3{margin:0 0 9px;color:var(--ivory);font:500 25px/1.2 var(--serif)}
+.swah-evidence-grid p{margin:0;color:#bdb6aa;font:13px/1.75 var(--sans)}
+.swah-next-records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.swah-next-records article{padding:18px;border-top:1px solid rgba(220,169,121,.42);background:rgba(238,233,223,.018)}
+.swah-next-records span{display:block;margin-bottom:9px;color:var(--copper);font:8px var(--mono);letter-spacing:.12em}
+.swah-next-records strong{display:block;margin-bottom:7px;color:var(--ivory);font:500 18px var(--serif)}
+.swah-next-records p{margin:0;color:#aaa398;font:12px/1.7 var(--sans)}
+.swah-image-record{padding:50px 0 32px}
+.swah-image-record__heading{display:flex;justify-content:space-between;gap:15px;margin-bottom:14px;color:var(--copper);font:8px var(--mono);letter-spacing:.14em}
+.swah-image-record__grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:10px}
+.swah-image-record figure{position:relative;height:260px;margin:0;overflow:hidden;border:1px solid var(--line);background:#111512}
+.swah-image-record img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.75)}
+.swah-image-record figcaption{position:absolute;left:13px;bottom:12px;color:#eee6db;font:8px var(--mono);letter-spacing:.1em;text-shadow:0 1px 7px #000}
+.swah-image-record>p{max-width:720px;margin:12px 0 0;color:#928c82;font:11px/1.7 var(--sans)}
+.swah-footer{margin-top:20px}
+.swah-disclosure{margin:0 0 24px;color:#817b71;text-align:right;font:8px/1.5 var(--mono);letter-spacing:.1em}
+.swah-dossier-entry{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.2fr) auto;gap:28px;align-items:center;margin:28px 0 18px;padding:17px;border:1px solid rgba(220,169,121,.27);background:linear-gradient(110deg,rgba(220,169,121,.075),rgba(238,233,223,.02));color:inherit;text-decoration:none;transition:border-color .25s ease,transform .25s ease}
+.swah-dossier-entry:hover{border-color:rgba(220,169,121,.7);transform:translateY(-3px)}
+.swah-dossier-entry__image{position:relative;height:200px;overflow:hidden;background:#121713}
+.swah-dossier-entry__image img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(.72);transition:transform .6s ease}
+.swah-dossier-entry:hover .swah-dossier-entry__image img{transform:scale(1.045)}
+.swah-dossier-entry__image span{position:absolute;left:12px;bottom:12px;color:white;font:8px var(--mono);letter-spacing:.14em}
+.swah-dossier-entry__copy{max-width:640px}
+.swah-dossier-entry__eyebrow{color:var(--copper);font:8px var(--mono);letter-spacing:.16em}
+.swah-dossier-entry__copy h3{margin:12px 0;color:var(--ivory);font:700 clamp(27px,3.6vw,44px)/.95 var(--sans);letter-spacing:-.075em}
+.swah-dossier-entry__copy h3 em{color:var(--copper);font-family:var(--serif);font-weight:500}
+.swah-dossier-entry__copy p{max-width:540px;margin:0 0 16px;color:#bdb6aa;font:13px/1.7 var(--sans)}
+.swah-dossier-entry__copy strong{color:var(--copper);font:8px var(--mono);letter-spacing:.13em}
+.swah-dossier-entry__copy strong i{font-style:normal}
+.swah-dossier-entry__index{align-self:end;color:#8f897f;font:8px var(--mono);letter-spacing:.09em;white-space:nowrap}
+.swah-dossier-entry__index b{display:block;margin-top:8px;color:var(--copper);font-weight:400}
+@media(max-width:900px){
+ .swah-hero{grid-template-columns:1fr 1fr;gap:28px}
+ .swah-hero-visual{min-height:350px}
+ .swah-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .swah-file-card{grid-template-columns:1fr}
+ .swah-file-card__image{height:185px;min-height:185px}
+ .swah-dossier-entry{grid-template-columns:230px 1fr}
+ .swah-dossier-entry__index{grid-column:2}
+}
+@media(max-width:680px){
+ .case-nav{min-height:64px;padding-inline:5vw;gap:10px}
+ .case-brand{gap:8px}
+ .case-brand span,.case-back{font-size:8px;letter-spacing:.08em}
+ .swah-hero{grid-template-columns:1fr;padding-top:20px;gap:25px}
+ .swah-hero-copy h1{font-size:clamp(50px,14vw,76px)}
+ .swah-hero-visual{min-height:300px}
+ .swah-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .swah-meta-strip>div{padding:15px 12px;border-bottom:1px solid var(--line)}
+ .swah-meta-strip>div:nth-child(2){border-right:0}
+ .swah-meta-strip>div:nth-child(3){padding-left:0}
+ .swah-meta-strip>div:nth-child(3),.swah-meta-strip>div:nth-child(4){border-bottom:0}
+ .swah-section-heading,.swah-section-heading--files{grid-template-columns:1fr;gap:14px}
+ .swah-section-heading .case-index{grid-column:auto;margin-bottom:0}
+ .swah-method-section,.swah-files-section,.swah-evidence-section{padding:40px 0}
+ .swah-method-grid{gap:8px}
+ .swah-method-grid article{min-height:0;padding:16px}
+ .swah-method-grid article b{font-size:18px}
+ .swah-method-grid article p{font-size:12px}
+ .swah-files-grid{grid-template-columns:1fr}
+ .swah-file-card{grid-template-columns:115px minmax(0,1fr);min-height:210px}
+ .swah-file-card__image{height:auto;min-height:100%}
+ .swah-file-card__body{padding:16px}
+ .swah-file-card__body h3{font-size:22px}
+ .swah-file-card__body p{font-size:12px}
+ .swah-file-card__meta{font-size:7px}
+ .swah-evidence-grid{grid-template-columns:1fr}
+ .swah-next-records{grid-template-columns:1fr}
+ .swah-image-record__grid{grid-template-columns:1fr 1fr}
+ .swah-image-record figure{height:190px}
+ .swah-image-record figure:first-child{grid-column:1/-1}
+ .swah-dossier-entry{grid-template-columns:1fr;gap:16px;padding:12px}
+ .swah-dossier-entry__image{height:190px}
+ .swah-dossier-entry__index{grid-column:auto}
+ .swah-disclosure{text-align:left}
+ .case-footer{gap:10px}
+}
+@media(max-width:430px){
+ .case-brand img{width:28px;height:28px}
+ .case-brand span{max-width:150px;line-height:1.4}
+ .case-back{max-width:120px;text-align:right;line-height:1.35}
+ .swah-file-card{grid-template-columns:1fr}
+ .swah-file-card__image{height:170px;min-height:170px}
+ .swah-image-record__grid{grid-template-columns:1fr}
+ .swah-image-record figure:first-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .swah-dossier-entry,.swah-file-card,.swah-file-card__image img{transition:none}
+}
