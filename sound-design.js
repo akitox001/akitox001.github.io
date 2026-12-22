@@ -36,7 +36,7 @@
     try {
       audio = new AudioCtor();
       master = audio.createGain();
-      master.gain.value = enabled ? 0.52 : 0;
+      master.gain.value = enabled ? 0.76 : 0;
       master.connect(audio.destination);
       const length = Math.max(1, Math.floor(audio.sampleRate * 2.2));
       noiseBuffer = audio.createBuffer(1, length, audio.sampleRate);
@@ -122,9 +122,11 @@
   };
 
   const playEnable = () => withAudio(ctx => {
-    master.gain.setTargetAtTime(.52, ctx.currentTime, .035);
-    tone(ctx, 620, 780, .11, .045, "sine", 0, 0);
-    tone(ctx, 880, 1040, .14, .025, "sine", .065, .08);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(.76, ctx.currentTime, .06);
+    tone(ctx, 523.25, 659.25, .24, .12, "sine", 0, -.08);
+    tone(ctx, 783.99, 987.77, .32, .075, "sine", .08, .08);
+    tone(ctx, 1046.5, 1046.5, .48, .035, "sine", .16, 0);
     startCinematicScore(ctx);
   });
 
@@ -191,7 +193,7 @@
 
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = 760;
+    filter.frequency.value = 1050;
     filter.Q.value = 0.55;
     filter.connect(bus);
 
@@ -210,8 +212,8 @@
       right.frequency.value = frequency;
       left.detune.value = -3.8;
       right.detune.value = 3.8;
-      leftGain.gain.value = index < 3 ? 0.026 : 0.019;
-      rightGain.gain.value = index < 3 ? 0.023 : 0.017;
+      leftGain.gain.value = index < 3 ? 0.060 : 0.043;
+      rightGain.gain.value = index < 3 ? 0.052 : 0.038;
 
       left.connect(leftGain);
       right.connect(rightGain);
@@ -236,7 +238,7 @@
     const bassGain = ctx.createGain();
     bass.type = "sine";
     bass.frequency.value = SCORE_BASS[0];
-    bassGain.gain.value = 0.05;
+    bassGain.gain.value = 0.065;
     bass.connect(bassGain);
     bassGain.connect(bus);
     bass.start();
@@ -263,7 +265,7 @@
 
     score.running = true;
     score.bus.gain.cancelScheduledValues(ctx.currentTime);
-    score.bus.gain.setTargetAtTime(0.95, ctx.currentTime, 5.2);
+    score.bus.gain.setTargetAtTime(0.92, ctx.currentTime, 2.4);
 
     const advance = () => {
       if (!enabled || !score.running) return;
@@ -279,7 +281,7 @@
         voice.right.frequency.setTargetAtTime(chord[i], now, 6.5);
       });
       score.bass.frequency.setTargetAtTime(SCORE_BASS[index], now, 7.0);
-      score.filter.frequency.setTargetAtTime(680 + index * 65, now, 6.0);
+      score.filter.frequency.setTargetAtTime(900 + index * 90, now, 6.0);
       score.step += 1;
       score.timer = window.setTimeout(advance, 22000);
     };
@@ -374,17 +376,54 @@
     if (matches(event.target, "#enterSite")) window.setTimeout(watchScrollExpansion, 1550);
   }, true);
 
+  const startBackgroundMusic = () => {
+    const ctx = initAudio();
+    if (!ctx) {
+      toggle.disabled = true;
+      const label = toggle.querySelector(".sound-toggle__label");
+      if (label) label.textContent = "AUDIO UNAVAILABLE";
+      return;
+    }
+
+    const begin = () => {
+      if (!enabled || !audio || !master) return;
+      master.gain.cancelScheduledValues(audio.currentTime);
+      master.gain.setTargetAtTime(.76, audio.currentTime, .08);
+      // The score has no beat: it is a slowly evolving, continuous ambient bed.
+      startCinematicScore(audio);
+      tone(audio, 523.25, 659.25, .24, .12, "sine", 0, -.08);
+      tone(audio, 783.99, 987.77, .32, .075, "sine", .08, .08);
+      tone(audio, 1046.5, 1046.5, .48, .035, "sine", .16, 0);
+    };
+
+    if (ctx.state === "running") begin();
+    else ctx.resume().then(begin).catch(error => {
+      console.warn("AKITO background music could not start:", error);
+      enabled = false;
+      try { window.localStorage.setItem(STORAGE_KEY, "0"); } catch (_) {}
+      updateControl();
+    });
+  };
+
+  // Browsers require a user gesture before resuming audio. A remembered ON
+  // preference is restored on the visitor's first interaction with the page.
+  const resumeRememberedMusic = () => {
+    if (enabled && (!audio || audio.state !== "running")) startBackgroundMusic();
+  };
+  document.addEventListener("pointerdown", resumeRememberedMusic, { passive: true });
+  document.addEventListener("keydown", resumeRememberedMusic);
+
   toggle.addEventListener("click", () => {
     enabled = !enabled;
     try { window.localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0"); } catch (_) {}
     updateControl();
+
     if (enabled) {
-      const ctx = initAudio();
-      if (ctx && ctx.state === "suspended") ctx.resume().then(playEnable).catch(() => {});
-      else playEnable();
+      startBackgroundMusic();
     } else if (audio && master) {
       stopCinematicScore(audio);
-      master.gain.setTargetAtTime(0, audio.currentTime, .025);
+      master.gain.cancelScheduledValues(audio.currentTime);
+      master.gain.setTargetAtTime(0, audio.currentTime, .08);
     }
   });
 
