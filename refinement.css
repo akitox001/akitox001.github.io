@@ -488,3 +488,26 @@ img{backface-visibility:hidden}
   .hero-cta,.nav-panel a:after,.reference-work .gallery-item img{transition:none}
   .motion-reveal,.motion-reveal.is-in{opacity:1;transform:none;filter:none}
 }
+
+
+/* Compact soundtrack attribution for the portfolio footer */
+.music-credit {
+  margin: 10px 0 0;
+  color: rgba(238,231,220,.48);
+  text-align: right;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .1em;
+}
+.music-credit a {
+  color: rgba(220,169,121,.78);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(220,169,121,.28);
+}
+.music-credit a:hover,
+.music-credit a:focus-visible {
+  color: #f2dfc8;
+  border-color: currentColor;
+}
+@media (max-width: 700px) {
+  .music-credit { text-align: center; font-size: 7px; }
+}
