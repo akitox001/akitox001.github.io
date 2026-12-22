@@ -24,10 +24,10 @@
 
   const updateControl = () => {
     toggle.setAttribute("aria-pressed", String(enabled));
-    toggle.setAttribute("aria-label", enabled ? "Turn off sound effects" : "Turn on sound effects");
-    toggle.title = enabled ? "Sound effects on" : "Sound effects off";
+    toggle.setAttribute("aria-label", enabled ? "Turn off background music and interface sounds" : "Turn on background music and interface sounds");
+    toggle.title = enabled ? "Background music on — click to mute" : "Background music off — click to play";
     const label = toggle.querySelector(".sound-toggle__label");
-    if (label) label.textContent = enabled ? "SOUND ON" : "SOUND OFF";
+    if (label) label.textContent = enabled ? "MUSIC ON" : "MUSIC OFF";
   };
 
   const initAudio = () => {
@@ -266,7 +266,11 @@
     score.bus.gain.setTargetAtTime(0.95, ctx.currentTime, 5.2);
 
     const advance = () => {
-      if (!enabled || !score.running || ctx.state !== "running") return;
+      if (!enabled || !score.running) return;
+      if (ctx.state !== "running") {
+        score.timer = window.setTimeout(advance, 1000);
+        return;
+      }
       const index = score.step % SCORE_CHORDS.length;
       const chord = SCORE_CHORDS[index];
       const now = ctx.currentTime;
@@ -381,6 +385,24 @@
     } else if (audio && master) {
       stopCinematicScore(audio);
       master.gain.setTargetAtTime(0, audio.currentTime, .025);
+    }
+  });
+
+
+  // Keep the ambient score present while the portfolio is visible, but do not
+  // continue spending audio resources in a background tab.
+  document.addEventListener("visibilitychange", () => {
+    if (!audio || !enabled) return;
+    if (document.hidden) {
+      if (audio.state === "running") audio.suspend().catch(() => {});
+      return;
+    }
+    if (audio.state === "suspended") {
+      audio.resume().then(() => {
+        if (enabled && (!cinematicScore || !cinematicScore.running)) {
+          startCinematicScore(audio);
+        }
+      }).catch(() => {});
     }
   });
 
