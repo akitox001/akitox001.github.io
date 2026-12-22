@@ -134,6 +134,9 @@
     score.layers = [];
     score.currentLayer = null;
     score.running = true;
+    const resumeAt = ctx.currentTime;
+    score.pianoBus.gain.cancelScheduledValues(resumeAt);
+    score.pianoBus.gain.setTargetAtTime(0.78, resumeAt, 0.18);
 
     const advance = () => {
       if (!enabled || !score.running) return;
