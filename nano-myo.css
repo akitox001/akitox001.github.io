@@ -740,3 +740,78 @@ body.nano-page{background:#05070b;color:#e8f0f7;font:16px/1.65 var(--nm-sans);ba
 .nm-sl-caution p{font-size:9px;line-height:1.75;color:var(--nm-muted);margin:7px 0 0}
 @media(max-width:760px){.nm-sl-intro{grid-template-columns:1fr}.nm-sl-protocol{grid-template-columns:1fr 1fr}.nm-sl-protocol .nm-field:first-child{grid-column:1/-1}.nm-sl-summary-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.nm-sl-protocol,.nm-sl-samples,.nm-sl-preference{grid-template-columns:1fr}.nm-sl-score-head,.nm-sl-score-row{grid-template-columns:1fr 68px 68px;padding:9px 8px;gap:6px}.nm-sl-score-row label{font-size:10px}.nm-sl-score-row select{padding:8px 4px}.nm-sl-actions>span{width:100%;margin-left:0}.nm-sl-summary-head{display:block}.nm-sl-summary-head>b{display:inline-block;margin-top:7px}}
+
+
+/* NANO-MYO / dashboard redesign — bioluminescent research-console system */
+:root{
+ --nm-bg:#070b12;--nm-panel:#0d1521;--nm-line:rgba(157,190,218,.13);--nm-line2:rgba(157,190,218,.26);
+ --nm-paper:#e8f1f7;--nm-muted:#9aaebe;--nm-dim:#60788d;--nm-copper:#55d6c2;--nm-copper2:#8cebdd;
+ --nm-green:#b8e58b;--nm-sans:"Inter",Arial,sans-serif;--nm-mono:"JetBrains Mono",monospace;--nm-serif:"Space Grotesk",Arial,sans-serif;
+}
+html{scroll-padding-top:132px}
+body.nano-page{background:radial-gradient(ellipse at 78% 0%,rgba(36,110,135,.12),transparent 34%),var(--nm-bg);color:var(--nm-paper)}
+.nm-header{min-height:72px;border-bottom:1px solid var(--nm-line);background:rgba(7,11,18,.94)}
+.nm-brand-mark{width:38px;height:38px;display:grid!important;place-items:center;border:1px solid rgba(85,214,194,.5);border-radius:11px;color:var(--nm-copper2);font:700 12px var(--nm-mono);letter-spacing:-.08em}
+.nm-brand-mark span{display:inline!important;color:var(--nm-green)}
+.nm-brand b{letter-spacing:.16em;color:var(--nm-paper)}
+.nm-brand small{font-size:8px;letter-spacing:.1em;color:var(--nm-dim)}
+.nm-hero{min-height:390px;padding:58px 0 48px;border-bottom:1px solid var(--nm-line)}
+.nm-kicker{color:var(--nm-copper2)}
+.nm-kicker i{background:var(--nm-green);box-shadow:0 0 16px rgba(184,229,139,.6)}
+.nm-index{color:var(--nm-copper)}
+.nm-hero h1{font-family:var(--nm-sans);font-weight:800;letter-spacing:-.095em}
+.nm-hero h1 em,.nm-section-head h2 em,.nm-feature h3,.nm-panel-top h3,.nm-end-note h2 em{color:var(--nm-copper2)}
+.nm-lede{color:#b9cbd8}
+.nm-tags span{border-color:rgba(85,214,194,.25)}
+.nm-orbit{border-color:rgba(85,214,194,.3)}
+.nm-core{border-color:var(--nm-copper);background:radial-gradient(circle,#123c43 0%,#0b1720 68%);box-shadow:0 0 70px rgba(85,214,194,.12)}
+.nm-core span{color:var(--nm-copper2)}
+.nm-particle{background:var(--nm-green);box-shadow:0 0 16px rgba(184,229,139,.65)}
+.nm-alert{border-color:rgba(85,214,194,.28);background:rgba(85,214,194,.045)}
+.nm-alert-mark{border-color:var(--nm-copper);color:var(--nm-copper2)}
+.nm-status-grid{border-radius:14px;overflow:hidden;background:rgba(13,21,33,.72);margin-bottom:22px}
+.nm-status-grid article{border-color:var(--nm-line)}
+.nm-status-grid strong{color:var(--nm-copper2)}
+.nm-nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(5,max-content) minmax(130px,1fr);align-items:center;gap:8px;padding:10px 12px;margin:0 -12px 28px;background:rgba(7,11,18,.94);border:1px solid var(--nm-line);border-radius:14px;backdrop-filter:blur(18px)}
+.nm-nav-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 10px;border-right:1px solid var(--nm-line)}
+.nm-nav-group>span{width:100%;font:7px var(--nm-mono);letter-spacing:.13em;color:var(--nm-dim)}
+.nm-nav a{font:8px var(--nm-mono);letter-spacing:.04em;color:var(--nm-muted);white-space:nowrap;padding:5px 0}
+.nm-nav a:hover{color:var(--nm-copper2)}
+.nm-storage{font-size:7px;text-align:right;color:var(--nm-green)}
+.nm-section{padding:44px 0 8px;scroll-margin-top:145px}
+.nm-section-head{padding-bottom:14px;border-bottom:1px solid var(--nm-line);margin-bottom:20px}
+.nm-section-head h2{font-family:var(--nm-sans);font-weight:650;letter-spacing:-.06em}
+.nm-eyebrow{color:var(--nm-copper);letter-spacing:.16em}
+.nm-code{color:var(--nm-dim)}
+.nm-feature,.nm-brief-card,.nm-panel,.nm-rna-card,.nm-viewer-panel,.nm-molecule-control,.nm-research-intro,.nm-muscle-intro,.nm-ms-intro,.nm-sl-intro{background:linear-gradient(145deg,rgba(17,31,45,.88),rgba(10,17,27,.96));border-color:var(--nm-line);border-radius:14px}
+.nm-panel{box-shadow:0 10px 34px rgba(0,0,0,.12)}
+.nm-button{border-radius:8px;border-color:var(--nm-line2)}
+.nm-button-primary{background:var(--nm-copper);border-color:var(--nm-copper);color:#061416;font-weight:700}
+.nm-button-primary:hover{background:var(--nm-copper2);color:#061416}
+.nm-field input,.nm-field select,.nm-field textarea{background:#08111b;border-color:var(--nm-line2);border-radius:8px;color:var(--nm-paper)}
+.nm-field input:focus,.nm-field select:focus,.nm-field textarea:focus{border-color:var(--nm-copper);box-shadow:0 0 0 3px rgba(85,214,194,.09)}
+.nm-group,.nm-rn-record,.nm-sl-sample,.nm-sl-summary-grid article,.nm-ms-factors article{background:#09131f;border-color:var(--nm-line);border-radius:10px}
+.nm-molecule-section,.nm-lipid-library{scroll-margin-top:145px}
+.nm-molecule-head{padding:34px 0 16px;border-bottom:1px solid var(--nm-line)}
+.nm-molecule-head h2{font:650 clamp(32px,4vw,48px)/1.05 var(--nm-sans);letter-spacing:-.06em}
+.nm-molecule-head h2 span{color:var(--nm-copper2)}
+.nm-molecule-index{border:1px solid var(--nm-line);border-radius:10px;padding:12px 15px;background:rgba(13,21,33,.7)}
+.nm-viewer-panel,.nm-molecule-control{overflow:hidden}
+.nm-viewer-top,.nm-control-heading{background:rgba(85,214,194,.045);border-bottom:1px solid var(--nm-line)}
+.nm-live-indicator{color:var(--nm-green)}
+.nm-3d-viewport{background:radial-gradient(ellipse at 50% 45%,#102a36 0%,#091521 55%,#070b12 100%);border-color:var(--nm-line)}
+.nm-section[id="overview"],.nm-section[id="design"],.nm-section[id="model"]{padding-top:30px}
+.nm-section[id="overview"] .nm-feature{border-color:rgba(85,214,194,.28)}
+.nm-section[id="overview"] .nm-feature h3{font-family:var(--nm-sans);font-size:clamp(23px,2.5vw,34px);letter-spacing:-.045em}
+.nm-section[id="model"] .nm-evidence-card{border-radius:12px}
+.nm-rn-evidence-rule,.nm-boundary,.nm-gap-note{border-left-color:var(--nm-copper);background:rgba(85,214,194,.055);border-radius:0 8px 8px 0}
+.nm-ma-viewport,.nm-ms-grain-diagram{background:radial-gradient(ellipse at 50% 45%,#102a36 0%,#091521 55%,#070b12 100%);border-color:var(--nm-line);border-radius:12px}
+.nm-sl-summary,.nm-ms-result{background:#0a1420;border-color:var(--nm-line);border-radius:12px}
+.nm-end-note{border-top:1px solid var(--nm-line);border-bottom:1px solid var(--nm-line);background:linear-gradient(120deg,rgba(21,83,91,.13),transparent);border-radius:14px}
+.nm-footer{color:var(--nm-dim);border-top:1px solid var(--nm-line)}
+.nm-tools{background:rgba(7,11,18,.94);border:1px solid var(--nm-line);border-radius:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--nm-copper2);outline-offset:3px}
+@media(max-width:1100px){.nm-nav{grid-template-columns:repeat(3,minmax(0,1fr));}.nm-nav-group{border-right:0;border-bottom:1px solid var(--nm-line);padding:7px}.nm-storage{grid-column:1/-1;text-align:left;padding:5px 8px}}
+@media(max-width:760px){.nm-header-meta{display:none}.nm-nav{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 20px}.nm-nav-group{gap:8px}.nm-nav a{font-size:7px}.nm-hero{grid-template-columns:1fr;gap:10px}.nm-hero-art{height:220px;max-width:330px}.nm-status-grid{grid-template-columns:repeat(2,1fr)}.nm-status-grid article:nth-child(2){border-right:0}.nm-status-grid article:nth-child(-n+2){border-bottom:1px solid var(--nm-line)}}
+@media(max-width:480px){.nm-main{padding:0 15px}.nm-nav{grid-template-columns:1fr 1fr;gap:4px;padding:8px}.nm-nav-group{padding:7px 5px}.nm-nav a{white-space:normal}.nm-storage{font-size:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
