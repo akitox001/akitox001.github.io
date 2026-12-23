@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const KEY = "nmy-molecular-workbench-v1";
 const DEFAULT_RNA = "GGGAAUUGUACUAAGGAGGUACCAUGGCUACUGAUGGCUACUACUGGACCUAACGUGGAGCUAAGCUUACCGUGACCAUCGUGGCUAAGGACCUAUGCUAACAAAAAAAAAAAA";
 const BASES = { A: 0x00d7ef, U: 0xff8d6b, G: 0xa99aff, C: 0xb7f36b };
-const ELEMENTS = { C: 0xc1cad4, O: 0xff625f, N: 0x5b9dff, P: 0xffc857 };
+const ELEMENTS = { C: 0xd4dde2, O: 0xff625f, N: 0x5b9dff, P: 0xffc857 };
 let sequence = DEFAULT_RNA;
 let selectedIndex = 0;
 let mrnaView = null;
@@ -14,7 +14,7 @@ let activeFoldingPairs = [];
 
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 function cleanSequence(v) { return String(v || "").toUpperCase().replace(/T/g, "U").replace(/[^ACGU]/g, ""); }
-function elementMaterial(color) { return new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.1 }); }
+function elementMaterial(color) { return new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.04 }); }
 
 function createViewer(viewportId, initialRadius, onPick) {
   const viewport = $(viewportId);
@@ -23,22 +23,22 @@ function createViewer(viewportId, initialRadius, onPick) {
     return null;
   }
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x050a12);
-  scene.fog = new THREE.Fog(0x050a12, 16, 35);
+  scene.background = new THREE.Color(0x07100d);
+  scene.fog = new THREE.Fog(0x07100d, 19, 42);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" }); }
   catch (error) { viewport.innerHTML = '<div class="nm-3d-loading">WEBGL IS UNAVAILABLE IN THIS BROWSER / DEVICE</div>'; return null; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
-  renderer.setClearColor(0x050a12, 1);
+  renderer.setClearColor(0x07100d, 1);
   viewport.innerHTML = "";
   viewport.appendChild(renderer.domElement);
-  const ambient = new THREE.AmbientLight(0x9db7d5, 0.85);
-  const key = new THREE.DirectionalLight(0xd9f7ff, 1.8);
+  const ambient = new THREE.AmbientLight(0xb5cfc2, 0.95);
+  const key = new THREE.DirectionalLight(0xe4f5e9, 2.0);
   key.position.set(5, 7, 9);
-  const fill = new THREE.PointLight(0x00bcd4, 1.1, 30);
+  const fill = new THREE.PointLight(0x48d9bd, 1.0, 34);
   fill.position.set(-7, -3, -5);
-  const rim = new THREE.PointLight(0x8877ff, 0.9, 24);
+  const rim = new THREE.PointLight(0x9b8cff, 0.85, 28);
   rim.position.set(3, 2, -8);
   scene.add(ambient, key, fill, rim);
   let currentGroup = new THREE.Group();
@@ -74,8 +74,8 @@ function createViewer(viewportId, initialRadius, onPick) {
       obj.visible = !layer || layerVisibility[layer] !== false;
     });
   }
-  const geometry = new THREE.SphereGeometry(1, 10, 8);
-  const cylinderGeometry = new THREE.CylinderGeometry(1, 1, 1, 7, 1, false);
+  const geometry = new THREE.SphereGeometry(1, 16, 12);
+  const cylinderGeometry = new THREE.CylinderGeometry(1, 1, 1, 10, 1, false);
   const getMaterial = (color) => {
     if (!materialCache.has(color)) materialCache.set(color, elementMaterial(color));
     return materialCache.get(color);
@@ -210,12 +210,27 @@ function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
     const base = p.clone().add(radial.multiplyScalar(0.42 * scale)).add(tangent.clone().multiplyScalar(0.13 * scale));
     positions.push({ phosphate, sugar, base });
     const info = { ntIndex: i, base: text[i], region: nucleotideRegion(i, text), kind: "nucleotide" };
-    view.addAtom(group, phosphate, "P", 0.105 * scale, { ...info, part: "phosphate" });
-    view.addAtom(group, sugar, "C", 0.09 * scale, { ...info, part: "ribose" });
-    const baseMesh = new THREE.Mesh(new THREE.SphereGeometry(0.125 * scale, 12, 10), view.addMaterial(BASES[text[i]]));
-    baseMesh.position.copy(base);
-    baseMesh.userData = { ...info, part: "base", selectable: clickable, layer: "rna-bases" };
-    group.add(baseMesh);
+    view.addAtom(group, phosphate, "P", 0.11 * scale, { ...info, part: "phosphate" });
+    const sugarRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.078 * scale, 0.021 * scale, 6, 5),
+      view.addMaterial(0x8ea7b5)
+    );
+    sugarRing.position.copy(sugar);
+    sugarRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), radial);
+    sugarRing.userData = { ...info, part: "ribose", selectable: false, layer: "rna-backbone" };
+    group.add(sugarRing);
+    const baseColor = view.addMaterial(BASES[text[i]]);
+    const baseRings = text[i] === "A" || text[i] === "G" ? [0, 0.17] : [0];
+    baseRings.forEach((shift, ringIndex) => {
+      const baseMesh = new THREE.Mesh(
+        new THREE.TorusGeometry((ringIndex ? 0.105 : 0.13) * scale, 0.024 * scale, 6, 8),
+        baseColor
+      );
+      baseMesh.position.copy(base).add(tangent.clone().multiplyScalar(shift * scale));
+      baseMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), radial);
+      baseMesh.userData = { ...info, part: "base", selectable: clickable, layer: "rna-bases" };
+      group.add(baseMesh);
+    });
     view.addBond(group, phosphate, sugar, 0xb6c6d6, 0.022 * scale, info);
     view.addBond(group, sugar, base, 0x6a7c8f, 0.018 * scale, info);
     if (i > 0) view.addBond(group, positions[i - 1].sugar, phosphate, 0x758aa0, 0.021 * scale, info);
@@ -310,26 +325,43 @@ function addLipidBond(view, group, normal, a, b, type, color = 0x77899a) {
 function createLipidMotif(view, group, type, normal, id, omegaMode = "none") {
   const offset = 3.65;
   if (type === "cholesterol") {
-    const rings = [-0.34, -0.08, 0.18];
-    let previous = null;
-    rings.forEach((cx, ringIndex) => {
+    // Four fused rings: three six-membered rings and one five-membered ring.
+    const ringDefs = [
+      { cx: -0.30, count: 6, radius: 0.19 },
+      { cx: -0.10, count: 6, radius: 0.19 },
+      { cx: 0.10, count: 6, radius: 0.19 },
+      { cx: 0.29, count: 5, radius: 0.17 }
+    ];
+    let previousRing = null;
+    ringDefs.forEach((ring, ringIndex) => {
       const pts = [];
-      for (let k = 0; k < 6; k++) {
-        const angle = (Math.PI / 3) * k + Math.PI / 6;
-        const p = [cx + Math.cos(angle) * 0.19, Math.sin(angle) * 0.18, offset - ringIndex * 0.08];
+      for (let k = 0; k < ring.count; k++) {
+        const angle = (Math.PI * 2 * k / ring.count) + (ring.count === 5 ? Math.PI / 2 : Math.PI / 6);
+        const p = [ring.cx + Math.cos(angle) * ring.radius, Math.sin(angle) * ring.radius, offset - ringIndex * 0.018];
         pts.push(p);
-        addLipidAtom(view, group, normal, p, "C", 0.09, type, "Cholesterol carbon ring");
+        addLipidAtom(view, group, normal, p, "C", 0.085, type, "Cholesterol fused steroid-ring carbon");
       }
-      for (let k = 0; k < 6; k++) addLipidBond(view, group, normal, pts[k], pts[(k + 1) % 6], type, 0x9d8cff);
-      if (previous) addLipidBond(view, group, normal, previous, pts[0], type, 0x9d8cff);
-      previous = pts[3];
+      for (let k = 0; k < ring.count; k++) addLipidBond(view, group, normal, pts[k], pts[(k + 1) % ring.count], type, 0x9d8cff);
+      if (previousRing) {
+        let bestA = previousRing[0], bestB = pts[0], best = Infinity;
+        previousRing.forEach(a => pts.forEach(b => {
+          const d = (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+          if (d < best) { best = d; bestA = a; bestB = b; }
+        }));
+        addLipidBond(view, group, normal, bestA, bestB, type, 0x9d8cff);
+      }
+      previousRing = pts;
     });
-    for (let i = 0; i < 3; i++) {
-      const p1 = [-0.34 + i * 0.18, 0.2, offset - 0.2 - i * 0.14];
-      const p2 = [-0.3 + i * 0.18, 0.28, offset - 0.4 - i * 0.14];
-      addLipidAtom(view, group, normal, p2, "C", 0.075, type, "Cholesterol side chain");
-      addLipidBond(view, group, normal, p1, p2, type, 0x9d8cff);
-    }
+    const tail = [[0.43,0.03,offset-0.05],[0.57,0.10,offset-0.16],[0.69,0.04,offset-0.29],[0.82,0.10,offset-0.39]];
+    let prior = [0.37,0.10,offset-0.02];
+    tail.forEach(p => {
+      addLipidAtom(view, group, normal, p, "C", 0.075, type, "Cholesterol alkyl side chain");
+      addLipidBond(view, group, normal, prior, p, type, 0x9d8cff);
+      prior = p;
+    });
+    const hydroxyl = [-0.42, 0.02, offset + 0.16];
+    addLipidAtom(view, group, normal, hydroxyl, "O", 0.095, type, "Cholesterol hydroxyl group");
+    addLipidBond(view, group, normal, [-0.46,0.02,offset+0.04], hydroxyl, type, 0xff625f);
     return;
   }
 
@@ -351,8 +383,8 @@ function createLipidMotif(view, group, type, normal, id, omegaMode = "none") {
   for (let i = 0; i < head.length - 1; i++) addLipidBond(view, group, normal, head[i][1], head[i + 1][1], type);
   if (isPeg) {
     let prior = head[0][1];
-    for (let k = 0; k < 7; k++) {
-      const p = [0.04 * Math.sin(k * 0.9), 0.02 * Math.cos(k * 0.8), offset + 0.27 + k * 0.16];
+    for (let k = 0; k < 10; k++) {
+      const p = [0.055 * Math.sin(k * 0.9), 0.035 * Math.cos(k * 0.8), offset + 0.27 + k * 0.13];
       const el = k % 2 ? "O" : "C";
       addLipidAtom(view, group, normal, p, el, 0.075, type, "PEG polymer repeat");
       addLipidBond(view, group, normal, prior, p, type, 0xff9b70);
@@ -360,21 +392,31 @@ function createLipidMotif(view, group, type, normal, id, omegaMode = "none") {
     }
   }
   const chainCount = omegaAsFifth ? 1 : 2;
+  const omegaCarbonCount = omegaMode.startsWith("dha") ? 22 : 20;
+  const omegaDoubleBonds = omegaMode.startsWith("dha") ? [3,6,9,12,15,18] : [3,6,9,12,15];
   for (let chain = 0; chain < chainCount; chain++) {
     let prior = head[head.length - 1][1];
-    const chainPts = [];
-    const chainLength = omegaAsFifth ? 12 : 7;
+    const isOmegaChain = isOmega && (omegaAsFifth || chain === 0);
+    const chainLength = isOmegaChain ? omegaCarbonCount : 10;
+    const chainStep = isOmegaChain ? 0.095 : 0.17;
+    let previousPoint = prior;
     for (let k = 0; k < chainLength; k++) {
-      const kink = isOmega && k >= 2 ? Math.sin(k * 1.35) * (omegaAsFifth ? 0.22 : 0.12) : 0;
+      const kink = isOmegaChain ? Math.sin(k * 0.72) * 0.095 : 0;
       const x = (omegaAsFifth ? 0 : (chain === 0 ? -0.13 : 0.13)) + kink + (k % 2 ? 0.035 : -0.035);
       const y = (omegaAsFifth ? 0 : (chain === 0 ? -0.11 : 0.11)) + (k % 2 ? 0.035 : -0.035);
-      const z = offset - 0.30 - k * (omegaAsFifth ? 0.11 : 0.22);
+      const z = offset - 0.30 - k * chainStep;
       const p = [x, y, z];
-      chainPts.push(p);
-      const atomLabel = omegaAsFifth ? "Omega-3 fatty-acid chain carbon" : (isOmega ? "Polyunsaturated phospholipid tail carbon" : "Hydrocarbon chain carbon");
+      const atomLabel = isOmegaChain
+        ? (omegaMode.startsWith("dha") ? "DHA chain carbon / schematic 22-carbon motif" : "EPA chain carbon / schematic 20-carbon motif")
+        : "Hydrocarbon chain carbon";
       addLipidAtom(view, group, normal, p, "C", 0.075, type, atomLabel);
-      const highlightedBond = isOmega && k >= 2 && k % 2 === 0;
-      addLipidBond(view, group, normal, prior, p, type, highlightedBond ? 0x54e6ff : 0x72889d);
+      addLipidBond(view, group, normal, prior, p, type, isOmegaChain && omegaDoubleBonds.includes(k) ? 0x54e6ff : 0x72889d);
+      if (isOmegaChain && omegaDoubleBonds.includes(k)) {
+        const offsetA = [previousPoint[0] + 0.045, previousPoint[1] + 0.025, previousPoint[2]];
+        const offsetB = [p[0] + 0.045, p[1] + 0.025, p[2]];
+        addLipidBond(view, group, normal, offsetA, offsetB, type, 0x54e6ff);
+      }
+      previousPoint = p;
       prior = p;
     }
   }
@@ -434,12 +476,30 @@ function drawLnp() {
   }
   currentComposition = c;
   const group = new THREE.Group();
+  const shell = new THREE.Mesh(
+    new THREE.SphereGeometry(3.48, 40, 28),
+    new THREE.MeshPhysicalMaterial({ color: 0x38bfa0, transparent: true, opacity: 0.075, roughness: 0.34, metalness: 0.04, side: THREE.DoubleSide, depthWrite: false })
+  );
+  shell.userData = { kind: "particleShell", name: "Illustrative lipid-particle envelope", layer: "particle-boundary" };
+  group.add(shell);
+  const shellTrace = new THREE.Mesh(
+    new THREE.SphereGeometry(3.51, 28, 20),
+    new THREE.MeshBasicMaterial({ color: 0x59d8c1, transparent: true, opacity: 0.18, wireframe: true, depthWrite: false })
+  );
+  shellTrace.userData = { kind: "particleShell", name: "Illustrative particle boundary trace", layer: "particle-boundary" };
+  group.add(shellTrace);
   const core = new THREE.Mesh(
-    new THREE.SphereGeometry(1.45, 28, 20),
-    new THREE.MeshPhysicalMaterial({ color: 0x123a55, transparent: true, opacity: 0.10, roughness: 0.25, metalness: 0.1, wireframe: true })
+    new THREE.SphereGeometry(1.45, 32, 24),
+    new THREE.MeshPhysicalMaterial({ color: 0x285d70, transparent: true, opacity: 0.075, roughness: 0.3, metalness: 0.02, depthWrite: false })
   );
   core.userData = { kind: "rnaCore", name: "RNA-containing interior (schematic)", layer: "particle-boundary" };
   group.add(core);
+  const coreTrace = new THREE.Mesh(
+    new THREE.SphereGeometry(1.48, 24, 16),
+    new THREE.MeshBasicMaterial({ color: 0x6aacc0, transparent: true, opacity: 0.12, wireframe: true, depthWrite: false })
+  );
+  coreTrace.userData = { kind: "rnaCore", name: "RNA interior boundary (schematic)", layer: "particle-boundary" };
+  group.add(coreTrace);
   const rna = makeRnaGroup(lnpView, sequence, 0.38, Math.min(58, sequence.length), false);
   group.add(rna);
   const species = compositionSpecies(c);
