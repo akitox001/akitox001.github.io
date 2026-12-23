@@ -1039,3 +1039,14 @@ a:hover{color:var(--nm-copper2)}
 @media(max-width:1100px){.nm-id-snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nm-id-matrix-head{display:none}.nm-id-matrix-row{grid-template-columns:repeat(2,minmax(0,1fr))}.nm-id-matrix-cell>span{display:block;margin-bottom:5px;color:var(--accent,#b5e65a);font:9px "JetBrains Mono",monospace;text-transform:uppercase}.nm-id-remove{grid-column:2;justify-self:end}}
 @media(max-width:680px){.nm-id-intro{display:block;padding:16px}.nm-id-status{display:block;margin-top:13px}.nm-id-snapshot-grid{grid-template-columns:1fr 1fr}.nm-id-matrix-row{grid-template-columns:1fr}.nm-id-remove{grid-column:1}.nm-id-bottom-grid{grid-template-columns:1fr}.nm-id-chain>div{grid-template-columns:1fr;gap:5px}}
 @media(prefers-reduced-motion:reduce){.nm-id-matrix-cell textarea{scroll-behavior:auto}}
+
+/* MOLECULAR VISUALISATION / LAYER ISOLATION */
+.nm-visual-controls{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--nm-line);background:rgba(6,11,8,.72)}
+.nm-visual-controls-title{margin-right:4px;color:var(--nm-copper);font:8px "JetBrains Mono",monospace;letter-spacing:.13em}
+.nm-visual-controls label{display:inline-flex;align-items:center;gap:6px;color:var(--nm-muted);font:8px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer}
+.nm-visual-controls input{width:13px;height:13px;margin:0;accent-color:var(--nm-copper);cursor:pointer}
+.nm-visual-controls-lnp{gap:9px 13px}
+.nm-visual-controls-lnp label{font-size:7px}
+.nm-visual-controls label:has(input:not(:checked)){color:var(--nm-dim);text-decoration:line-through;text-decoration-color:rgba(200,241,105,.45)}
+.nm-viewer-panel canvas{display:block;touch-action:pan-y}
+@media(max-width:620px){.nm-visual-controls{gap:9px 11px;padding:10px}.nm-visual-controls-title{width:100%}.nm-visual-controls label{font-size:7px}}
