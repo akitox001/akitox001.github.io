@@ -1006,3 +1006,36 @@ a:hover{color:var(--nm-copper2)}
 @media(max-width:900px){.nm-cc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nm-cc-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.nm-cc-intro{display:block;padding:17px}.nm-cc-updated{display:block;margin-top:14px}.nm-cc-grid{grid-template-columns:1fr}.nm-cc-head-actions{align-items:flex-start}.nm-cc-timeline{grid-template-columns:1fr}.nm-cc-metrics article{padding:15px}.nm-cc-activity-date{flex-basis:68px}}
 @media(prefers-reduced-motion:reduce){.nm-cc-progress span{transition:none}}
+
+
+/* STAGE 10 / INTEGRATED EXPERIMENTAL DESIGN */
+.nm-id-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;padding:20px 22px;margin-bottom:14px;border:1px solid var(--line,rgba(255,255,255,.12));background:linear-gradient(110deg,rgba(181,230,90,.07),rgba(255,255,255,.015))}
+.nm-id-intro p{max-width:760px;margin:8px 0 0;color:var(--muted,#9aa69e);font-size:13px;line-height:1.65}
+.nm-id-status{flex:0 0 auto;color:var(--accent,#b5e65a);font:10px "JetBrains Mono",monospace;letter-spacing:.1em}
+.nm-id-snapshot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.nm-id-snapshot-grid article{min-width:0;padding:17px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--panel,#111713)}
+.nm-id-snapshot-grid small{display:block;color:var(--accent,#b5e65a);font:10px "JetBrains Mono",monospace;letter-spacing:.1em}
+.nm-id-snapshot-grid b{display:block;margin:12px 0 6px;color:var(--ink,#f0f1e9);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.nm-id-snapshot-grid span{display:block;color:var(--muted,#9aa69e);font-size:11px;line-height:1.5}
+.nm-id-matrix{margin-top:14px}
+.nm-id-matrix-head,.nm-id-matrix-row{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.15fr 1.1fr 1.15fr 28px;gap:8px;align-items:start}
+.nm-id-matrix-head{padding:12px 8px;color:var(--accent,#b5e65a);font:9px/1.4 "JetBrains Mono",monospace;letter-spacing:.07em}
+.nm-id-matrix-row{padding:10px 8px;border-top:1px solid var(--line,rgba(255,255,255,.1))}
+.nm-id-matrix-cell{display:block;min-width:0}
+.nm-id-matrix-cell>span{display:none}
+.nm-id-matrix-cell textarea{width:100%;min-height:72px;resize:vertical;padding:9px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:3px;background:rgba(0,0,0,.18);color:var(--ink,#f0f1e9);font:11px/1.5 Inter,sans-serif}
+.nm-id-matrix-cell textarea:focus{outline:1px solid var(--accent,#b5e65a);border-color:var(--accent,#b5e65a)}
+.nm-id-remove{width:26px;height:30px;border:1px solid rgba(220,100,90,.4);background:transparent;color:#e18a7e;cursor:pointer}
+.nm-id-matrix-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line,rgba(255,255,255,.1))}
+.nm-id-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.nm-id-bottom-grid>.nm-panel{margin:0;min-width:0}
+.nm-id-chain{display:grid;gap:0;margin-top:15px}
+.nm-id-chain>div{display:grid;grid-template-columns:145px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line,rgba(255,255,255,.1))}
+.nm-id-chain b{color:var(--accent,#b5e65a);font:10px "JetBrains Mono",monospace}
+.nm-id-chain span,.nm-id-boundaries{color:var(--muted,#9aa69e);font-size:12px;line-height:1.6}
+.nm-id-boundaries{padding-left:18px}.nm-id-boundaries li{margin:0 0 10px}
+.nm-id-export{display:grid;gap:10px;margin-top:18px}
+.nm-id-export span{color:var(--muted,#9aa69e);font-size:10px;line-height:1.5}
+@media(max-width:1100px){.nm-id-snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nm-id-matrix-head{display:none}.nm-id-matrix-row{grid-template-columns:repeat(2,minmax(0,1fr))}.nm-id-matrix-cell>span{display:block;margin-bottom:5px;color:var(--accent,#b5e65a);font:9px "JetBrains Mono",monospace;text-transform:uppercase}.nm-id-remove{grid-column:2;justify-self:end}}
+@media(max-width:680px){.nm-id-intro{display:block;padding:16px}.nm-id-status{display:block;margin-top:13px}.nm-id-snapshot-grid{grid-template-columns:1fr 1fr}.nm-id-matrix-row{grid-template-columns:1fr}.nm-id-remove{grid-column:1}.nm-id-bottom-grid{grid-template-columns:1fr}.nm-id-chain>div{grid-template-columns:1fr;gap:5px}}
+@media(prefers-reduced-motion:reduce){.nm-id-matrix-cell textarea{scroll-behavior:auto}}
