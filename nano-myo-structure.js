@@ -29,7 +29,7 @@ function createViewer(viewportId, initialRadius, onPick) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" }); }
   catch (error) { viewport.innerHTML = '<div class="nm-3d-loading">WEBGL IS UNAVAILABLE IN THIS BROWSER / DEVICE</div>'; return null; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
   renderer.setClearColor(0x050a12, 1);
   viewport.innerHTML = "";
   viewport.appendChild(renderer.domElement);
@@ -86,6 +86,7 @@ function createViewer(viewportId, initialRadius, onPick) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    requestRender();
   }
   function updateCamera() {
     camera.position.set(
