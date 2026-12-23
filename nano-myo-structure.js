@@ -514,14 +514,26 @@ function drawLnp() {
   if (c.mode.endsWith("-cargo") && c.cargoIndex > 0) {
     const fatty = c.mode.startsWith("dha") ? "DHA" : "EPA";
     const count = Math.max(1, Math.round(c.cargoIndex * 1.2));
+    const carbonCount = fatty === "DHA" ? 22 : 20;
+    const doubleBonds = fatty === "DHA" ? [3,6,9,12,15,18] : [3,6,9,12,15];
     for (let i = 0; i < count; i++) {
       const angle = i * 2.4, y = 1 - 2 * (i + .5) / count, rr = Math.sqrt(Math.max(0, 1 - y * y));
       const n = new THREE.Vector3(Math.cos(angle) * rr, y, Math.sin(angle) * rr);
       let prev = null;
-      for (let k = 0; k < 8; k++) {
-        const pos = n.clone().multiplyScalar(0.8 + k * 0.10).add(new THREE.Vector3(Math.sin(k * .9 + i) * .12, Math.cos(k * .7 + i) * .1, 0));
-        const atom = lnpView.addAtom(group, pos, "C", 0.07, { kind: "omegaCargo", lipidType: fatty, label: fatty + " fatty-acid cargo motif" });
-        if (prev) lnpView.addBond(group, prev.position, atom.position, 0x83c7eb, .02, { kind: "omegaCargoBond", lipidType: fatty });
+      let previousPosition = null;
+      for (let k = 0; k < carbonCount; k++) {
+        const radius = 0.72 + k * 0.026;
+        const kink = Math.sin(k * 0.72) * 0.045;
+        const pos = n.clone().multiplyScalar(radius).add(new THREE.Vector3(Math.sin(k * .9 + i) * .055 + kink, Math.cos(k * .7 + i) * .05, 0));
+        const atom = lnpView.addAtom(group, pos, "C", 0.065, { kind: "omegaCargo", lipidType: fatty, label: fatty + " / schematic " + carbonCount + "-carbon fatty-acid chain" });
+        if (prev) {
+          lnpView.addBond(group, prev.position, atom.position, 0x83c7eb, .02, { kind: "omegaCargoBond", lipidType: fatty });
+          if (doubleBonds.includes(k)) {
+            const offset = new THREE.Vector3(0.035, 0.025, 0);
+            lnpView.addBond(group, previousPosition.clone().add(offset), atom.position.clone().add(offset), 0x54e6ff, .014, { kind: "omegaCargoBond", lipidType: fatty });
+          }
+        }
+        previousPosition = atom.position.clone();
         prev = atom;
       }
       const endO = lnpView.addAtom(group, prev.position.clone().add(new THREE.Vector3(.08, .02, .02)), "O", .085, { kind: "omegaCargo", lipidType: fatty, label: fatty + " carboxyl oxygen" });
