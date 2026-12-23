@@ -48,6 +48,32 @@ function createViewer(viewportId, initialRadius, onPick) {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const materialCache = new Map();
+  const layerVisibility = Object.create(null);
+  let renderQueued = false;
+  function requestRender() {
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      renderer.render(scene, camera);
+    });
+  }
+  function layerFor(info) {
+    if (!info) return null;
+    if (info.kind === "basePair") return "rna-pairs";
+    if (Number.isInteger(info.ntIndex)) return info.part === "base" ? "rna-bases" : "rna-backbone";
+    if (info.kind === "cap" || info.kind === "polyA") return "rna-ends";
+    if (info.kind === "rnaCore") return "particle-boundary";
+    if (info.kind === "omegaCargo" || info.kind === "omegaCargoBond") return "cargo";
+    if (info.lipidType) return "lipid-" + info.lipidType;
+    return null;
+  }
+  function applyLayerVisibility() {
+    currentGroup.traverse(obj => {
+      const layer = obj.userData && obj.userData.layer;
+      obj.visible = !layer || layerVisibility[layer] !== false;
+    });
+  }
   const geometry = new THREE.SphereGeometry(1, 10, 8);
   const cylinderGeometry = new THREE.CylinderGeometry(1, 1, 1, 7, 1, false);
   const getMaterial = (color) => {
@@ -68,6 +94,7 @@ function createViewer(viewportId, initialRadius, onPick) {
       radius * Math.sin(phi) * Math.cos(theta)
     );
     camera.lookAt(0, 0, 0);
+    requestRender();
   }
   function setGroup(group) {
     scene.remove(currentGroup);
@@ -76,12 +103,14 @@ function createViewer(viewportId, initialRadius, onPick) {
     });
     currentGroup = group;
     scene.add(currentGroup);
+    applyLayerVisibility();
+    requestRender();
   }
   function addAtom(group, pos, element, size, info = {}) {
     const mesh = new THREE.Mesh(geometry, getMaterial(ELEMENTS[element] || 0xffffff));
     mesh.position.copy(pos);
     mesh.scale.setScalar(size);
-    mesh.userData = { selectable: true, ...info, element };
+    mesh.userData = { selectable: true, ...info, element, layer: layerFor(info) };
     group.add(mesh);
     return mesh;
   }
@@ -93,7 +122,7 @@ function createViewer(viewportId, initialRadius, onPick) {
     mesh.position.copy(a).add(b).multiplyScalar(0.5);
     mesh.scale.set(thickness, length, thickness);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
-    mesh.userData = { selectable: false, ...info, kind: "bond" };
+    mesh.userData = { selectable: false, ...info, kind: info.kind || "bond", layer: layerFor(info) };
     group.add(mesh);
     return mesh;
   }
@@ -110,6 +139,7 @@ function createViewer(viewportId, initialRadius, onPick) {
     phi = clamp(phi + dy * 0.008, 0.12, Math.PI - 0.12);
     lastX = e.clientX; lastY = e.clientY;
     updateCamera();
+    requestRender();
   }
   function handlePointerUp(e) {
     if (!dragging) return;
@@ -132,22 +162,19 @@ function createViewer(viewportId, initialRadius, onPick) {
     e.preventDefault();
     radius = clamp(radius * (e.deltaY > 0 ? 1.09 : 0.92), 4.5, 25);
     updateCamera();
+    requestRender();
   }, { passive: false });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(viewport);
   else window.addEventListener("resize", resize);
-  resize(); updateCamera();
-  const animate = () => {
-    requestAnimationFrame(animate);
-    renderer.render(scene, camera);
-  };
-  animate();
+  resize(); updateCamera(); requestRender();
   return {
     scene,
     get group() { return currentGroup; },
     setGroup,
     addAtom,
     addBond,
-    reset() { theta = 0.5; phi = 1.28; radius = initialRadius; updateCamera(); },
+    setLayerVisibility(layer, visible) { layerVisibility[layer] = !!visible; applyLayerVisibility(); requestRender(); },
+    reset() { theta = 0.5; phi = 1.28; radius = initialRadius; updateCamera(); requestRender(); },
     fullscreen() { if (viewport.requestFullscreen) viewport.requestFullscreen(); },
     addMaterial: getMaterial
   };
@@ -186,7 +213,7 @@ function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
     view.addAtom(group, sugar, "C", 0.09 * scale, { ...info, part: "ribose" });
     const baseMesh = new THREE.Mesh(new THREE.SphereGeometry(0.125 * scale, 12, 10), view.addMaterial(BASES[text[i]]));
     baseMesh.position.copy(base);
-    baseMesh.userData = { ...info, part: "base", selectable: clickable };
+    baseMesh.userData = { ...info, part: "base", selectable: clickable, layer: "rna-bases" };
     group.add(baseMesh);
     view.addBond(group, phosphate, sugar, 0xb6c6d6, 0.022 * scale, info);
     view.addBond(group, sugar, base, 0x6a7c8f, 0.018 * scale, info);
@@ -205,12 +232,12 @@ function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
   const capPosition = positions[0].phosphate.clone().add(new THREE.Vector3(-0.22 * scale, 0.28 * scale, 0));
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.19 * scale, 14, 10), view.addMaterial(0xffc857));
   cap.position.copy(capPosition);
-  cap.userData = { kind: "cap", name: "5′ cap (schematic)", element: "CAP" };
+  cap.userData = { kind: "cap", name: "5′ cap (schematic)", element: "CAP", layer: "rna-ends" };
   group.add(cap);
   const tailPosition = positions[n - 1].base.clone();
   const tailMarker = new THREE.Mesh(new THREE.SphereGeometry(0.15 * scale, 12, 8), view.addMaterial(0xb7f36b));
   tailMarker.position.copy(tailPosition);
-  tailMarker.userData = { kind: "polyA", name: "3′ end / poly(A)-rich region (schematic)" };
+  tailMarker.userData = { kind: "polyA", name: "3′ end / poly(A)-rich region (schematic)", layer: "rna-ends" };
   group.add(tailMarker);
   return group;
 }
@@ -410,7 +437,7 @@ function drawLnp() {
     new THREE.SphereGeometry(1.45, 28, 20),
     new THREE.MeshPhysicalMaterial({ color: 0x123a55, transparent: true, opacity: 0.10, roughness: 0.25, metalness: 0.1, wireframe: true })
   );
-  core.userData = { kind: "rnaCore", name: "RNA-containing interior (schematic)" };
+  core.userData = { kind: "rnaCore", name: "RNA-containing interior (schematic)", layer: "particle-boundary" };
   group.add(core);
   const rna = makeRnaGroup(lnpView, sequence, 0.38, Math.min(58, sequence.length), false);
   group.add(rna);
@@ -531,6 +558,12 @@ function wireMoleculeControls() {
   $("lnpResetView").addEventListener("click", () => lnpView && lnpView.reset());
   $("mrnaFullscreen").addEventListener("click", () => mrnaView && mrnaView.fullscreen());
   $("lnpFullscreen").addEventListener("click", () => lnpView && lnpView.fullscreen());
+  document.querySelectorAll("[data-molecular-view][data-layer]").forEach(input => {
+    input.addEventListener("change", () => {
+      const view = input.dataset.molecularView === "mrna" ? mrnaView : lnpView;
+      if (view) view.setLayerVisibility(input.dataset.layer, input.checked);
+    });
+  });
   ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"].forEach(id => $(id).addEventListener("input", () => {
     const sum = ["ionizableRatio", "helperRatio", "cholesterolRatio", "pegRatio"].reduce((a, x) => a + Math.max(0, Number($(x).value) || 0), 0);
     const mode = $("omegaMode").value;
