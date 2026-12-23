@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const KEYS={study:"akito-nano-myo-lab-v1",research:"nano-myo-research-records-v1",sensory:"nano-myo-sensory-records-v1"};
+const KEYS={study:"akito-nano-myo-lab-v1",research:"nano-myo-research-records-v1",sensory:"nano-myo-sensory-records-v1",integrated:"nano-myo-integrated-design-v1"};
 const CHECKS=[
  "Authenticate cell model, provenance and contamination status.",
  "Approve study plan, biosafety review and data-management rules.",
@@ -22,6 +22,7 @@ function gather(){
  const study=read(KEYS.study,{});
  const research=read(KEYS.research,{records:[]});
  const sensory=read(KEYS.sensory,[]);
+ const integrated=read(KEYS.integrated,null);
  const design=study.design||{};
  const measurements=Array.isArray(study.measurements)?study.measurements:[];
  const notes=Array.isArray(study.notes)?study.notes:[];
@@ -37,7 +38,7 @@ function gather(){
  notes.forEach(n=>activity.push({date:n.date,title:n.title||"Research note",detail:n.type||"Notebook note",type:"NOTE"}));
  sessions.forEach(s=>activity.push({date:s.date||s.timestamp,title:"Sensory comparison: "+(s.codeA||"A")+" vs "+(s.codeB||"B"),detail:s.session||"Sensory session",type:"SENSORY"}));
  activity.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
- return {design,measurements,notes,records,sessions,evidence,groupCount,completed,activity,phases};
+ return {design,measurements,notes,records,sessions,integrated,evidence,groupCount,completed,activity,phases};
 }
 function render(){
  const d=gather();
@@ -50,6 +51,8 @@ function render(){
  $("ccSensory").textContent=String(d.sessions.length);
  const latest=d.sessions[d.sessions.length-1];
  $("ccSensoryPair").textContent=latest?latest.codeA+" vs "+latest.codeB:"No sessions recorded";
+ $("ccIntegrated").textContent=d.integrated&&d.integrated.study&&d.integrated.study.title?"SAVED":"NOT SAVED";
+ $("ccIntegratedDetail").textContent=d.integrated&&d.integrated.study?((d.integrated.matrix||[]).length+" comparison(s) / "+(d.integrated.study.code||"no study code")):"Stage 10 study plan not yet saved";
  const done=d.completed.filter(x=>x.done).length;
  $("ccReadinessCount").textContent=done+" / "+CHECKS.length+" COMPLETE";
  $("ccProgressBar").style.width=(done/CHECKS.length*100)+"%";
@@ -59,6 +62,7 @@ function render(){
  $("ccActivity").innerHTML=recent.length?recent.map(x=>'<div class="nm-cc-activity-item"><time class="nm-cc-activity-date">'+esc(fmtDate(x.date))+'</time><div class="nm-cc-activity-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.type+" / "+x.detail)+'</small></div></div>').join(""):empty("No activity recorded yet. New notebook entries, measurements and sensory sessions will appear here.");
  const alerts=[];
  if(done<CHECKS.length)alerts.push({title:"Study readiness incomplete",detail:(CHECKS.length-done)+" design checkpoint(s) remain unchecked.",href:"#design"});
+ if(!d.integrated||!d.integrated.study||!d.integrated.study.title)alerts.push({title:"Integrated study plan not saved",detail:"Connect the molecular, cellular and food-system questions in Stage 10.",href:"#integrated-design"});
  if(!d.measurements.length)alerts.push({title:"No measurements logged",detail:"The measurement register is empty; no outcome can be assessed.",href:"#data"});
  if(!d.records.length)alerts.push({title:"Research evidence trail is empty",detail:"Add a question, literature finding or documented observation.",href:"#research-notebook"});
  if(d.records.some(r=>r.evidence==="hypothesis"))alerts.push({title:"Hypotheses remain untested",detail:d.evidence.hypothesis+" record(s) are classified as hypotheses.",href:"#research-notebook"});
