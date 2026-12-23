@@ -220,17 +220,49 @@ function makeRnaGroup(view, seq, scale = 1, maxN = 0, clickable = false) {
     sugarRing.userData = { ...info, part: "ribose", selectable: false, layer: "rna-backbone" };
     group.add(sugarRing);
     const baseColor = view.addMaterial(BASES[text[i]]);
-    const baseRings = text[i] === "A" || text[i] === "G" ? [0, 0.17] : [0];
+    const isPurine = text[i] === "A" || text[i] === "G";
+    const baseRings = isPurine ? [0, 0.17] : [0];
     baseRings.forEach((shift, ringIndex) => {
+      const ringRadius = (ringIndex ? 0.105 : 0.13) * scale;
       const baseMesh = new THREE.Mesh(
-        new THREE.TorusGeometry((ringIndex ? 0.105 : 0.13) * scale, 0.024 * scale, 6, 8),
+        new THREE.TorusGeometry(ringRadius, 0.024 * scale, 8, 12),
         baseColor
       );
       baseMesh.position.copy(base).add(tangent.clone().multiplyScalar(shift * scale));
       baseMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), radial);
       baseMesh.userData = { ...info, part: "base", selectable: clickable, layer: "rna-bases" };
       group.add(baseMesh);
+
+      // Atom-and-bond detail is an educational ring motif, not an atom-coordinate model.
+      const ringNodes = [];
+      const ringCount = ringIndex && isPurine ? 5 : 6;
+      for (let atomIndex = 0; atomIndex < ringCount; atomIndex++) {
+        const angle = (Math.PI * 2 * atomIndex / ringCount) + Math.PI / 6;
+        const nodePos = base.clone()
+          .add(tangent.clone().multiplyScalar((shift + Math.cos(angle) * ringRadius) *  scale))
+          .add(new THREE.Vector3(0, Math.sin(angle) * ringRadius, 0));
+        const hetero = text[i] === "A" ? [1, 4].includes(atomIndex)
+          : text[i] === "G" ? [1, 3].includes(atomIndex)
+          : text[i] === "U" ? [1, 3].includes(atomIndex)
+          : [1, 3].includes(atomIndex);
+        const atomElement = hetero ? (text[i] === "U" || text[i] === "C" ? "N" : "N") : "C";
+        const node = view.addAtom(group, nodePos, atomElement, 0.032 * scale, {
+          ...info, part: "base", selectable: clickable, label: text[i] + " ring " + atomElement + " motif"
+        });
+        ringNodes.push(node);
+      }
+      ringNodes.forEach((node, atomIndex) => {
+        const next = ringNodes[(atomIndex + 1) % ringNodes.length];
+        view.addBond(group, node.position, next.position, 0x8da3b4, 0.012 * scale, info);
+      });
     });
+    // Two non-bridging phosphate oxygen markers make the backbone chemistry more legible.
+    const oxygenA = phosphate.clone().add(tangent.clone().multiplyScalar(0.105 * scale)).add(radial.clone().multiplyScalar(0.045 * scale));
+    const oxygenB = phosphate.clone().add(tangent.clone().multiplyScalar(-0.105 * scale)).add(radial.clone().multiplyScalar(-0.045 * scale));
+    view.addAtom(group, oxygenA, "O", 0.052 * scale, { ...info, part: "phosphate", label: "Phosphate oxygen motif" });
+    view.addAtom(group, oxygenB, "O", 0.052 * scale, { ...info, part: "phosphate", label: "Phosphate oxygen motif" });
+    view.addBond(group, phosphate, oxygenA, 0xff8c76, 0.014 * scale, info);
+    view.addBond(group, phosphate, oxygenB, 0xff8c76, 0.014 * scale, info);
     view.addBond(group, phosphate, sugar, 0xb6c6d6, 0.022 * scale, info);
     view.addBond(group, sugar, base, 0x6a7c8f, 0.018 * scale, info);
     if (i > 0) view.addBond(group, positions[i - 1].sugar, phosphate, 0x758aa0, 0.021 * scale, info);
@@ -483,11 +515,37 @@ function drawLnp() {
   shell.userData = { kind: "particleShell", name: "Illustrative lipid-particle envelope", layer: "particle-boundary" };
   group.add(shell);
   const shellTrace = new THREE.Mesh(
-    new THREE.SphereGeometry(3.51, 28, 20),
-    new THREE.MeshBasicMaterial({ color: 0x59d8c1, transparent: true, opacity: 0.18, wireframe: true, depthWrite: false })
+    new THREE.SphereGeometry(3.51, 36, 24),
+    new THREE.MeshBasicMaterial({ color: 0x59d8c1, transparent: true, opacity: 0.14, wireframe: true, depthWrite: false })
   );
   shellTrace.userData = { kind: "particleShell", name: "Illustrative particle boundary trace", layer: "particle-boundary" };
   group.add(shellTrace);
+
+  // A second, offset contour gives the envelope depth without implying a measured bilayer.
+  const innerContour = new THREE.Mesh(
+    new THREE.SphereGeometry(3.30, 32, 22),
+    new THREE.MeshBasicMaterial({ color: 0x9d8cff, transparent: true, opacity: 0.075, wireframe: true, depthWrite: false })
+  );
+  innerContour.userData = { kind: "particleShell", name: "Secondary schematic contour; not a bilayer measurement", layer: "particle-boundary" };
+  group.add(innerContour);
+
+  // Sparse radial surface markers visually separate the particle envelope from its contents.
+  const surfaceMarkers = new THREE.Group();
+  const markerCount = 72;
+  const markerGolden = Math.PI * (3 - Math.sqrt(5));
+  for (let markerIndex = 0; markerIndex < markerCount; markerIndex++) {
+    const y = 1 - 2 * (markerIndex + 0.5) / markerCount;
+    const rr = Math.sqrt(Math.max(0, 1 - y * y));
+    const angle = markerIndex * markerGolden;
+    const marker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.025, 7, 6),
+      new THREE.MeshBasicMaterial({ color: markerIndex % 3 === 0 ? 0x9d8cff : 0x59d8c1, transparent: true, opacity: 0.55 })
+    );
+    marker.position.set(Math.cos(angle) * rr * 3.49, y * 3.49, Math.sin(angle) * rr * 3.49);
+    marker.userData = { layer: "particle-boundary" };
+    surfaceMarkers.add(marker);
+  }
+  group.add(surfaceMarkers);
   const core = new THREE.Mesh(
     new THREE.SphereGeometry(1.45, 32, 24),
     new THREE.MeshPhysicalMaterial({ color: 0x285d70, transparent: true, opacity: 0.075, roughness: 0.3, metalness: 0.02, depthWrite: false })
