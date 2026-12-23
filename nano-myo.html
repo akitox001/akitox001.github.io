@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-command-centre-v1-20261222">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-integrated-design-v1-20261223">
 </head>
 <body class="nano-page">
 <header class="nm-header">
@@ -47,7 +47,7 @@
   </section>
 
   <nav class="nm-nav" aria-label="Research workspace sections">
-    <div class="nm-nav-group"><span>01 / FOUNDATION</span><a href="#command-centre">COMMAND CENTRE</a><a href="#overview">OVERVIEW</a><a href="#design">STUDY DESIGN</a><a href="#model">EVIDENCE BASE</a></div>
+    <div class="nm-nav-group"><span>01 / FOUNDATION</span><a href="#command-centre">COMMAND CENTRE</a><a href="#overview">OVERVIEW</a><a href="#design">STUDY DESIGN</a><a href="#integrated-design">INTEGRATED DESIGN</a><a href="#model">EVIDENCE BASE</a></div>
     <div class="nm-nav-group"><span>02 / MOLECULAR</span><a href="#mrna-structure">mRNA WORKBENCH</a><a href="#rna-intelligence">RNA ANALYSIS</a><a href="#lnp-structure">LNP WORKBENCH</a></div>
     <div class="nm-nav-group"><span>03 / BIOLOGY</span><a href="#cell-intelligence">CELL BIOLOGY</a><a href="#cultivated-intelligence">TISSUE SYSTEMS</a></div>
     <div class="nm-nav-group"><span>04 / FOOD SCIENCE</span><a href="#muscle-architecture">MUSCLE</a><a href="#meat-science">THERMAL SCIENCE</a><a href="#sensory-lab">SENSORY</a></div>
@@ -144,6 +144,45 @@
       <div class="nm-panel-top"><div><span class="nm-panel-label">READINESS GATE</span><h3>Before the first experiment</h3></div><span class="nm-panel-note">CHECKPOINTS / 05</span></div>
       <div class="nm-checklist" id="phaseList"></div>
     </div>
+  </section>
+
+  <section class="nm-section nm-integrated-design" id="integrated-design">
+    <div class="nm-section-head"><div><p class="nm-eyebrow">SYSTEMS INTEGRATION / STAGE 10</p><h2>Integrated <em>experimental design.</em></h2></div><span class="nm-code">NMY / INTEGRATION</span></div>
+    <div class="nm-id-intro"><div><span class="nm-panel-label">ONE STUDY / FOUR CONNECTED LAYERS</span><p>Link the molecular, delivery, cellular and food-system questions into one traceable study specification. Source snapshots are read from the current workspace; manually entered assumptions remain clearly labelled as planned design choices.</p></div><span class="nm-id-status" id="idStatus" aria-live="polite">LOCAL DESIGN / NOT SAVED</span></div>
+    <div class="nm-id-snapshot-grid" id="idSourceSnapshots">
+      <article><small>01 / RNA DESIGN</small><b id="idRnaSummary">No sequence loaded</b><span id="idRnaDetail">Sequence statistics are read from the RNA workbench.</span></article>
+      <article><small>02 / LNP COMPOSITION</small><b id="idLnpSummary">No composition readout</b><span id="idLnpDetail">Current composition display; not a validated formulation.</span></article>
+      <article><small>03 / CELLULAR TARGET</small><b id="idCellSummary">Marker panel not specified</b><span id="idCellDetail">Define markers and phenotype evidence in the study form.</span></article>
+      <article><small>04 / FOOD SYSTEM</small><b id="idFoodSummary">Concept not captured</b><span id="idFoodDetail">Current cultivated-meat concept selection.</span></article>
+    </div>
+    <form id="integratedDesignForm" class="nm-panel">
+      <div class="nm-panel-top"><div><span class="nm-panel-label">STUDY IDENTITY</span><h3>Integrated study specification</h3></div><span class="nm-panel-note">PLANNING RECORD / LOCAL</span></div>
+      <div class="nm-form-grid">
+        <label class="nm-field">STUDY TITLE<input id="idTitle" maxlength="140" required></label>
+        <label class="nm-field">STUDY CODE<input id="idCode" maxlength="40" required></label>
+        <label class="nm-field nm-wide">CENTRAL RESEARCH QUESTION<textarea id="idQuestion" rows="2" maxlength="1200" placeholder="State the single question connecting the modules."></textarea></label>
+        <label class="nm-field nm-wide">WORKING HYPOTHESIS<textarea id="idHypothesis" rows="2" maxlength="1200" placeholder="A testable expectation, not a result."></textarea></label>
+        <label class="nm-field">RNA / CARGO ID<input id="idCargo" maxlength="120" placeholder="e.g. MYOD1 mRNA candidate / construct ID"></label>
+        <label class="nm-field">LIPID COMPONENTS / FORMULATION ID<input id="idLipids" maxlength="240" placeholder="Record intended components or batch reference"></label>
+        <label class="nm-field nm-wide">CELL MODEL / PROVENANCE<input id="idCellModel" maxlength="240" placeholder="Authenticated model, source and provenance status"></label>
+        <label class="nm-field nm-wide">CELLULAR MARKER PANEL<input id="idMarkers" maxlength="300" placeholder="e.g. MYOD1, MYOG, MYHC, DES; specify assay level"></label>
+        <label class="nm-field nm-wide">CULTIVATED-MEAT TARGET<textarea id="idFoodTarget" rows="2" maxlength="800" placeholder="Product format, scaffold concept, adipose contribution and intended food functionality."></textarea></label>
+        <label class="nm-field nm-wide">KEY ASSUMPTIONS / CONFOUNDERS<textarea id="idConfounders" rows="3" maxlength="1600" placeholder="Species-specific reagent validation, cell provenance, batch effects, delivery-vs-expression distinction, transient-vs-persistent phenotype, food-grade constraints, etc."></textarea></label>
+      </div>
+      <div class="nm-form-actions"><span>Save the integrated plan separately from raw measurements and notebook evidence.</span><button class="nm-button nm-button-primary" type="submit">SAVE INTEGRATED STUDY</button></div>
+    </form>
+    <div class="nm-panel nm-id-matrix">
+      <div class="nm-panel-top"><div><span class="nm-panel-label">COMPARISON LOGIC</span><h3>Experimental comparison matrix</h3></div><span class="nm-panel-note">DESIGN LOGIC / NOT A LAB PROTOCOL</span></div>
+      <p class="nm-muted">Each row describes a planned comparison. Define what differs, what serves as the comparator, what will be measured and what evidence would support interpretation. This matrix does not prescribe experimental procedures, doses, timings or operating conditions.</p>
+      <div class="nm-id-matrix-head"><span>COMPARISON / QUESTION</span><span>CONTROL / COMPARATOR</span><span>VARIABLE / FACTOR</span><span>PRIMARY ENDPOINT</span><span>EVIDENCE / ASSAY LEVEL</span><span>INTERPRETATION LIMIT</span><span></span></div>
+      <div id="idMatrixRows" class="nm-id-matrix-rows"></div>
+      <div class="nm-id-matrix-actions"><button type="button" class="nm-button" id="idAddRow">＋ ADD COMPARISON</button><button type="button" class="nm-button" id="idSaveMatrix">SAVE MATRIX</button></div>
+    </div>
+    <div class="nm-id-bottom-grid">
+      <article class="nm-panel"><span class="nm-panel-label">EVIDENCE CHAIN</span><h3>Do not skip a biological layer.</h3><div class="nm-id-chain"><div><b>01 / DELIVERY</b><span>Particle characterisation and cargo delivery readout.</span></div><div><b>02 / TARGET ENGAGEMENT</b><span>Validated transcript or protein evidence.</span></div><div><b>03 / CELL PHENOTYPE</b><span>Marker panel, morphology, viability and appropriate reference.</span></div><div><b>04 / TISSUE ORGANISATION</b><span>Structure, alignment and organisation evidence.</span></div><div><b>05 / FOOD FUNCTION</b><span>Measured texture, matrix behaviour, cooking and sensory endpoints.</span></div></div></article>
+      <article class="nm-panel"><span class="nm-panel-label">VALIDATION BOUNDARIES</span><h3>Claims this plan cannot make.</h3><ul class="nm-id-boundaries"><li>Reporter uptake does not establish MYOD1 target engagement.</li><li>MYOD1 expression alone does not establish mature muscle differentiation.</li><li>Marker expression does not establish organised or functional tissue.</li><li>A tissue concept does not establish food safety, nutritional equivalence or sensory parity.</li><li>Published findings from another species or model are not direct validation of this system.</li></ul><div class="nm-id-export"><button type="button" class="nm-button nm-button-primary" id="idExport">EXPORT INTEGRATED DESIGN JSON</button><span id="idExportNote">Includes study specification, comparison matrix and source snapshot.</span></div></article>
+    </div>
+    <p class="nm-cc-disclaimer">INTEGRATED DESIGN RECORD — planning metadata only. It does not execute experiments, validate a formulation, establish causality or replace institutional review, biosafety oversight, assay qualification or statistical planning.</p>
   </section>
 
   <section class="nm-section" id="model">
@@ -668,5 +707,6 @@ if (!window.THREE) {
 <script src="nano-myo-meat-science.js?v=nano-myo-meat-science-20261221-v1"></script>
 <script src="nano-myo-sensory-lab.js?v=nano-myo-sensory-lab-20261221-v1"></script>
 <script src="nano-myo-command-centre.js?v=nano-myo-command-centre-v1-20261222"></script>
+<script src="nano-myo-integrated-design.js?v=nano-myo-integrated-design-v1-20261223"></script>
 </body>
 </html>
