@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-integrated-design-v1-20261223">
+  <link rel="stylesheet" href="nano-myo.css?v=nano-myo-visualisation-v1-20261223">
 </head>
 <body class="nano-page">
 <header class="nm-header">
@@ -292,6 +292,13 @@
         <div class="nm-viewer-tools">
           <button type="button" id="mrnaResetView">RESET VIEW</button><button type="button" id="mrnaFullscreen">FULLSCREEN</button><span>DRAG / ROTATE · SCROLL / ZOOM · CLICK / SELECT BASE</span>
         </div>
+        <div class="nm-visual-controls" aria-label="RNA visualisation layers">
+          <span class="nm-visual-controls-title">VISIBLE LAYERS</span>
+          <label><input type="checkbox" data-molecular-view="mrna" data-layer="rna-backbone" checked>BACKBONE</label>
+          <label><input type="checkbox" data-molecular-view="mrna" data-layer="rna-bases" checked>BASES</label>
+          <label><input type="checkbox" data-molecular-view="mrna" data-layer="rna-pairs" checked>IMPORTED PAIRS</label>
+          <label><input type="checkbox" data-molecular-view="mrna" data-layer="rna-ends" checked>5′ / 3′ ENDS</label>
+        </div>
         <div class="nm-atom-legend"><span><i class="atom-p"></i>PHOSPHATE</span><span><i class="atom-s"></i>RIBOSE</span><span><i class="atom-a"></i>A</span><span><i class="atom-u"></i>U</span><span><i class="atom-g"></i>G</span><span><i class="atom-c"></i>C</span></div>
       </div>
       <aside class="nm-molecule-control">
@@ -373,6 +380,18 @@
         <div class="nm-3d-viewport nm-3d-viewport-large" id="lnpViewport"><div class="nm-3d-loading">ASSEMBLING MOLECULAR VIEW…</div></div>
         <div class="nm-viewer-tools">
           <button type="button" id="lnpResetView">RESET VIEW</button><button type="button" id="lnpFullscreen">FULLSCREEN</button><span>DRAG / ROTATE · SCROLL / ZOOM · CLICK / INSPECT MOLECULE</span>
+        </div>
+        <div class="nm-visual-controls nm-visual-controls-lnp" aria-label="LNP visualisation layers">
+          <span class="nm-visual-controls-title">ISOLATE COMPONENTS</span>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="particle-boundary" checked>PARTICLE BOUNDARY</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="rna-backbone" checked>RNA BACKBONE</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="rna-bases" checked>RNA BASES</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="lipid-ionizable" checked>IONIZABLE</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="lipid-helper" checked>HELPER</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="lipid-cholesterol" checked>CHOLESTEROL</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="lipid-peg" checked>PEG-LIPID</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="lipid-omega3" checked>OMEGA-3</label>
+          <label><input type="checkbox" data-molecular-view="lnp" data-layer="cargo" checked>SEPARATE CARGO</label>
         </div>
         <div class="nm-atom-legend"><span><i class="el-c"></i>CARBON</span><span><i class="el-o"></i>OXYGEN</span><span><i class="el-n"></i>NITROGEN</span><span><i class="el-p"></i>PHOSPHORUS</span><span><i class="el-rna"></i>RNA CORE</span></div>
         <div class="nm-selected-info" id="lnpSelectionInfo">Select an atom or lipid motif to inspect its schematic role.</div>
@@ -697,7 +716,7 @@ if (!window.THREE) {
   document.head.appendChild(fallback);
 }
 </script>
-<script src="nano-myo-structure.js?v=nano-myo-structure-20261221-v5"></script>
+<script src="nano-myo-structure.js?v=nano-myo-visualisation-v1-20261223"></script>
 <script src="nano-myo.js?v=nano-myo-research-engine-20261218-v2"></script>
 <script src="nano-myo-rna.js?v=nano-myo-rna-intelligence-20261221-v2"></script>
 <script src="nano-myo-lipid-library.js?v=nano-myo-lipid-library-20261221-v1"></script>
