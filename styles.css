@@ -3275,30 +3275,136 @@ html.cover-open .site-shell {
 }
 
 
-/* BEHIND THE PLATE — contained editorial image, not a full-bleed takeover. */
-.scroll-expand__frame {
-  inset: auto;
-  top: 50%;
-  left: 50%;
-  right: auto;
-  bottom: auto;
-  width: min(54vw, 520px);
-  height: min(52svh, 430px);
-  min-height: 300px;
-  transform: translate(-50%, -50%);
-  border-radius: 18px;
+
+
+/* SWAH PROJECT DOSSIER 01 / compact homepage feature card */
+.swah-dossier-entry {
+  display: grid;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 30px);
+  max-width: 1180px;
+  margin: 26px 0 18px;
+  padding: 15px;
+  border: 1px solid rgba(220,169,121,.28);
+  background: linear-gradient(110deg, rgba(220,169,121,.075), rgba(238,233,223,.02));
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .25s ease, transform .25s ease, background .25s ease;
 }
-.scroll-expand__media {
-  object-position: center 48%;
+.swah-dossier-entry:hover {
+  border-color: rgba(220,169,121,.72);
+  background: linear-gradient(110deg, rgba(220,169,121,.11), rgba(238,233,223,.035));
+  transform: translateY(-2px);
 }
-.scroll-expand__overlay {
-  padding: clamp(24px, 5vw, 64px);
+.swah-dossier-entry__image {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: clamp(148px, 16vw, 184px);
+  overflow: hidden;
+  border: 1px solid rgba(220,169,121,.18);
+  background: #121713;
 }
-@media (max-width: 680px) {
-  .scroll-expand__frame {
-    width: 82vw;
-    height: min(48svh, 360px);
-    min-height: 280px;
-    border-radius: 14px;
+.swah-dossier-entry__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  filter: brightness(.82) saturate(.84);
+  transition: transform .55s ease, filter .35s ease;
+}
+.swah-dossier-entry:hover .swah-dossier-entry__image img {
+  transform: scale(1.035);
+  filter: brightness(.94) saturate(.96);
+}
+.swah-dossier-entry__image span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 8px;
+  background: rgba(7,9,8,.76);
+  color: #f0eee5;
+  font: 8px/1.4 var(--mono);
+  letter-spacing: .13em;
+}
+.swah-dossier-entry__copy { min-width: 0; max-width: 640px; }
+.swah-dossier-entry__eyebrow {
+  color: var(--red);
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .16em;
+}
+.swah-dossier-entry__copy h3 {
+  margin: 10px 0 9px;
+  color: var(--ink);
+  font: 800 clamp(27px, 3.2vw, 42px)/.94 var(--sans);
+  letter-spacing: -.07em;
+}
+.swah-dossier-entry__copy h3 em {
+  color: var(--red);
+  font-family: var(--serif);
+  font-weight: 500;
+}
+.swah-dossier-entry__copy p {
+  max-width: 540px;
+  margin: 0 0 12px;
+  color: #b9b4a8;
+  font: 12px/1.7 var(--sans);
+}
+.swah-dossier-entry__copy strong {
+  color: var(--red);
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .13em;
+}
+.swah-dossier-entry__copy strong i { font-style: normal; }
+.swah-dossier-entry__index {
+  align-self: end;
+  color: #918b80;
+  font: 7px/1.6 var(--mono);
+  letter-spacing: .1em;
+  text-align: right;
+  white-space: nowrap;
+}
+.swah-dossier-entry__index b {
+  display: block;
+  margin-top: 5px;
+  color: var(--red);
+  font-weight: 400;
+}
+@media (max-width: 800px) {
+  .swah-dossier-entry { grid-template-columns: minmax(150px, 26%) minmax(0, 1fr); }
+  .swah-dossier-entry__image { height: 160px; }
+  .swah-dossier-entry__index { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .swah-dossier-entry {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 13px;
+    margin-top: 20px;
+    padding: 11px;
   }
+  .swah-dossier-entry__image {
+    max-width: none;
+    height: 132px;
+    align-self: start;
+  }
+  .swah-dossier-entry__image span {
+    left: 6px;
+    bottom: 6px;
+    padding: 4px 5px;
+    font-size: 6px;
+  }
+  .swah-dossier-entry__copy h3 { margin: 7px 0; font-size: clamp(22px, 5.6vw, 30px); }
+  .swah-dossier-entry__copy p { margin-bottom: 8px; font-size: 11px; line-height: 1.55; }
+  .swah-dossier-entry__copy strong { font-size: 7px; }
+  .swah-dossier-entry__index { grid-column: 2; font-size: 6px; }
+}
+@media (max-width: 380px) {
+  .swah-dossier-entry { grid-template-columns: 1fr; }
+  .swah-dossier-entry__image { width: 100%; height: 142px; }
+  .swah-dossier-entry__index { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swah-dossier-entry, .swah-dossier-entry__image img { transition: none; }
 }
