@@ -3245,3 +3245,31 @@ html.cover-open .site-shell {
     font-size: 9px !important;
   }
 }
+
+
+/* Accessible alternative to the animated entrance sequence. */
+.cover-skip-button {
+  margin:12px 0 0;
+  padding:8px 12px;
+  border:1px solid rgba(197,138,92,.28);
+  border-radius:0;
+  background:transparent;
+  color:rgba(238,231,220,.62);
+  font:8px/1.4 var(--mono);
+  letter-spacing:.15em;
+  cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.cover-skip-button:hover {
+  color:#eee7dc;
+  border-color:rgba(197,138,92,.72);
+  background:rgba(197,138,92,.07);
+}
+.cover-skip-button:focus-visible {
+  outline:2px solid #dca979;
+  outline-offset:4px;
+}
+.cover-skip-button:disabled {
+  opacity:.45;
+  cursor:wait;
+}
