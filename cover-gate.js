@@ -3,6 +3,7 @@
 
   const root = document.getElementById("coverGate");
   const trigger = document.getElementById("enterSite");
+  const skip = document.getElementById("skipIntro");
   const shell = document.getElementById("siteShell");
   const label = document.getElementById("coverEnterLabel");
   if (!root || !trigger || !shell) {
@@ -48,12 +49,13 @@
     }
   };
 
-  const enter = () => {
+  const enter = (skipAnimation = false) => {
     if (opened) return;
     opened = true;
     trigger.disabled = true;
+    if (skip) skip.disabled = true;
 
-    if (reducedMotion.matches) {
+    if (skipAnimation || reducedMotion.matches) {
       revealSite();
       return;
     }
@@ -69,7 +71,11 @@
   };
 
   trigger.addEventListener("click", enter);
+  if (skip) skip.addEventListener("click", () => enter(true));
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !opened) trigger.focus();
+    if (event.key === "Escape" && !opened) {
+      event.preventDefault();
+      enter(true);
+    }
   });
 })();

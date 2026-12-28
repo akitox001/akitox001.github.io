@@ -29,9 +29,9 @@
     startHeight: 58,
     startRadius: 20,
     endRadius: 0,
-    mediaZoom: 1.26,
-    scrollDistance: 1.02,
-    holdDistance: 0.18,
+    mediaZoom: 1.08,
+    scrollDistance: 0.78,
+    holdDistance: 0.12,
     smoothing: 0.095,
     overlayScrim: 0.52
   };
@@ -81,7 +81,7 @@
   const measure = () => {
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
     stickyTop = header ? header.getBoundingClientRect().height : 0;
-    stageHeight = Math.max(360, viewportHeight - stickyTop);
+    stageHeight = Math.max(380, Math.min(640, viewportHeight - stickyTop - 72));
 
     stage.style.setProperty("--se-sticky-top", `${stickyTop}px`);
     stage.style.height = `${stageHeight}px`;
