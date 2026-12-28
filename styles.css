@@ -3282,9 +3282,9 @@ html.cover-open .site-shell {
   left: 50%;
   right: auto;
   bottom: auto;
-  width: min(68vw, 680px);
-  height: min(68svh, 540px);
-  min-height: 360px;
+  width: min(54vw, 520px);
+  height: min(52svh, 430px);
+  min-height: 300px;
   transform: translate(-50%, -50%);
   border-radius: 18px;
 }
@@ -3296,9 +3296,9 @@ html.cover-open .site-shell {
 }
 @media (max-width: 680px) {
   .scroll-expand__frame {
-    width: 86vw;
-    height: min(62svh, 440px);
-    min-height: 320px;
+    width: 82vw;
+    height: min(48svh, 360px);
+    min-height: 280px;
     border-radius: 14px;
   }
 }
