@@ -540,14 +540,45 @@
     if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(frame);}
   }
   buttons.forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.crystalPreset)));
-  canvas.addEventListener("pointermove",e=>{
-    const r=canvas.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top;pointer.inside=true;
-    start();if(reduce.matches){pointer.x=pointer.tx;pointer.y=pointer.ty;draw(performance.now());}
+  // Track the whole field rather than the canvas alone. The status labels and
+  // preset tray are layered above the canvas, so canvas-only listeners lose
+  // pointer tracking whenever the cursor crosses those overlays.
+  function fieldPoint(event){
+    const rect=stage.getBoundingClientRect();
+    const scaleX=w/Math.max(1,rect.width),scaleY=h/Math.max(1,rect.height);
+    return {
+      x:clamp((event.clientX-rect.left)*scaleX,0,w),
+      y:clamp((event.clientY-rect.top)*scaleY,0,h)
+    };
+  }
+  stage.addEventListener("pointermove",event=>{
+    const point=fieldPoint(event);
+    pointer.tx=point.x;pointer.ty=point.y;pointer.inside=true;
+    start();
+    // With reduced motion enabled, keep the interaction responsive without
+    // starting a continuous animation loop.
+    if(reduce.matches){
+      pointer.x=pointer.tx;pointer.y=pointer.ty;
+      draw(performance.now());
+    }
   });
-  canvas.addEventListener("pointerleave",()=>{pointer.inside=false;pointer.tx=w*.5;pointer.ty=h*.435;});
-  canvas.addEventListener("pointerdown",e=>{
-    if(reduce.matches)return;const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    pointer.tx=x;pointer.ty=y;pointer.inside=true;burst(x,y,performance.now());start();
+  stage.addEventListener("pointerleave",()=>{
+    pointer.inside=false;
+    pointer.tx=w*.5;pointer.ty=h*.435;
+  });
+  stage.addEventListener("pointerdown",event=>{
+    // Theme buttons should only change the preset, not fire a field pulse.
+    if(event.target.closest(".crystal-preset"))return;
+    if(event.pointerType==="mouse"&&event.button!==0)return;
+    const point=fieldPoint(event),now=performance.now();
+    pointer.tx=point.x;pointer.ty=point.y;pointer.inside=true;
+    if(reduce.matches){
+      pointer.x=point.x;pointer.y=point.y;
+      draw(now);
+      return;
+    }
+    burst(point.x,point.y,now);
+    start();
   });
   const ro=new ResizeObserver(resize);ro.observe(stage);
   const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else if(raf){cancelAnimationFrame(raf);raf=0;}},{threshold:.02});
