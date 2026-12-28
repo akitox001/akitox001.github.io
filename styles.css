@@ -3273,3 +3273,32 @@ html.cover-open .site-shell {
   opacity:.45;
   cursor:wait;
 }
+
+
+/* BEHIND THE PLATE — contained editorial image, not a full-bleed takeover. */
+.scroll-expand__frame {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: min(68vw, 680px);
+  height: min(68svh, 540px);
+  min-height: 360px;
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+}
+.scroll-expand__media {
+  object-position: center 48%;
+}
+.scroll-expand__overlay {
+  padding: clamp(24px, 5vw, 64px);
+}
+@media (max-width: 680px) {
+  .scroll-expand__frame {
+    width: 86vw;
+    height: min(62svh, 440px);
+    min-height: 320px;
+    border-radius: 14px;
+  }
+}
