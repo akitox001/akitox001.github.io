@@ -895,7 +895,7 @@ body { background:var(--akito-bg); color:var(--akito-paper); }
 }
 
 
-/* HERO IMAGE ONLY / restrained editorial colour grade */
+/* HERO IMAGE ONLY / stronger editorial grade on the original portrait */
 .visual-hero .hero-scene img.hero-portrait {
-  filter:saturate(.84) contrast(1.08) brightness(.90) sepia(.09) hue-rotate(-5deg);
+  filter:saturate(.70) contrast(1.18) brightness(.84) sepia(.20) hue-rotate(-8deg) !important;
 }
