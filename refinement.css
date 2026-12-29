@@ -895,7 +895,23 @@ body { background:var(--akito-bg); color:var(--akito-paper); }
 }
 
 
-/* HERO IMAGE ONLY / stronger editorial grade on the original portrait */
+/* HERO IMAGE ONLY / clearly visible editorial grade; original photo and crop stay unchanged */
 .visual-hero .hero-scene img.hero-portrait {
-  filter:saturate(.70) contrast(1.18) brightness(.84) sepia(.20) hue-rotate(-8deg) !important;
+  filter:saturate(.68) contrast(1.28) brightness(.86) sepia(.34) hue-rotate(-11deg) !important;
+}
+.visual-hero .hero-portrait-wrap {
+  isolation:isolate;
+}
+.visual-hero .hero-portrait-wrap::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(145deg,rgba(173,126,72,.16),transparent 54%),
+    linear-gradient(330deg,rgba(79,99,75,.12),transparent 62%);
+  mix-blend-mode:soft-light;
+  -webkit-mask-image:radial-gradient(ellipse 67% 73% at 51% 48%,#000 17%,rgba(0,0,0,.94) 29%,rgba(0,0,0,.76) 43%,rgba(0,0,0,.48) 59%,rgba(0,0,0,.22) 76%,rgba(0,0,0,.06) 91%,transparent 100%);
+  mask-image:radial-gradient(ellipse 67% 73% at 51% 48%,#000 17%,rgba(0,0,0,.94) 29%,rgba(0,0,0,.76) 43%,rgba(0,0,0,.48) 59%,rgba(0,0,0,.22) 76%,rgba(0,0,0,.06) 91%,transparent 100%);
 }
