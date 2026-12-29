@@ -66,8 +66,8 @@
       if (message) message.textContent = "IGNITION / RELEASE";
     }
 
-    // Let the two electrical hits and the final white-hot pulse land before opening.
-    window.setTimeout(revealSite, 1320);
+    // Keep the entry animation deliberate without holding the portfolio behind the cover for too long.
+    window.setTimeout(revealSite, 820);
   };
 
   trigger.addEventListener("click", enter);
