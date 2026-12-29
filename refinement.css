@@ -844,3 +844,52 @@ body { background:var(--akito-bg); color:var(--akito-paper); }
     );
   }
 }
+
+
+/* HERO PORTRAIT / broad feathered dissolve, fading into the page rather than ending at an edge */
+.visual-hero .hero-scene img.hero-portrait {
+  -webkit-mask-image:radial-gradient(
+    ellipse 67% 73% at 51% 48%,
+    #000 17%,
+    rgba(0,0,0,.94) 29%,
+    rgba(0,0,0,.76) 43%,
+    rgba(0,0,0,.48) 59%,
+    rgba(0,0,0,.22) 76%,
+    rgba(0,0,0,.06) 91%,
+    transparent 100%
+  );
+  mask-image:radial-gradient(
+    ellipse 67% 73% at 51% 48%,
+    #000 17%,
+    rgba(0,0,0,.94) 29%,
+    rgba(0,0,0,.76) 43%,
+    rgba(0,0,0,.48) 59%,
+    rgba(0,0,0,.22) 76%,
+    rgba(0,0,0,.06) 91%,
+    transparent 100%
+  );
+}
+@media (max-width:680px) {
+  .visual-hero .hero-scene img.hero-portrait {
+    -webkit-mask-image:radial-gradient(
+      ellipse 72% 78% at 50% 48%,
+      #000 19%,
+      rgba(0,0,0,.94) 32%,
+      rgba(0,0,0,.74) 47%,
+      rgba(0,0,0,.44) 65%,
+      rgba(0,0,0,.18) 83%,
+      rgba(0,0,0,.04) 94%,
+      transparent 100%
+    );
+    mask-image:radial-gradient(
+      ellipse 72% 78% at 50% 48%,
+      #000 19%,
+      rgba(0,0,0,.94) 32%,
+      rgba(0,0,0,.74) 47%,
+      rgba(0,0,0,.44) 65%,
+      rgba(0,0,0,.18) 83%,
+      rgba(0,0,0,.04) 94%,
+      transparent 100%
+    );
+  }
+}
