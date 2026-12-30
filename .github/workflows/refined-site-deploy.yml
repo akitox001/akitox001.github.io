@@ -44,16 +44,30 @@ jobs:
           mkdir -p assets
           cp _refined/assets/*.webp assets/
 
-      - name: Commit the seven replacement assets
+      - name: Assemble and verify the uploaded homepage hero
+        run: |
+          if [ -f .github/hero-image-payload-v2/part-01.txt ]; then
+            rm -f .github/hero-image-payload-v2/part-03.txt
+            cat .github/hero-image-payload-v2/part-*.txt | tr -d '\r\n\t ' | base64 --decode > assets/aditya-rajguru-hero-20261230.webp
+            test "$(wc -c < assets/aditya-rajguru-hero-20261230.webp)" -eq 49209
+          else
+            test -s assets/aditya-rajguru-hero-20261230.webp
+          fi
+          echo "e43e05baca8d82ef151d690a2ab6b30659a271910d95411d2d770a214455da52  assets/aditya-rajguru-hero-20261230.webp" | sha256sum -c -
+          file assets/aditya-rajguru-hero-20261230.webp
+
+      - name: Commit updated photo assets and remove temporary transfer files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf .github/hero-image-payload-v2 .github/hero-image-payload .github/hero-grade-b64 .github/hero-grade-transfer
           git add assets/*.webp
+          git add -A .github
           if ! git diff --cached --quiet; then
-            git commit -m "Replace portfolio photos with refined originals"
+            git commit -m "Replace homepage hero with uploaded portrait"
             git push origin HEAD:main
           else
-            echo "Refined photos already match the repository."
+            echo "Hero asset already matches the verified uploaded image."
           fi
 
       - name: Prepare static Pages site
@@ -80,6 +94,7 @@ jobs:
           test -s _site/assets/akito-bowl-mark.svg
           test -s _site/assets/akito-at-work.webp
           test -s _site/assets/plate-study-06.webp
+          test -s _site/assets/aditya-rajguru-hero-20261230.webp
           test -s _site/assets/gobindobhog-rice-pack.jpg
 
       - name: Configure GitHub Pages
