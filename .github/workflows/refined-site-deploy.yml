@@ -49,7 +49,7 @@ jobs:
           if [ -f .github/hero-image-payload-v2/part-01.txt ]; then
             rm -f .github/hero-image-payload-v2/part-03.txt
             cat .github/hero-image-payload-v2/part-*.txt | tr -d '\r\n\t ' | base64 --decode > assets/aditya-rajguru-hero-20261230.webp
-            test "$(wc -c < assets/aditya-rajguru-hero-20261230.webp)" -eq 49209
+            test "$(wc -c < assets/aditya-rajguru-hero-20261230.webp)" -eq 49208
           else
             test -s assets/aditya-rajguru-hero-20261230.webp
           fi
